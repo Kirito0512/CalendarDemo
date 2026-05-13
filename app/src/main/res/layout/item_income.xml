@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="32dp"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 图表区域 -->
+    <FrameLayout
+        android:id="@+id/income_line_layout"
+        android:layout_marginTop="@dimen/income_line_top_margin"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 中线刻度 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_gravity="center"
+            android:background="#DDDDDD"/>
+
+        <!-- 柱子 -->
+        <View
+            android:id="@+id/bar"
+            android:layout_width="10dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center_horizontal|center"
+            android:background="#E53935"/>
+
+    </FrameLayout>
+
+    <!-- 日期 -->
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/income_date_height"
+        tools:text="05-12"
+        android:layout_marginBottom="@dimen/income_date_bottom_margin"
+        android:gravity="center"
+        android:textSize="10sp"
+        android:textColor="#888888"/>
+
+</LinearLayout>

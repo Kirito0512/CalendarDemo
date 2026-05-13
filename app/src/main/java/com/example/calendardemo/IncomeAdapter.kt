@@ -1,0 +1,177 @@
+package com.example.calendardemo
+
+import android.graphics.Color
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.calendardemo.data.IncomeItem
+import java.time.format.DateTimeFormatter
+
+class IncomeAdapter(
+    private val list: List<IncomeItem>
+) : RecyclerView.Adapter<IncomeAdapter.VH>() {
+
+    private var selectedPosition = -1
+    private val maxAbsIncomeOverall =
+        list.maxOfOrNull { kotlin.math.abs(it.income) }
+            ?.coerceAtLeast(1f) ?: 1f
+
+    inner class VH(view: View)
+        : RecyclerView.ViewHolder(view) {
+
+        val bar: View =
+            view.findViewById(R.id.bar)
+
+        val incomeLineLayout: FrameLayout =
+            view.findViewById(R.id.income_line_layout)
+
+        val tvDate: TextView =
+            view.findViewById(R.id.tvDate)
+    }
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): VH {
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(
+                R.layout.item_income,
+                parent,
+                false
+            )
+
+        return VH(view)
+    }
+
+    override fun getItemCount(): Int {
+        return list.size
+    }
+
+    override fun onBindViewHolder(
+        holder: VH,
+        position: Int
+    ) {
+
+        val item = list[position]
+
+        val lp =
+            holder.bar.layoutParams
+                    as FrameLayout.LayoutParams
+
+        val density =
+            holder.itemView.resources
+                .displayMetrics.density
+
+        val minBarHeightPx =
+            3f * density
+
+        // 最大柱高 = income_line_layout 高度的一半 * 90%
+        val incomeLineHeightPx =
+            holder.incomeLineLayout.height
+
+        if (incomeLineHeightPx <= 0) {
+
+            holder.incomeLineLayout.post {
+
+                val currentPosition =
+                    holder.adapterPosition
+
+                if (currentPosition !=
+                    RecyclerView.NO_POSITION
+                ) {
+                    notifyItemChanged(currentPosition)
+                }
+            }
+            return
+        }
+
+        val maxBarHeightPx =
+            incomeLineHeightPx * 0.5f * 0.9f
+
+        // 收益绝对值
+        val absIncome =
+            kotlin.math.abs(item.income)
+
+        // 全部数据中的最大绝对收益映射为最高柱
+        val percent =
+            (absIncome / maxAbsIncomeOverall)
+                .coerceIn(0f, 1f)
+
+        // 最终高度
+        val barHeight =
+            minBarHeightPx +
+                    (maxBarHeightPx - minBarHeightPx) * percent
+
+        lp.height = barHeight.toInt()
+
+        // 正收益
+        if (item.income >= 0) {
+
+            holder.bar.setBackgroundColor(
+                Color.parseColor("#F44336")
+            )
+
+            // 从中线向上
+            lp.gravity =
+                Gravity.CENTER_HORIZONTAL or Gravity.CENTER
+
+            holder.bar.translationY =
+                -barHeight / 2
+
+        }
+        // 负收益
+        else {
+
+            holder.bar.setBackgroundColor(
+                Color.parseColor("#4CAF50")
+            )
+
+            // 从中线向下
+            lp.gravity =
+                Gravity.CENTER_HORIZONTAL or Gravity.CENTER
+
+            holder.bar.translationY =
+                barHeight / 2
+        }
+
+        holder.bar.layoutParams = lp
+
+        // 日期显示
+        holder.tvDate.text =
+            item.date.format(
+                DateTimeFormatter.ofPattern("MM-dd")
+            )
+
+        // 选中状态
+        if (position == selectedPosition) {
+
+            holder.bar.alpha = 1f
+
+            holder.bar.scaleX = 1.4f
+
+        } else {
+
+            holder.bar.alpha = 0.4f
+
+            holder.bar.scaleX = 1f
+        }
+    }
+
+    fun setSelected(position: Int) {
+
+        val old = selectedPosition
+
+        selectedPosition = position
+
+        if (old >= 0) {
+            notifyItemChanged(old)
+        }
+
+        notifyItemChanged(position)
+    }
+}
