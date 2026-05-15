@@ -15,10 +15,16 @@ class IncomeAdapter(
     private val list: List<IncomeItem>
 ) : RecyclerView.Adapter<IncomeAdapter.VH>() {
 
+    companion object {
+        private const val PAYLOAD_SELECTION = "payload_selection"
+    }
+
     private var selectedPosition = -1
     private val maxAbsIncomeOverall =
         list.maxOfOrNull { kotlin.math.abs(it.income) }
             ?.coerceAtLeast(1f) ?: 1f
+    private val fullDateFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
     inner class VH(view: View)
         : RecyclerView.ViewHolder(view) {
@@ -141,11 +147,19 @@ class IncomeAdapter(
 
         holder.bar.layoutParams = lp
 
-        // 日期显示
-        holder.tvDate.text =
-            item.date.format(
-                DateTimeFormatter.ofPattern("MM-dd")
-            )
+        val shouldShowDate =
+            position == 0 ||
+                    position == itemCount - 1 ||
+                    position == selectedPosition
+
+        if (shouldShowDate) {
+            holder.tvDate.text =
+                item.date.format(fullDateFormatter)
+            holder.tvDate.visibility = View.VISIBLE
+        } else {
+            holder.tvDate.text = ""
+            holder.tvDate.visibility = View.INVISIBLE
+        }
 
         // 选中状态
         if (position == selectedPosition) {
@@ -162,16 +176,55 @@ class IncomeAdapter(
         }
     }
 
+    override fun onBindViewHolder(
+        holder: VH,
+        position: Int,
+        payloads: MutableList<Any>
+    ) {
+
+        if (payloads.contains(PAYLOAD_SELECTION)) {
+            val item = list[position]
+
+            val shouldShowDate =
+                position == 0 ||
+                        position == itemCount - 1 ||
+                        position == selectedPosition
+
+            if (shouldShowDate) {
+                holder.tvDate.text =
+                    item.date.format(fullDateFormatter)
+                holder.tvDate.visibility = View.VISIBLE
+            } else {
+                holder.tvDate.text = ""
+                holder.tvDate.visibility = View.INVISIBLE
+            }
+
+            if (position == selectedPosition) {
+                holder.bar.alpha = 1f
+                holder.bar.scaleX = 1.4f
+            } else {
+                holder.bar.alpha = 0.4f
+                holder.bar.scaleX = 1f
+            }
+            return
+        }
+
+        super.onBindViewHolder(holder, position, payloads)
+    }
+
     fun setSelected(position: Int) {
 
         val old = selectedPosition
+        if (old == position) {
+            return
+        }
 
         selectedPosition = position
 
         if (old >= 0) {
-            notifyItemChanged(old)
+            notifyItemChanged(old, PAYLOAD_SELECTION)
         }
 
-        notifyItemChanged(position)
+        notifyItemChanged(position, PAYLOAD_SELECTION)
     }
 }
