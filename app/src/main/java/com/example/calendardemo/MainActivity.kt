@@ -2,17 +2,25 @@ package com.example.calendardemo
 
 import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.example.calendardemo.data.IncomeItem
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import kotlin.math.abs
 
 class MainActivity : AppCompatActivity() {
+
+    companion object {
+        private const val DAYS_ON_SCREEN = 33
+        private const val SIDE_PLACEHOLDER_COUNT = 16
+    }
 
     private lateinit var recyclerView: RecyclerView
 
@@ -22,6 +30,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvIncome: TextView
     private lateinit var tvMaxIncomeDay: TextView
+    private lateinit var tvLeftDate: TextView
+    private lateinit var tvCenterDate: TextView
+    private lateinit var tvRightDate: TextView
 
     private lateinit var adapter: IncomeAdapter
     private lateinit var snapHelper: LinearSnapHelper
@@ -32,6 +43,15 @@ class MainActivity : AppCompatActivity() {
     private var currentCenterPosition = 0
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
+    private var itemSlotWidthPx = 0
+    private val fullDateFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd")
+
+    private val firstRealIndex: Int
+        get() = SIDE_PLACEHOLDER_COUNT
+
+    private val lastRealIndex: Int
+        get() = data.lastIndex - SIDE_PLACEHOLDER_COUNT
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +64,9 @@ class MainActivity : AppCompatActivity() {
         btnNextDay = findViewById(R.id.btnNextDay)
         tvIncome = findViewById(R.id.tvIncome)
         tvMaxIncomeDay = findViewById(R.id.tvMaxIncomeDay)
+        tvLeftDate = findViewById(R.id.tvLeftDate)
+        tvCenterDate = findViewById(R.id.tvCenterDate)
+        tvRightDate = findViewById(R.id.tvRightDate)
 
         generateData()
         updateMaxIncomeDay()
@@ -67,12 +90,18 @@ class MainActivity : AppCompatActivity() {
         // 防抖：当前还在箭头滚动动画中时，忽略重复点击，避免连点导致的卡顿/跳动
         if (data.isEmpty() || isArrowScrolling) return
 
+        val basePosition =
+            currentCenterPosition.coerceIn(
+                firstRealIndex,
+                lastRealIndex
+            )
+
         // 基于“当前中线选中项”计算目标天，并用 coerceIn 防止越界
         val target =
-            (currentCenterPosition + offset)
-                .coerceIn(0, data.lastIndex)
+            (basePosition + offset)
+                .coerceIn(firstRealIndex, lastRealIndex)
 
-        if (target == currentCenterPosition) return
+        if (target == basePosition) return
 
         // 记录这次箭头切换的目标位置，供 IDLE 回调时做最终收敛更新
         recyclerView.stopScroll()
@@ -117,7 +146,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateMaxIncomeDay() {
         val maxAbsItem =
-            data.maxByOrNull { abs(it.income) }
+            data.filter { !it.isPlaceholder }
+                .maxByOrNull { abs(it.income) }
                 ?: return
 
         val amountText =
@@ -128,13 +158,41 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun generateData() {
-        val startDate = LocalDate.now().minusDays(100)
+        data.clear()
+
+        val realStartDate =
+            LocalDate.now().minusDays(100)
+
+        repeat(SIDE_PLACEHOLDER_COUNT) { i ->
+            data.add(
+                IncomeItem(
+                    date = realStartDate.minusDays(
+                        (SIDE_PLACEHOLDER_COUNT - i).toLong()
+                    ),
+                    income = 0f,
+                    isPlaceholder = true
+                )
+            )
+        }
 
         for (i in 0..200) {
             data.add(
                 IncomeItem(
-                    date = startDate.plusDays(i.toLong()),
+                    date = realStartDate.plusDays(i.toLong()),
                     income = (-100..100).random().toFloat()
+                )
+            )
+        }
+
+        val realEndDate =
+            realStartDate.plusDays(200)
+
+        repeat(SIDE_PLACEHOLDER_COUNT) { i ->
+            data.add(
+                IncomeItem(
+                    date = realEndDate.plusDays((i + 1).toLong()),
+                    income = 0f,
+                    isPlaceholder = true
                 )
             )
         }
@@ -142,32 +200,50 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
         layoutManager =
-            LinearLayoutManager(
+            GridLayoutManager(
                 this,
+                1,
                 RecyclerView.HORIZONTAL,
                 false
             )
 
         recyclerView.layoutManager = layoutManager
 
-        adapter = IncomeAdapter(data)
+        val screenWidth = resources.displayMetrics.widthPixels
+        itemSlotWidthPx =
+            (screenWidth / DAYS_ON_SCREEN)
+                .coerceAtLeast(1)
+
+        // 保证每个 item 宽度一致；除不尽的余数像素分摊到左右边距
+        val contentWidth =
+            itemSlotWidthPx * DAYS_ON_SCREEN
+        val remainder =
+            (screenWidth - contentWidth)
+                .coerceAtLeast(0)
+        val paddingStart = remainder / 2
+        val paddingEnd = remainder - paddingStart
+
+        adapter =
+            IncomeAdapter(
+                data,
+                itemSlotWidthPx
+            )
         recyclerView.adapter = adapter
         (recyclerView.itemAnimator as? SimpleItemAnimator)
             ?.supportsChangeAnimations = false
 
-        val screenWidth = resources.displayMetrics.widthPixels
         recyclerView.clipToPadding = false
         recyclerView.setPadding(
-            screenWidth / 2,
-            0,
-            screenWidth / 2,
-            0
+            paddingStart,
+            recyclerView.paddingTop,
+            paddingEnd,
+            recyclerView.paddingBottom
         )
 
         snapHelper = LinearSnapHelper()
         snapHelper.attachToRecyclerView(recyclerView)
 
-        val defaultPosition = 100
+        val defaultPosition = firstRealIndex + 100
         recyclerView.scrollToPosition(defaultPosition)
 
         recyclerView.post {
@@ -237,6 +313,10 @@ class MainActivity : AppCompatActivity() {
 
         val item = data[position]
 
+        if (item.isPlaceholder) {
+            return
+        }
+
         tvDate.text = item.date.toString()
         tvIncome.text =
             String.format("%.2f", item.income)
@@ -252,5 +332,79 @@ class MainActivity : AppCompatActivity() {
         }
 
         adapter.setSelected(position)
+        updateBottomDateLabels(position)
+    }
+
+    private fun updateBottomDateLabels(
+        selectedPosition: Int
+    ) {
+        val selectedItem =
+            data.getOrNull(selectedPosition)
+                ?: return
+
+        tvCenterDate.text =
+            selectedItem.date.format(fullDateFormatter)
+        tvCenterDate.visibility = View.VISIBLE
+
+        val leftPos =
+            layoutManager.findFirstCompletelyVisibleItemPosition()
+        val rightPos =
+            layoutManager.findLastCompletelyVisibleItemPosition()
+
+        if (leftPos == RecyclerView.NO_POSITION) {
+            tvLeftDate.visibility = View.INVISIBLE
+        } else {
+            val leftView =
+                layoutManager.findViewByPosition(leftPos)
+            val leftGap =
+                if (leftView != null) {
+                    leftView.left - recyclerView.left
+                } else {
+                    Int.MAX_VALUE
+                }
+
+            if (leftGap > itemSlotWidthPx) {
+                tvLeftDate.visibility = View.INVISIBLE
+            } else {
+                val leftItem = data.getOrNull(leftPos)
+                if (leftItem != null &&
+                    !leftItem.isPlaceholder
+                ) {
+                    tvLeftDate.text =
+                        leftItem.date.format(fullDateFormatter)
+                    tvLeftDate.visibility = View.VISIBLE
+                } else {
+                    tvLeftDate.visibility = View.INVISIBLE
+                }
+            }
+        }
+
+        if (rightPos == RecyclerView.NO_POSITION) {
+            tvRightDate.visibility = View.INVISIBLE
+        } else {
+            val rightView =
+                layoutManager.findViewByPosition(rightPos)
+            val rightGap =
+                if (rightView != null) {
+                    recyclerView.right - rightView.right
+                } else {
+                    Int.MAX_VALUE
+                }
+
+            if (rightGap > itemSlotWidthPx) {
+                tvRightDate.visibility = View.INVISIBLE
+            } else {
+                val rightItem = data.getOrNull(rightPos)
+                if (rightItem != null &&
+                    !rightItem.isPlaceholder
+                ) {
+                    tvRightDate.text =
+                        rightItem.date.format(fullDateFormatter)
+                    tvRightDate.visibility = View.VISIBLE
+                } else {
+                    tvRightDate.visibility = View.INVISIBLE
+                }
+            }
+        }
     }
 }

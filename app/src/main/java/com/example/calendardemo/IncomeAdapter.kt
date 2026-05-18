@@ -6,13 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.data.IncomeItem
-import java.time.format.DateTimeFormatter
 
 class IncomeAdapter(
-    private val list: List<IncomeItem>
+    private val list: List<IncomeItem>,
+    private val itemSlotWidthPx: Int
 ) : RecyclerView.Adapter<IncomeAdapter.VH>() {
 
     companion object {
@@ -21,10 +20,9 @@ class IncomeAdapter(
 
     private var selectedPosition = -1
     private val maxAbsIncomeOverall =
-        list.maxOfOrNull { kotlin.math.abs(it.income) }
+        list.filter { !it.isPlaceholder }
+            .maxOfOrNull { kotlin.math.abs(it.income) }
             ?.coerceAtLeast(1f) ?: 1f
-    private val fullDateFormatter =
-        DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
     inner class VH(view: View)
         : RecyclerView.ViewHolder(view) {
@@ -34,9 +32,6 @@ class IncomeAdapter(
 
         val incomeLineLayout: FrameLayout =
             view.findViewById(R.id.income_line_layout)
-
-        val tvDate: TextView =
-            view.findViewById(R.id.tvDate)
     }
 
     override fun onCreateViewHolder(
@@ -51,6 +46,17 @@ class IncomeAdapter(
                 false
             )
 
+        if (itemSlotWidthPx > 0) {
+            val lp =
+                view.layoutParams
+                    ?: RecyclerView.LayoutParams(
+                        itemSlotWidthPx,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+            lp.width = itemSlotWidthPx
+            view.layoutParams = lp
+        }
+
         return VH(view)
     }
 
@@ -64,6 +70,15 @@ class IncomeAdapter(
     ) {
 
         val item = list[position]
+
+        if (item.isPlaceholder) {
+            holder.bar.visibility = View.INVISIBLE
+            holder.bar.alpha = 0f
+            holder.bar.scaleX = 1f
+            return
+        }
+
+        holder.bar.visibility = View.VISIBLE
 
         val lp =
             holder.bar.layoutParams
@@ -116,7 +131,7 @@ class IncomeAdapter(
         lp.height = barHeight.toInt()
 
         // 正收益
-        if (item.income >= 0) {
+        if (item.income > 0f) {
 
             holder.bar.setBackgroundColor(
                 Color.parseColor("#F44336")
@@ -129,6 +144,19 @@ class IncomeAdapter(
             holder.bar.translationY =
                 -barHeight / 2
 
+        }
+        // 零收益：灰色，显示在中线的上方，高度3dp
+        else if (kotlin.math.abs(item.income) < 0.0001f) {
+
+            holder.bar.setBackgroundColor(
+                Color.parseColor("#9E9E9E")
+            )
+
+            lp.gravity =
+                Gravity.CENTER_HORIZONTAL or Gravity.CENTER
+
+            holder.bar.translationY =
+                -barHeight / 2
         }
         // 负收益
         else {
@@ -146,20 +174,6 @@ class IncomeAdapter(
         }
 
         holder.bar.layoutParams = lp
-
-        val shouldShowDate =
-            position == 0 ||
-                    position == itemCount - 1 ||
-                    position == selectedPosition
-
-        if (shouldShowDate) {
-            holder.tvDate.text =
-                item.date.format(fullDateFormatter)
-            holder.tvDate.visibility = View.VISIBLE
-        } else {
-            holder.tvDate.text = ""
-            holder.tvDate.visibility = View.INVISIBLE
-        }
 
         // 选中状态
         if (position == selectedPosition) {
@@ -185,19 +199,14 @@ class IncomeAdapter(
         if (payloads.contains(PAYLOAD_SELECTION)) {
             val item = list[position]
 
-            val shouldShowDate =
-                position == 0 ||
-                        position == itemCount - 1 ||
-                        position == selectedPosition
-
-            if (shouldShowDate) {
-                holder.tvDate.text =
-                    item.date.format(fullDateFormatter)
-                holder.tvDate.visibility = View.VISIBLE
-            } else {
-                holder.tvDate.text = ""
-                holder.tvDate.visibility = View.INVISIBLE
+            if (item.isPlaceholder) {
+                holder.bar.visibility = View.INVISIBLE
+                holder.bar.alpha = 0f
+                holder.bar.scaleX = 1f
+                return
             }
+
+            holder.bar.visibility = View.VISIBLE
 
             if (position == selectedPosition) {
                 holder.bar.alpha = 1f
