@@ -252,6 +252,18 @@ class MainActivity : AppCompatActivity() {
 
         recyclerView.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(
+                    recyclerView: RecyclerView,
+                    dx: Int,
+                    dy: Int
+                ) {
+                    super.onScrolled(recyclerView, dx, dy)
+                    if (dx != 0) {
+                        // 滑动过程中实时刷新顶部日期/收益和底部三个日期
+                        updateCenterItemFromSnap()
+                    }
+                }
+
                 override fun onScrollStateChanged(
                     recyclerView: RecyclerView,
                     newState: Int
