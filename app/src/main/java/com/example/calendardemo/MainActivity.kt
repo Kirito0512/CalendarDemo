@@ -20,7 +20,18 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val DAYS_ON_SCREEN = 33
         private const val SIDE_PLACEHOLDER_COUNT = 16
-        private const val REAL_DATA_DAYS = 1000
+
+        private const val DAY_REAL_DATA_COUNT = 180
+        private const val WEEK_REAL_DATA_COUNT = 400
+        private const val MONTH_REAL_DATA_COUNT = 50
+        private const val YEAR_REAL_DATA_COUNT = 10
+    }
+
+    private enum class TimeRange {
+        DAY,
+        WEEK,
+        MONTH,
+        YEAR
     }
 
     private lateinit var recyclerView: RecyclerView
@@ -28,6 +39,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvDate: TextView
     private lateinit var btnPrevDay: TextView
     private lateinit var btnNextDay: TextView
+
+    private lateinit var btnDayRange: TextView
+    private lateinit var btnWeekRange: TextView
+    private lateinit var btnMonthRange: TextView
+    private lateinit var btnYearRange: TextView
 
     private lateinit var tvIncome: TextView
     private lateinit var tvMaxIncomeDay: TextView
@@ -40,13 +56,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var layoutManager: LinearLayoutManager
 
     private val data = mutableListOf<IncomeItem>()
+    private val rangeDataMap = mutableMapOf<TimeRange, List<IncomeItem>>()
 
+    private var currentRange = TimeRange.DAY
     private var currentCenterPosition = 0
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
     private var itemSlotWidthPx = 0
-    private val fullDateFormatter =
-        DateTimeFormatter.ofPattern("yyyy-MM-dd")
+
+    private val fullDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年M月d日")
 
     private val firstRealIndex: Int
         get() = SIDE_PLACEHOLDER_COUNT
@@ -63,32 +82,110 @@ class MainActivity : AppCompatActivity() {
         tvDate = findViewById(R.id.tvDate)
         btnPrevDay = findViewById(R.id.btnPrevDay)
         btnNextDay = findViewById(R.id.btnNextDay)
+
+        btnDayRange = findViewById(R.id.btnDayRange)
+        btnWeekRange = findViewById(R.id.btnWeekRange)
+        btnMonthRange = findViewById(R.id.btnMonthRange)
+        btnYearRange = findViewById(R.id.btnYearRange)
+
         tvIncome = findViewById(R.id.tvIncome)
         tvMaxIncomeDay = findViewById(R.id.tvMaxIncomeDay)
         tvLeftDate = findViewById(R.id.tvLeftDate)
         tvCenterDate = findViewById(R.id.tvCenterDate)
         tvRightDate = findViewById(R.id.tvRightDate)
 
-        generateData()
-        updateMaxIncomeDay()
-
+        prepareRangeData()
         setupRecyclerView()
         setupDateArrows()
+        setupRangeButtons()
+
+        switchRange(TimeRange.DAY, force = true)
+    }
+
+    private fun prepareRangeData() {
+        rangeDataMap[TimeRange.DAY] = generateRangeData(DAY_REAL_DATA_COUNT)
+        rangeDataMap[TimeRange.WEEK] = generateRangeData(WEEK_REAL_DATA_COUNT)
+        rangeDataMap[TimeRange.MONTH] = generateRangeData(MONTH_REAL_DATA_COUNT)
+        rangeDataMap[TimeRange.YEAR] = generateRangeData(YEAR_REAL_DATA_COUNT)
+    }
+
+    private fun setupRangeButtons() {
+        btnDayRange.setOnClickListener {
+            switchRange(TimeRange.DAY)
+        }
+
+        btnWeekRange.setOnClickListener {
+            switchRange(TimeRange.WEEK)
+        }
+
+        btnMonthRange.setOnClickListener {
+            switchRange(TimeRange.MONTH)
+        }
+
+        btnYearRange.setOnClickListener {
+            switchRange(TimeRange.YEAR)
+        }
+    }
+
+    private fun switchRange(range: TimeRange, force: Boolean = false) {
+        if (!force && currentRange == range) {
+            return
+        }
+
+        currentRange = range
+        updateRangeButtonsStyle()
+
+        recyclerView.stopScroll()
+        pendingTargetPosition = RecyclerView.NO_POSITION
+        isArrowScrolling = false
+
+        val rangeList = rangeDataMap[range].orEmpty()
+        data.clear()
+        data.addAll(rangeList)
+
+        adapter = IncomeAdapter(data, itemSlotWidthPx)
+        recyclerView.adapter = adapter
+
+        updateMaxIncomeDay()
+
+        val defaultPosition =
+            (firstRealIndex + getCurrentRealDataCount() / 2)
+                .coerceIn(firstRealIndex, lastRealIndex)
+
+        recyclerView.scrollToPosition(defaultPosition)
+        recyclerView.post {
+            updateCenterItemByPosition(defaultPosition)
+        }
+    }
+
+    private fun updateRangeButtonsStyle() {
+        applyRangeButtonState(btnDayRange, currentRange == TimeRange.DAY)
+        applyRangeButtonState(btnWeekRange, currentRange == TimeRange.WEEK)
+        applyRangeButtonState(btnMonthRange, currentRange == TimeRange.MONTH)
+        applyRangeButtonState(btnYearRange, currentRange == TimeRange.YEAR)
+    }
+
+    private fun applyRangeButtonState(button: TextView, isSelected: Boolean) {
+        if (isSelected) {
+            button.setBackgroundResource(R.drawable.bg_range_selected)
+            button.setTextColor(Color.parseColor("#1976D2"))
+        } else {
+            button.setBackgroundResource(R.drawable.bg_range_unselected)
+            button.setTextColor(Color.parseColor("#30323A"))
+        }
     }
 
     private fun setupDateArrows() {
-        // 左右箭头只负责发出“按天切换”的意图：
-        // -1 表示上一天，+1 表示下一天
         btnPrevDay.setOnClickListener {
             moveToDay(-1)
         }
+
         btnNextDay.setOnClickListener {
             moveToDay(1)
         }
     }
 
     private fun moveToDay(offset: Int) {
-        // 防抖：当前还在箭头滚动动画中时，忽略重复点击，避免连点导致的卡顿/跳动
         if (data.isEmpty() || isArrowScrolling) return
 
         val basePosition =
@@ -97,20 +194,15 @@ class MainActivity : AppCompatActivity() {
                 lastRealIndex
             )
 
-        // 基于“当前中线选中项”计算目标天，并用 coerceIn 防止越界
         val target =
             (basePosition + offset)
                 .coerceIn(firstRealIndex, lastRealIndex)
 
         if (target == basePosition) return
 
-        // 记录这次箭头切换的目标位置，供 IDLE 回调时做最终收敛更新
         recyclerView.stopScroll()
         pendingTargetPosition = target
 
-        // 优先走“精确像素平滑滚动”：
-        // 若目标 item 已在可见区域，直接计算它到中线的距离并 smoothScrollBy 到位，
-        // 这样可减少 smoothScrollToPosition 带来的二次吸附和卡顿感
         val targetView =
             layoutManager.findViewByPosition(target)
 
@@ -122,10 +214,7 @@ class MainActivity : AppCompatActivity() {
                 )
 
             if (distance != null) {
-                if (distance[0] == 0 &&
-                    distance[1] == 0
-                ) {
-                    // 目标本来就已经在中线，直接更新 UI/选中态即可
+                if (distance[0] == 0 && distance[1] == 0) {
                     pendingTargetPosition = RecyclerView.NO_POSITION
                     updateCenterItemByPosition(target)
                     return
@@ -140,7 +229,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 回退方案：目标不在可见区时，先按 position 平滑滚动过去
         isArrowScrolling = true
         recyclerView.smoothScrollToPosition(target)
     }
@@ -151,28 +239,29 @@ class MainActivity : AppCompatActivity() {
                 .maxByOrNull { abs(it.income) }
                 ?: return
 
-        val amountText =
-            String.format("%.2f", maxAbsItem.income)
+        val amountText = formatIncome(maxAbsItem.income)
 
         tvMaxIncomeDay.text =
-            "最大收益/亏损：${maxAbsItem.date}  $amountText"
+            "最大收益/亏损：${maxAbsItem.date.format(fullDateFormatter)}  $amountText"
     }
 
-    private fun generateData() {
-        data.clear()
+    private fun generateRangeData(realDataCount: Int): List<IncomeItem> {
+        val result = mutableListOf<IncomeItem>()
 
         val realStartDate =
-            LocalDate.now().minusDays(100)
+            LocalDate.now().minusDays((realDataCount / 2).toLong())
+
         val zeroIncomeCount =
-            (REAL_DATA_DAYS * 0.2f).toInt()
+            (realDataCount * 0.2f).toInt()
+
         val zeroIncomeIndexSet =
-            (0 until REAL_DATA_DAYS)
+            (0 until realDataCount)
                 .shuffled()
                 .take(zeroIncomeCount)
                 .toHashSet()
 
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
-            data.add(
+            result.add(
                 IncomeItem(
                     date = realStartDate.minusDays(
                         (SIDE_PLACEHOLDER_COUNT - i).toLong()
@@ -183,7 +272,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        for (i in 0 until REAL_DATA_DAYS) {
+        for (i in 0 until realDataCount) {
             val income =
                 if (zeroIncomeIndexSet.contains(i)) {
                     0f
@@ -191,7 +280,7 @@ class MainActivity : AppCompatActivity() {
                     randomNonZeroIncome()
                 }
 
-            data.add(
+            result.add(
                 IncomeItem(
                     date = realStartDate.plusDays(i.toLong()),
                     income = income
@@ -200,10 +289,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         val realEndDate =
-            realStartDate.plusDays((REAL_DATA_DAYS - 1).toLong())
+            realStartDate.plusDays((realDataCount - 1).toLong())
 
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
-            data.add(
+            result.add(
                 IncomeItem(
                     date = realEndDate.plusDays((i + 1).toLong()),
                     income = 0f,
@@ -211,12 +300,14 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         }
+
+        return result
     }
 
     private fun randomNonZeroIncome(): Float {
         var value: Int
         do {
-            value = (-100..100).random()
+            value = (-1200..1200).random()
         } while (value == 0)
         return value.toFloat()
     }
@@ -237,7 +328,6 @@ class MainActivity : AppCompatActivity() {
             (screenWidth / DAYS_ON_SCREEN)
                 .coerceAtLeast(1)
 
-        // 保证每个 item 宽度一致；除不尽的余数像素分摊到左右边距
         val contentWidth =
             itemSlotWidthPx * DAYS_ON_SCREEN
         val remainder =
@@ -251,6 +341,7 @@ class MainActivity : AppCompatActivity() {
                 data,
                 itemSlotWidthPx
             )
+
         recyclerView.adapter = adapter
         (recyclerView.itemAnimator as? SimpleItemAnimator)
             ?.supportsChangeAnimations = false
@@ -266,13 +357,6 @@ class MainActivity : AppCompatActivity() {
         snapHelper = LinearSnapHelper()
         snapHelper.attachToRecyclerView(recyclerView)
 
-        val defaultPosition = firstRealIndex + 100
-        recyclerView.scrollToPosition(defaultPosition)
-
-        recyclerView.post {
-            updateCenterItemFromSnap()
-        }
-
         recyclerView.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(
@@ -282,7 +366,6 @@ class MainActivity : AppCompatActivity() {
                 ) {
                     super.onScrolled(recyclerView, dx, dy)
                     if (dx != 0) {
-                        // 滑动过程中实时刷新顶部日期/收益和底部三个日期
                         updateCenterItemFromSnap()
                     }
                 }
@@ -296,20 +379,13 @@ class MainActivity : AppCompatActivity() {
                         newState
                     )
 
-                    if (newState ==
-                        RecyclerView.SCROLL_STATE_IDLE
-                    ) {
-                        // 箭头触发的滚动：以 pendingTargetPosition 作为“最终真值”，
-                        // 不依赖这次 snap 计算结果，避免偶发偏到下一项
-                        if (pendingTargetPosition !=
-                            RecyclerView.NO_POSITION
-                        ) {
+                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                        if (pendingTargetPosition != RecyclerView.NO_POSITION) {
                             val target = pendingTargetPosition
                             pendingTargetPosition = RecyclerView.NO_POSITION
                             isArrowScrolling = false
                             updateCenterItemByPosition(target)
                         } else {
-                            // 手势滚动：以 SnapHelper 当前中心项为准更新 UI/选中态
                             isArrowScrolling = false
                             updateCenterItemFromSnap()
                         }
@@ -319,8 +395,12 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun getCurrentRealDataCount(): Int {
+        return (data.size - SIDE_PLACEHOLDER_COUNT * 2)
+            .coerceAtLeast(1)
+    }
+
     private fun updateCenterItemFromSnap() {
-        // 普通滑动场景：读取当前中线中心 item，并转到统一的 UI 更新逻辑
         val centerView =
             snapHelper.findSnapView(layoutManager)
                 ?: return
@@ -331,16 +411,8 @@ class MainActivity : AppCompatActivity() {
         updateCenterItemByPosition(position)
     }
 
-    private fun updateCenterItemByPosition(
-        position: Int
-    ) {
-        // 统一更新入口：无论来自箭头点击还是手势滑动，都在这里更新
-        // 1. currentCenterPosition
-        // 2. 顶部日期/金额/颜色
-        // 3. 柱图选中态
-        if (position < 0 ||
-            position > data.lastIndex
-        ) {
+    private fun updateCenterItemByPosition(position: Int) {
+        if (position < 0 || position > data.lastIndex) {
             return
         }
 
@@ -352,17 +424,20 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        tvDate.text = item.date.toString()
-        tvIncome.text =
-            String.format("%.2f", item.income)
+        tvDate.text = item.date.format(headerDateFormatter)
+        tvIncome.text = formatIncome(item.income)
 
-        if (item.income >= 0) {
+        if (item.income > 0f) {
             tvIncome.setTextColor(
                 Color.parseColor("#E53935")
             )
-        } else {
+        } else if (item.income < 0f) {
             tvIncome.setTextColor(
                 Color.parseColor("#4CAF50")
+            )
+        } else {
+            tvIncome.setTextColor(
+                Color.parseColor("#666666")
             )
         }
 
@@ -370,9 +445,15 @@ class MainActivity : AppCompatActivity() {
         updateBottomDateLabels(position)
     }
 
-    private fun updateBottomDateLabels(
-        selectedPosition: Int
-    ) {
+    private fun formatIncome(income: Float): String {
+        return when {
+            income > 0f -> String.format("+%.2f", income)
+            income < 0f -> String.format("%.2f", income)
+            else -> "0.00"
+        }
+    }
+
+    private fun updateBottomDateLabels(selectedPosition: Int) {
         val selectedItem =
             data.getOrNull(selectedPosition)
                 ?: return
