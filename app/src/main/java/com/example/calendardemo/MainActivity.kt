@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val DAYS_ON_SCREEN = 33
         private const val SIDE_PLACEHOLDER_COUNT = 16
+        private const val REAL_DATA_DAYS = 1000
     }
 
     private lateinit var recyclerView: RecyclerView
@@ -162,6 +163,13 @@ class MainActivity : AppCompatActivity() {
 
         val realStartDate =
             LocalDate.now().minusDays(100)
+        val zeroIncomeCount =
+            (REAL_DATA_DAYS * 0.2f).toInt()
+        val zeroIncomeIndexSet =
+            (0 until REAL_DATA_DAYS)
+                .shuffled()
+                .take(zeroIncomeCount)
+                .toHashSet()
 
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
             data.add(
@@ -175,17 +183,24 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        for (i in 0..200) {
+        for (i in 0 until REAL_DATA_DAYS) {
+            val income =
+                if (zeroIncomeIndexSet.contains(i)) {
+                    0f
+                } else {
+                    randomNonZeroIncome()
+                }
+
             data.add(
                 IncomeItem(
                     date = realStartDate.plusDays(i.toLong()),
-                    income = (-100..100).random().toFloat()
+                    income = income
                 )
             )
         }
 
         val realEndDate =
-            realStartDate.plusDays(200)
+            realStartDate.plusDays((REAL_DATA_DAYS - 1).toLong())
 
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
             data.add(
@@ -196,6 +211,14 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         }
+    }
+
+    private fun randomNonZeroIncome(): Float {
+        var value: Int
+        do {
+            value = (-100..100).random()
+        } while (value == 0)
+        return value.toFloat()
     }
 
     private fun setupRecyclerView() {
