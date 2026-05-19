@@ -1,8 +1,12 @@
 package com.example.calendardemo
 
 import android.graphics.Color
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -18,8 +22,8 @@ import kotlin.math.abs
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        private const val DAYS_ON_SCREEN = 33
-        private const val SIDE_PLACEHOLDER_COUNT = 16
+        private const val DAYS_ON_SCREEN = 17
+        private const val SIDE_PLACEHOLDER_COUNT = (DAYS_ON_SCREEN / 2).toInt()
 
         private const val DAY_REAL_DATA_COUNT = 180
         private const val WEEK_REAL_DATA_COUNT = 400
@@ -37,8 +41,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
 
     private lateinit var tvDate: TextView
-    private lateinit var btnPrevDay: TextView
-    private lateinit var btnNextDay: TextView
+    private lateinit var btnPrevDay: ImageView
+    private lateinit var btnNextDay: ImageView
 
     private lateinit var btnDayRange: TextView
     private lateinit var btnWeekRange: TextView
@@ -50,6 +54,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvLeftDate: TextView
     private lateinit var tvCenterDate: TextView
     private lateinit var tvRightDate: TextView
+    private lateinit var chartContent: View
+    private lateinit var privacyOverlay: View
+    private lateinit var btnTogglePrivacy: TextView
 
     private lateinit var adapter: IncomeAdapter
     private lateinit var snapHelper: LinearSnapHelper
@@ -65,7 +72,7 @@ class MainActivity : AppCompatActivity() {
     private var itemSlotWidthPx = 0
 
     private val fullDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-    private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年M月d日")
+    private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
 
     private val firstRealIndex: Int
         get() = SIDE_PLACEHOLDER_COUNT
@@ -93,13 +100,57 @@ class MainActivity : AppCompatActivity() {
         tvLeftDate = findViewById(R.id.tvLeftDate)
         tvCenterDate = findViewById(R.id.tvCenterDate)
         tvRightDate = findViewById(R.id.tvRightDate)
+        chartContent = findViewById(R.id.chartContent)
+        privacyOverlay = findViewById(R.id.privacyOverlay)
+        btnTogglePrivacy = findViewById(R.id.btnTogglePrivacy)
 
         prepareRangeData()
         setupRecyclerView()
         setupDateArrows()
         setupRangeButtons()
+        setupPrivacyMask()
 
         switchRange(TimeRange.DAY, force = true)
+    }
+
+    private fun setupPrivacyMask() {
+        btnTogglePrivacy.setOnClickListener {
+            setPrivacyMode(hidden = false)
+        }
+
+        // 方便快速预览：长按收益数字可再次进入隐藏态
+        tvIncome.setOnLongClickListener {
+            setPrivacyMode(hidden = true)
+            true
+        }
+
+        setPrivacyMode(hidden = true)
+    }
+
+    private fun setPrivacyMode(hidden: Boolean) {
+        if (hidden) {
+            privacyOverlay.visibility = View.VISIBLE
+            applyChartBlur(true)
+        } else {
+            privacyOverlay.visibility = View.GONE
+            applyChartBlur(false)
+        }
+    }
+
+    private fun applyChartBlur(enable: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            chartContent.setRenderEffect(
+                if (enable) {
+                    RenderEffect.createBlurEffect(
+                        18f,
+                        18f,
+                        Shader.TileMode.CLAMP
+                    )
+                } else {
+                    null
+                }
+            )
+        }
     }
 
     private fun prepareRangeData() {
@@ -156,6 +207,8 @@ class MainActivity : AppCompatActivity() {
         recyclerView.post {
             updateCenterItemByPosition(defaultPosition)
         }
+
+        updateArrowButtonsState(defaultPosition)
     }
 
     private fun updateRangeButtonsStyle() {
@@ -417,6 +470,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         currentCenterPosition = position
+        updateArrowButtonsState(position)
 
         val item = data[position]
 
@@ -429,7 +483,7 @@ class MainActivity : AppCompatActivity() {
 
         if (item.income > 0f) {
             tvIncome.setTextColor(
-                Color.parseColor("#E53935")
+                Color.parseColor("#EE2D3D")
             )
         } else if (item.income < 0f) {
             tvIncome.setTextColor(
@@ -443,6 +497,31 @@ class MainActivity : AppCompatActivity() {
 
         adapter.setSelected(position)
         updateBottomDateLabels(position)
+    }
+
+    private fun updateArrowButtonsState(position: Int) {
+        val atLeftEdge = position <= firstRealIndex
+        val atRightEdge = position >= lastRealIndex
+
+        btnPrevDay.isEnabled = !atLeftEdge
+        btnPrevDay.isClickable = !atLeftEdge
+//        btnPrevDay.setImageResource(
+//            if (atLeftEdge) {
+//                R.drawable.income_floor_title_left_gray_back_icon
+//            } else {
+//                R.drawable.income_floor_title_left_black_back_icon
+//            }
+//        )
+
+        btnNextDay.isEnabled = !atRightEdge
+        btnNextDay.isClickable = !atRightEdge
+//        btnNextDay.setImageResource(
+//            if (atRightEdge) {
+//                R.drawable.income_floor_title_right_gray_back_icon
+//            } else {
+//                R.drawable.income_floor_title_right_black_back_icon
+//            }
+//        )
     }
 
     private fun formatIncome(income: Float): String {
@@ -462,65 +541,27 @@ class MainActivity : AppCompatActivity() {
             selectedItem.date.format(fullDateFormatter)
         tvCenterDate.visibility = View.VISIBLE
 
+        // 用“中心选中项 +/- 半屏偏移”来更新左右日期，避免滑动时因可见性临界判断导致闪烁。
         val leftPos =
-            layoutManager.findFirstCompletelyVisibleItemPosition()
+            (selectedPosition - SIDE_PLACEHOLDER_COUNT)
+                .coerceIn(0, data.lastIndex)
         val rightPos =
-            layoutManager.findLastCompletelyVisibleItemPosition()
+            (selectedPosition + SIDE_PLACEHOLDER_COUNT)
+                .coerceIn(0, data.lastIndex)
 
-        if (leftPos == RecyclerView.NO_POSITION) {
-            tvLeftDate.visibility = View.INVISIBLE
-        } else {
-            val leftView =
-                layoutManager.findViewByPosition(leftPos)
-            val leftGap =
-                if (leftView != null) {
-                    leftView.left - recyclerView.left
-                } else {
-                    Int.MAX_VALUE
-                }
+        bindEdgeDateLabel(tvLeftDate, leftPos)
+        bindEdgeDateLabel(tvRightDate, rightPos)
+    }
 
-            if (leftGap > itemSlotWidthPx) {
-                tvLeftDate.visibility = View.INVISIBLE
-            } else {
-                val leftItem = data.getOrNull(leftPos)
-                if (leftItem != null &&
-                    !leftItem.isPlaceholder
-                ) {
-                    tvLeftDate.text =
-                        leftItem.date.format(fullDateFormatter)
-                    tvLeftDate.visibility = View.VISIBLE
-                } else {
-                    tvLeftDate.visibility = View.INVISIBLE
-                }
-            }
+    private fun bindEdgeDateLabel(label: TextView, position: Int) {
+        val item = data.getOrNull(position)
+
+        if (item == null || item.isPlaceholder) {
+            label.visibility = View.INVISIBLE
+            return
         }
 
-        if (rightPos == RecyclerView.NO_POSITION) {
-            tvRightDate.visibility = View.INVISIBLE
-        } else {
-            val rightView =
-                layoutManager.findViewByPosition(rightPos)
-            val rightGap =
-                if (rightView != null) {
-                    recyclerView.right - rightView.right
-                } else {
-                    Int.MAX_VALUE
-                }
-
-            if (rightGap > itemSlotWidthPx) {
-                tvRightDate.visibility = View.INVISIBLE
-            } else {
-                val rightItem = data.getOrNull(rightPos)
-                if (rightItem != null &&
-                    !rightItem.isPlaceholder
-                ) {
-                    tvRightDate.text =
-                        rightItem.date.format(fullDateFormatter)
-                    tvRightDate.visibility = View.VISIBLE
-                } else {
-                    tvRightDate.visibility = View.INVISIBLE
-                }
-            }
-        }
+        label.text = item.date.format(fullDateFormatter)
+        label.visibility = View.VISIBLE
     }
 }
