@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="income_line_top_margin">15dp</dimen>
+    <dimen name="income_date_height">20dp</dimen>
+    <dimen name="income_date_bottom_margin">15dp</dimen>
+    <dimen name="income_line_bottom_margin">55dp</dimen>
+</resources>

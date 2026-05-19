@@ -134,7 +134,7 @@ class IncomeAdapter(
         if (item.income > 0f) {
 
             holder.bar.setBackgroundColor(
-                Color.parseColor("#F44336")
+                Color.parseColor("#EE2D3D")
             )
 
             // 从中线向上
@@ -149,7 +149,7 @@ class IncomeAdapter(
         else if (kotlin.math.abs(item.income) < 0.0001f) {
 
             holder.bar.setBackgroundColor(
-                Color.parseColor("#9E9E9E")
+                Color.parseColor("#FFAEB2B9")
             )
 
             lp.gravity =
@@ -162,7 +162,7 @@ class IncomeAdapter(
         else {
 
             holder.bar.setBackgroundColor(
-                Color.parseColor("#4CAF50")
+                Color.parseColor("#00A26E")
             )
 
             // 从中线向下
