@@ -73,8 +73,8 @@ class IncomeAdapter(
 
         if (item.isPlaceholder) {
             holder.bar.visibility = View.INVISIBLE
-            holder.bar.alpha = 0f
-            holder.bar.scaleX = 1f
+//            holder.bar.alpha = 0f
+//            holder.bar.scaleX = 1f
             return
         }
 
@@ -176,18 +176,18 @@ class IncomeAdapter(
         holder.bar.layoutParams = lp
 
         // 选中状态
-        if (position == selectedPosition) {
+//        if (position == selectedPosition) {
 
-            holder.bar.alpha = 1f
+//            holder.bar.alpha = 1f
 
-            holder.bar.scaleX = 1.4f
+//            holder.bar.scaleX = 1.4f
 
-        } else {
+//        } else {
 
-            holder.bar.alpha = 0.4f
+//            holder.bar.alpha = 0.4f
 
-            holder.bar.scaleX = 1f
-        }
+//            holder.bar.scaleX = 1f
+//        }
     }
 
     override fun onBindViewHolder(
@@ -201,20 +201,20 @@ class IncomeAdapter(
 
             if (item.isPlaceholder) {
                 holder.bar.visibility = View.INVISIBLE
-                holder.bar.alpha = 0f
-                holder.bar.scaleX = 1f
+//                holder.bar.alpha = 0f
+//                holder.bar.scaleX = 1f
                 return
             }
 
             holder.bar.visibility = View.VISIBLE
 
-            if (position == selectedPosition) {
-                holder.bar.alpha = 1f
-                holder.bar.scaleX = 1.4f
-            } else {
-                holder.bar.alpha = 0.4f
-                holder.bar.scaleX = 1f
-            }
+//            if (position == selectedPosition) {
+//                holder.bar.alpha = 1f
+//                holder.bar.scaleX = 1.4f
+//            } else {
+//                holder.bar.alpha = 0.4f
+//                holder.bar.scaleX = 1f
+//            }
             return
         }
 
