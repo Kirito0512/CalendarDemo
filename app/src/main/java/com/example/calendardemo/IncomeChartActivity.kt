@@ -9,7 +9,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -367,9 +366,8 @@ class IncomeChartActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
         layoutManager =
-            GridLayoutManager(
+            LinearLayoutManager(
                 this,
-                1,
                 RecyclerView.HORIZONTAL,
                 false
             )
@@ -399,16 +397,22 @@ class IncomeChartActivity : AppCompatActivity() {
         (recyclerView.itemAnimator as? SimpleItemAnimator)
             ?.supportsChangeAnimations = false
 
-        recyclerView.clipToPadding = false
-        recyclerView.setPadding(
-            paddingStart,
-            recyclerView.paddingTop,
-            paddingEnd,
-            recyclerView.paddingBottom
-        )
+//        recyclerView.clipToPadding = false
+//        recyclerView.setPadding(
+//            paddingStart,
+//            recyclerView.paddingTop,
+//            paddingEnd,
+//            recyclerView.paddingBottom
+//        )
 
         snapHelper = LinearSnapHelper()
         snapHelper.attachToRecyclerView(recyclerView)
+
+        // 用 RecyclerView 实际宽度再校准一次 item 宽和左右 padding，
+        // 避免屏宽与实际可用宽度存在像素差导致边界不齐。
+        recyclerView.post {
+            alignSlotMetricsWithViewport()
+        }
 
         recyclerView.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
@@ -432,13 +436,48 @@ class IncomeChartActivity : AppCompatActivity() {
                         newState
                     )
 
+                    // 只在“完全停止滚动”时做最终收敛，
+                    // 避免滚动过程中频繁改最终选中态。
                     if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                        // pendingTargetPosition != NO_POSITION：
+                        // 表示这次是“箭头点击触发”的定向滚动，存在明确目标项 target。
                         if (pendingTargetPosition != RecyclerView.NO_POSITION) {
                             val target = pendingTargetPosition
+                            // 先清空，后续若仍需二次补滚再重新写回。
                             pendingTargetPosition = RecyclerView.NO_POSITION
                             isArrowScrolling = false
-                            updateCenterItemByPosition(target)
+                            // 对齐到目标后再做一次 snap 校准，保证最终停在中线。
+                            val targetView =
+                                layoutManager.findViewByPosition(target)
+                            val distance =
+                                if (targetView != null) {
+                                    snapHelper.calculateDistanceToFinalSnap(
+                                        layoutManager,
+                                        targetView
+                                    )
+                                } else {
+                                    null
+                                }
+
+                            if (distance != null &&
+                                (distance[0] != 0 || distance[1] != 0)
+                            ) {
+                                // 仍有像素偏差：继续补一段精确滚动。
+                                // 重新写回 target，等待下一次 IDLE 做最终确认。
+                                isArrowScrolling = true
+                                pendingTargetPosition = target
+                                recyclerView.smoothScrollBy(
+                                    distance[0],
+                                    distance[1]
+                                )
+                            } else {
+                                // 已精确到中线，按 target 做最终 UI 结算。
+                                updateCenterItemByPosition(target)
+                            }
                         } else {
+                            // pendingTargetPosition == NO_POSITION：
+                            // 表示当前没有“箭头指定目标”待完成，通常是手势滑动场景，
+                            // 直接以 SnapHelper 当前中心项作为最终真值。
                             isArrowScrolling = false
                             updateCenterItemFromSnap()
                         }
@@ -446,6 +485,61 @@ class IncomeChartActivity : AppCompatActivity() {
                 }
             }
         )
+    }
+
+    private fun alignSlotMetricsWithViewport() {
+        val viewportWidth = recyclerView.width
+        if (viewportWidth <= 0) {
+            return
+        }
+
+        val newSlotWidth =
+            (viewportWidth / DAYS_ON_SCREEN)
+                .coerceAtLeast(1)
+
+        val contentWidth =
+            newSlotWidth * DAYS_ON_SCREEN
+        val remainder =
+            (viewportWidth - contentWidth)
+                .coerceAtLeast(0)
+
+        val paddingStart = remainder / 2
+        val paddingEnd = remainder - paddingStart
+
+        val paddingChanged =
+            recyclerView.paddingStart != paddingStart ||
+                recyclerView.paddingEnd != paddingEnd
+
+        val widthChanged = newSlotWidth != itemSlotWidthPx
+
+        if (!paddingChanged && !widthChanged) {
+            return
+        }
+
+        itemSlotWidthPx = newSlotWidth
+
+        recyclerView.setPadding(
+            paddingStart,
+            recyclerView.paddingTop,
+            paddingEnd,
+            recyclerView.paddingBottom
+        )
+
+        val currentPosition =
+            currentCenterPosition.coerceIn(
+                0,
+                (data.lastIndex).coerceAtLeast(0)
+            )
+
+        adapter = IncomeAdapter(data, itemSlotWidthPx)
+        recyclerView.adapter = adapter
+
+        if (data.isNotEmpty()) {
+            recyclerView.scrollToPosition(currentPosition)
+            recyclerView.post {
+                updateCenterItemByPosition(currentPosition)
+            }
+        }
     }
 
     private fun getCurrentRealDataCount(): Int {
