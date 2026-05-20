@@ -12,6 +12,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CalendarDemo">
         <activity
+            android:name=".LoanDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".IncomeChartActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
