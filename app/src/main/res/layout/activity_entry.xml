@@ -28,4 +28,15 @@
         android:textColor="#1976D2"
         android:textSize="18sp" />
 
+    <TextView
+        android:id="@+id/btnEnterIncomeCalendar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_range_selected"
+        android:gravity="center"
+        android:text="进入收益日历页"
+        android:textColor="#1976D2"
+        android:textSize="18sp" />
+
 </LinearLayout>

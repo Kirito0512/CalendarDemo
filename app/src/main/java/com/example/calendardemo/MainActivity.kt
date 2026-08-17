@@ -30,5 +30,15 @@ class MainActivity : AppCompatActivity() {
                     )
                 )
             }
+
+        findViewById<TextView>(R.id.btnEnterIncomeCalendar)
+            .setOnClickListener {
+                startActivity(
+                    Intent(
+                        this,
+                        IncomeCalendarActivity::class.java
+                    )
+                )
+            }
     }
 }

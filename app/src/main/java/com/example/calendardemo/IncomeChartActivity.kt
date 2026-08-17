@@ -69,6 +69,7 @@ class IncomeChartActivity : AppCompatActivity() {
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
     private var itemSlotWidthPx = 0
+    private var useLastItemOnFirstLoad = true
 
     private val fullDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
     private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
@@ -199,8 +200,13 @@ class IncomeChartActivity : AppCompatActivity() {
         updateMaxIncomeDay()
 
         val defaultPosition =
-            (firstRealIndex + getCurrentRealDataCount() / 2)
-                .coerceIn(firstRealIndex, lastRealIndex)
+            if (useLastItemOnFirstLoad) {
+                useLastItemOnFirstLoad = false
+                lastRealIndex
+            } else {
+                (firstRealIndex + getCurrentRealDataCount() / 2)
+                    .coerceIn(firstRealIndex, lastRealIndex)
+            }
 
         recyclerView.scrollToPosition(defaultPosition)
         recyclerView.post {
