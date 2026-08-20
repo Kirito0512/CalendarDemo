@@ -45,4 +45,6 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.androidx.espresso.core
+    // ZXing：生成二维码、条形码
+    implementation("com.google.zxing:core:3.5.3")
 }

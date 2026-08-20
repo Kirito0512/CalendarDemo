@@ -40,5 +40,15 @@ class MainActivity : AppCompatActivity() {
                     )
                 )
             }
+
+        findViewById<TextView>(R.id.btnQrPay)
+            .setOnClickListener {
+                startActivity(
+                    Intent(
+                        this,
+                        PaymentActivity::class.java
+                    )
+                )
+            }
     }
 }

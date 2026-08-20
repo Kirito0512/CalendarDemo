@@ -23,6 +23,9 @@
             android:name=".IncomeCalendarActivity"
             android:exported="false" />
 
+        <activity android:name=".PaymentActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
