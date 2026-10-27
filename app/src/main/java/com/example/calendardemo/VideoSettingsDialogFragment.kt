@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentManager
 
 class VideoSettingsDialogFragment : DialogFragment() {
 
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = Dialog(requireContext())
         val view = layoutInflater.inflate(
@@ -17,16 +18,30 @@ class VideoSettingsDialogFragment : DialogFragment() {
             null
         )
 
-        // 清除主题默认的 thumb/track 着色，颜色完全由 switch_thumb / switch_track 决定
-        view.findViewById<SwitchCompat>(R.id.switchFloatingWindow).apply {
+        dialog.setContentView(view)
+
+        view.findViewById<SwitchCompat>(
+            R.id.switchFloatingWindow
+        ).apply {
+            // 明确设置自定义 Drawable
+            thumbDrawable = androidx.appcompat.content.res.AppCompatResources
+                .getDrawable(context, R.drawable.switch_thumb)
+
+            trackDrawable = androidx.appcompat.content.res.AppCompatResources
+                .getDrawable(context, R.drawable.switch_track)
+
+            // 禁止主题 Tint 覆盖自定义颜色
             thumbTintList = null
             trackTintList = null
-        }
 
-        dialog.setContentView(view)
+            // 测试开启状态
+            isChecked = true
+            refreshDrawableState()
+        }
 
         return dialog
     }
+
 
     override fun onStart() {
         super.onStart()
