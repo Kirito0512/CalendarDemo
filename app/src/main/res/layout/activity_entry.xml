@@ -50,4 +50,15 @@
         android:text="进入付款码页"
         android:textColor="#1976D2"
         android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btnDialog"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_range_selected"
+        android:gravity="center"
+        android:text="弹出弹窗"
+        android:textColor="#1976D2"
+        android:textSize="18sp" />
 </LinearLayout>

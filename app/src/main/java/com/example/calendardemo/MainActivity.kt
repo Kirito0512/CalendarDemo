@@ -50,5 +50,10 @@ class MainActivity : AppCompatActivity() {
                     )
                 )
             }
+
+        findViewById<TextView>(R.id.btnDialog)
+            .setOnClickListener {
+                VideoSettingsDialogFragment.show(this@MainActivity.supportFragmentManager)
+            }
     }
 }
