@@ -1,29 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
 
-    <!-- 开启：蓝色，无边框 -->
-    <item android:state_checked="true">
-        <shape android:shape="rectangle">
-            <size
-                android:width="44dp"
-                android:height="26dp" />
-            <corners android:radius="13dp" />
-            <solid android:color="#006AE9" />
-        </shape>
-    </item>
+    <size
+        android:width="44dp"
+        android:height="26dp" />
 
-    <!-- 关闭：白色背景 + 灰色边框 -->
-    <item>
-        <shape android:shape="rectangle">
-            <size
-                android:width="44dp"
-                android:height="26dp" />
-            <corners android:radius="13dp" />
-            <solid android:color="#FFFFFF" />
-            <stroke
-                android:width="1dp"
-                android:color="#CED2D9" />
-        </shape>
-    </item>
+    <corners android:radius="13dp" />
 
-</selector>
+    <solid android:color="#FFFFFFFF" />
+
+</shape>

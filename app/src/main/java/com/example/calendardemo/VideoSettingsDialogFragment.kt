@@ -4,7 +4,7 @@ import android.app.Dialog
 import android.os.Bundle
 import android.view.Gravity
 import android.view.WindowManager
-import androidx.appcompat.widget.SwitchCompat
+import android.widget.RadioGroup
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 
@@ -20,24 +20,16 @@ class VideoSettingsDialogFragment : DialogFragment() {
 
         dialog.setContentView(view)
 
-        view.findViewById<SwitchCompat>(
-            R.id.switchFloatingWindow
-        ).apply {
-            // 明确设置自定义 Drawable
-            thumbDrawable = androidx.appcompat.content.res.AppCompatResources
-                .getDrawable(context, R.drawable.switch_thumb)
-
-            trackDrawable = androidx.appcompat.content.res.AppCompatResources
-                .getDrawable(context, R.drawable.switch_track)
-
-            // 禁止主题 Tint 覆盖自定义颜色
-            thumbTintList = null
-            trackTintList = null
-
-            // 测试开启状态
-            isChecked = true
-            refreshDrawableState()
-        }
+        view.findViewById<RadioGroup>(R.id.groupPlaybackSpeed)
+            .setOnCheckedChangeListener { _, checkedId ->
+                when (checkedId) {
+                    R.id.speedNormal -> { /* 1.0 倍速 */ }
+                    R.id.speed125 -> { /* 1.25 倍速 */ }
+                    R.id.speed150 -> { /* 1.5 倍速 */ }
+                    R.id.speed200 -> { /* 2.0 倍速 */ }
+                    R.id.speed300 -> { /* 3.0 倍速 */ }
+                }
+            }
 
         return dialog
     }

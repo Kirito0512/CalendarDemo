@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 开启：蓝色，无边框 -->
+    <item android:state_checked="true">
+        <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <solid android:color="#006AE9"/>
+            <corners android:radius="16dp"/>
+        </shape>
+    </item>
+
+    <!-- 关闭：白色背景 + 灰色边框 -->
+    <item>
+        <shape xmlns:android="http://schemas.android.com/apk/res/android"
+            android:shape="rectangle">
+            <solid android:color="#CED2D9"/>
+            <corners android:radius="16dp"/>
+        </shape>
+    </item>
+
+</selector>
