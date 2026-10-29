@@ -61,4 +61,18 @@
         android:text="弹出弹窗"
         android:textColor="#1976D2"
         android:textSize="18sp" />
+    <!-- 视频进度条示例：深色背景便于观察半透明白色轨道 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="#262626">
+    <com.example.calendardemo.view.VideoSeekBar
+        android:id="@+id/videoSeekBar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:contentDescription="视频播放进度"
+        android:max="100"
+        android:progress="30" />
+    </FrameLayout>
 </LinearLayout>
