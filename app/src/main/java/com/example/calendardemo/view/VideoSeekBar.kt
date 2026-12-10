@@ -62,6 +62,8 @@ class VideoSeekBar @JvmOverloads constructor(
     private val expandOnLongPress = Runnable {
         if (touching && isEnabled) setExpanded(true)
     }
+    // 是否已经进入拖动状态
+    private var isDragging = false
 
     init {
         // 保留 48dp 触摸区域，视觉轨道的高度独立绘制。
@@ -125,11 +127,13 @@ class VideoSeekBar @JvmOverloads constructor(
                 touching = true
                 downX = event.x
                 downY = event.y
+                isDragging = false
                 removeCallbacks(expandOnLongPress)
                 postDelayed(expandOnLongPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
                 if (abs(event.x - downX) > touchSlop) {
+                    isDragging = true
                     removeCallbacks(expandOnLongPress)
                     setExpanded(true)
                 } else if (abs(event.y - downY) > touchSlop) {
@@ -137,7 +141,11 @@ class VideoSeekBar @JvmOverloads constructor(
                 }
             }
         }
-        val handled = super.onTouchEvent(event)
+        val handled = if (isDragging) {
+            super.onTouchEvent(event)
+        } else {
+            true
+        }
         if (event.actionMasked == MotionEvent.ACTION_UP ||
             event.actionMasked == MotionEvent.ACTION_CANCEL || !handled) {
             touching = false
