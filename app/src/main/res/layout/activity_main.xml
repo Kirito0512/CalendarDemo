@@ -12,60 +12,54 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <LinearLayout
+        <RadioGroup
+            android:id="@+id/rangeGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="15dp"
             android:layout_marginTop="40dp"
             android:orientation="horizontal">
 
-            <TextView
+            <RadioButton
                 android:id="@+id/btnDayRange"
+                style="@style/RangeOption"
                 android:layout_width="0dp"
                 android:layout_height="34dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_range_selected"
-                android:gravity="center"
+                android:checked="true"
                 android:text="日"
-                android:textColor="#1976D2"
-                android:textSize="18sp" />
+                android:textColor="#1976D2" />
 
-            <TextView
+            <RadioButton
                 android:id="@+id/btnWeekRange"
+                style="@style/RangeOption"
                 android:layout_width="0dp"
                 android:layout_height="34dp"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_range_unselected"
-                android:gravity="center"
                 android:text="周"
-                android:textColor="#30323A"
-                android:textSize="18sp" />
+                android:textColor="#30323A" />
 
-            <TextView
+            <RadioButton
                 android:id="@+id/btnMonthRange"
+                style="@style/RangeOption"
                 android:layout_width="0dp"
                 android:layout_height="34dp"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_range_unselected"
-                android:gravity="center"
                 android:text="月"
-                android:textColor="#30323A"
-                android:textSize="18sp" />
+                android:textColor="#30323A" />
 
-            <TextView
+            <RadioButton
                 android:id="@+id/btnYearRange"
+                style="@style/RangeOption"
                 android:layout_width="0dp"
                 android:layout_height="34dp"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_range_unselected"
-                android:gravity="center"
                 android:text="年"
-                android:textColor="#30323A"
-                android:textSize="18sp" />
-        </LinearLayout>
+                android:textColor="#30323A" />
+        </RadioGroup>
 
         <!-- 顶部日期 + 左右箭头（走势图切天 / 日历图切月共用） -->
         <LinearLayout

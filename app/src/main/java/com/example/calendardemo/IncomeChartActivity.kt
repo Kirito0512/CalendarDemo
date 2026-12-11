@@ -9,6 +9,8 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -60,10 +62,11 @@ class IncomeChartActivity : AppCompatActivity() {
     private lateinit var btnPrevDay: ImageView
     private lateinit var btnNextDay: ImageView
 
-    private lateinit var btnDayRange: TextView
-    private lateinit var btnWeekRange: TextView
-    private lateinit var btnMonthRange: TextView
-    private lateinit var btnYearRange: TextView
+    private lateinit var rangeGroup: RadioGroup
+    private lateinit var btnDayRange: RadioButton
+    private lateinit var btnWeekRange: RadioButton
+    private lateinit var btnMonthRange: RadioButton
+    private lateinit var btnYearRange: RadioButton
 
     private lateinit var tvIncome: TextView
     private lateinit var tvMaxIncomeDay: TextView
@@ -95,6 +98,7 @@ class IncomeChartActivity : AppCompatActivity() {
 
     private var currentRange = TimeRange.DAY
     private var currentChartTab = ChartTab.TREND
+    private var suppressRangeCheck = false
     private var currentCenterPosition = 0
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
@@ -126,6 +130,7 @@ class IncomeChartActivity : AppCompatActivity() {
         btnPrevDay = findViewById(R.id.btnPrevDay)
         btnNextDay = findViewById(R.id.btnNextDay)
 
+        rangeGroup = findViewById(R.id.rangeGroup)
         btnDayRange = findViewById(R.id.btnDayRange)
         btnWeekRange = findViewById(R.id.btnWeekRange)
         btnMonthRange = findViewById(R.id.btnMonthRange)
@@ -210,36 +215,46 @@ class IncomeChartActivity : AppCompatActivity() {
     }
 
     private fun setupRangeButtons() {
+        rangeGroup.setOnCheckedChangeListener { _, checkedId ->
+            if (checkedId == View.NO_ID || suppressRangeCheck) {
+                return@setOnCheckedChangeListener
+            }
+
+            val range = rangeFromCheckedId(checkedId) ?: return@setOnCheckedChangeListener
+
+            // 日历图目前只实现“按日”，周 / 月 / 年点击后恢复到当前生效的选项。
+            if (currentChartTab == ChartTab.CALENDAR && range != TimeRange.DAY) {
+                suppressRangeCheck = true
+                rangeGroup.check(checkedIdFor(currentRange))
+                suppressRangeCheck = false
+                updateRangeTextColors()
+                return@setOnCheckedChangeListener
+            }
+
+            switchRange(range)
+        }
+
+        // 日历图下重复点击“日”仍需要重新渲染日历。
         btnDayRange.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                // 日历图目前只实现“按日”，切回按日后同步走势图数据并渲染日历。
-                if (currentRange != TimeRange.DAY) {
-                    switchRange(TimeRange.DAY)
-                }
                 renderCalendarTab()
-            } else {
-                switchRange(TimeRange.DAY)
             }
         }
+    }
 
-        btnWeekRange.setOnClickListener {
-            // 日历图下按周 / 按月 / 按年的效果暂未实现。
-            if (currentChartTab == ChartTab.TREND) {
-                switchRange(TimeRange.WEEK)
-            }
-        }
+    private fun rangeFromCheckedId(id: Int): TimeRange? = when (id) {
+        R.id.btnDayRange -> TimeRange.DAY
+        R.id.btnWeekRange -> TimeRange.WEEK
+        R.id.btnMonthRange -> TimeRange.MONTH
+        R.id.btnYearRange -> TimeRange.YEAR
+        else -> null
+    }
 
-        btnMonthRange.setOnClickListener {
-            if (currentChartTab == ChartTab.TREND) {
-                switchRange(TimeRange.MONTH)
-            }
-        }
-
-        btnYearRange.setOnClickListener {
-            if (currentChartTab == ChartTab.TREND) {
-                switchRange(TimeRange.YEAR)
-            }
-        }
+    private fun checkedIdFor(range: TimeRange): Int = when (range) {
+        TimeRange.DAY -> R.id.btnDayRange
+        TimeRange.WEEK -> R.id.btnWeekRange
+        TimeRange.MONTH -> R.id.btnMonthRange
+        TimeRange.YEAR -> R.id.btnYearRange
     }
 
     private fun switchRange(range: TimeRange, force: Boolean = false) {
@@ -248,7 +263,7 @@ class IncomeChartActivity : AppCompatActivity() {
         }
 
         currentRange = range
-        updateRangeButtonsStyle()
+        updateRangeTextColors()
 
         recyclerView.stopScroll()
         pendingTargetPosition = RecyclerView.NO_POSITION
@@ -280,21 +295,19 @@ class IncomeChartActivity : AppCompatActivity() {
         updateArrowButtonsState(defaultPosition)
     }
 
-    private fun updateRangeButtonsStyle() {
-        applyRangeButtonState(btnDayRange, currentRange == TimeRange.DAY)
-        applyRangeButtonState(btnWeekRange, currentRange == TimeRange.WEEK)
-        applyRangeButtonState(btnMonthRange, currentRange == TimeRange.MONTH)
-        applyRangeButtonState(btnYearRange, currentRange == TimeRange.YEAR)
-    }
-
-    private fun applyRangeButtonState(button: TextView, isSelected: Boolean) {
-        if (isSelected) {
-            button.setBackgroundResource(R.drawable.bg_range_selected)
-            button.setTextColor(Color.parseColor("#1976D2"))
-        } else {
-            button.setBackgroundResource(R.drawable.bg_range_unselected)
-            button.setTextColor(Color.parseColor("#30323A"))
-        }
+    private fun updateRangeTextColors() {
+        btnDayRange.setTextColor(
+            Color.parseColor(if (currentRange == TimeRange.DAY) "#1976D2" else "#30323A")
+        )
+        btnWeekRange.setTextColor(
+            Color.parseColor(if (currentRange == TimeRange.WEEK) "#1976D2" else "#30323A")
+        )
+        btnMonthRange.setTextColor(
+            Color.parseColor(if (currentRange == TimeRange.MONTH) "#1976D2" else "#30323A")
+        )
+        btnYearRange.setTextColor(
+            Color.parseColor(if (currentRange == TimeRange.YEAR) "#1976D2" else "#30323A")
+        )
     }
 
     private fun setupChartTabs() {
