@@ -3,20 +3,29 @@ package com.example.calendardemo
 import android.graphics.Color
 import android.graphics.RenderEffect
 import android.graphics.Shader
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
+import com.example.calendardemo.data.CalendarDayCell
+import com.example.calendardemo.data.CalendarMonth
 import com.example.calendardemo.data.IncomeItem
+import org.json.JSONArray
+import org.json.JSONObject
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import kotlin.math.abs
+import kotlin.math.ceil
 
 class IncomeChartActivity : AppCompatActivity() {
 
@@ -28,6 +37,9 @@ class IncomeChartActivity : AppCompatActivity() {
         private const val WEEK_REAL_DATA_COUNT = 400
         private const val MONTH_REAL_DATA_COUNT = 50
         private const val YEAR_REAL_DATA_COUNT = 10
+
+        private const val CALENDAR_ASSET_FILE = "calendar_2026_mock.json"
+        private const val CALENDAR_COLUMNS = 7
     }
 
     private enum class TimeRange {
@@ -35,6 +47,11 @@ class IncomeChartActivity : AppCompatActivity() {
         WEEK,
         MONTH,
         YEAR
+    }
+
+    private enum class ChartTab {
+        TREND,
+        CALENDAR
     }
 
     private lateinit var recyclerView: RecyclerView
@@ -57,22 +74,41 @@ class IncomeChartActivity : AppCompatActivity() {
     private lateinit var privacyOverlay: View
     private lateinit var btnTogglePrivacy: TextView
 
+    private lateinit var chartContainer: View
+    private lateinit var bottomDateRow: View
+    private lateinit var trendSpacer: View
+
+    private lateinit var calendarContainer: LinearLayout
+    private lateinit var calendarWeekHeader: View
+    private lateinit var calendarRecyclerView: RecyclerView
+    private lateinit var tvCalendarHint: TextView
+    private lateinit var tabCalendar: TextView
+    private lateinit var tabTrend: TextView
+
     private lateinit var adapter: IncomeAdapter
     private lateinit var snapHelper: LinearSnapHelper
     private lateinit var layoutManager: LinearLayoutManager
+    private lateinit var calendarAdapter: CalendarGridAdapter
 
     private val data = mutableListOf<IncomeItem>()
     private val rangeDataMap = mutableMapOf<TimeRange, List<IncomeItem>>()
 
     private var currentRange = TimeRange.DAY
+    private var currentChartTab = ChartTab.TREND
     private var currentCenterPosition = 0
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
     private var itemSlotWidthPx = 0
     private var useLastItemOnFirstLoad = true
 
+    private var calendarMonths: List<CalendarMonth> = emptyList()
+    private var selectedCalendarDate: LocalDate = LocalDate.now()
+    private var isDayIncomeLoaded = false
+
     private val fullDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
     private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
+    private val calendarHeaderFormatter = DateTimeFormatter.ofPattern("yyyy年M月d日")
+    private val calendarMonthFormatter = DateTimeFormatter.ofPattern("yyyy年M月")
 
     private val firstRealIndex: Int
         get() = SIDE_PLACEHOLDER_COUNT
@@ -104,13 +140,26 @@ class IncomeChartActivity : AppCompatActivity() {
         privacyOverlay = findViewById(R.id.privacyOverlay)
         btnTogglePrivacy = findViewById(R.id.btnTogglePrivacy)
 
+        chartContainer = findViewById(R.id.chartContainer)
+        bottomDateRow = findViewById(R.id.bottomDateRow)
+        trendSpacer = findViewById(R.id.trendSpacer)
+        calendarContainer = findViewById(R.id.calendarContainer)
+        calendarWeekHeader = findViewById(R.id.calendarWeekHeader)
+        calendarRecyclerView = findViewById(R.id.calendarRecyclerView)
+        tvCalendarHint = findViewById(R.id.tvCalendarHint)
+        tabCalendar = findViewById(R.id.tabCalendar)
+        tabTrend = findViewById(R.id.tabTrend)
+
         prepareRangeData()
         setupRecyclerView()
+        setupCalendarGrid()
         setupDateArrows()
         setupRangeButtons()
+        setupChartTabs()
         setupPrivacyMask()
 
         switchRange(TimeRange.DAY, force = true)
+        switchChartTab(ChartTab.TREND, force = true)
     }
 
     private fun setupPrivacyMask() {
@@ -162,19 +211,34 @@ class IncomeChartActivity : AppCompatActivity() {
 
     private fun setupRangeButtons() {
         btnDayRange.setOnClickListener {
-            switchRange(TimeRange.DAY)
+            if (currentChartTab == ChartTab.CALENDAR) {
+                // 日历图目前只实现“按日”，切回按日后同步走势图数据并渲染日历。
+                if (currentRange != TimeRange.DAY) {
+                    switchRange(TimeRange.DAY)
+                }
+                renderCalendarTab()
+            } else {
+                switchRange(TimeRange.DAY)
+            }
         }
 
         btnWeekRange.setOnClickListener {
-            switchRange(TimeRange.WEEK)
+            // 日历图下按周 / 按月 / 按年的效果暂未实现。
+            if (currentChartTab == ChartTab.TREND) {
+                switchRange(TimeRange.WEEK)
+            }
         }
 
         btnMonthRange.setOnClickListener {
-            switchRange(TimeRange.MONTH)
+            if (currentChartTab == ChartTab.TREND) {
+                switchRange(TimeRange.MONTH)
+            }
         }
 
         btnYearRange.setOnClickListener {
-            switchRange(TimeRange.YEAR)
+            if (currentChartTab == ChartTab.TREND) {
+                switchRange(TimeRange.YEAR)
+            }
         }
     }
 
@@ -233,13 +297,366 @@ class IncomeChartActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupChartTabs() {
+        tabCalendar.setOnClickListener {
+            switchChartTab(ChartTab.CALENDAR)
+        }
+
+        tabTrend.setOnClickListener {
+            switchChartTab(ChartTab.TREND)
+        }
+    }
+
+    /**
+     * 只切换底部“日历图 / 走势图”的内容，不改动顶部日 / 周 / 月 / 年的选中态。
+     */
+    private fun switchChartTab(tab: ChartTab, force: Boolean = false) {
+        if (!force && currentChartTab == tab) {
+            return
+        }
+
+        currentChartTab = tab
+        updateChartTabStyle()
+
+        val showTrend = tab == ChartTab.TREND
+
+        chartContainer.visibility = if (showTrend) View.VISIBLE else View.GONE
+        tvIncome.visibility = if (showTrend) View.VISIBLE else View.GONE
+        bottomDateRow.visibility = if (showTrend) View.VISIBLE else View.GONE
+        tvMaxIncomeDay.visibility = if (showTrend) View.VISIBLE else View.GONE
+        calendarContainer.visibility = if (showTrend) View.GONE else View.VISIBLE
+        trendSpacer.visibility = if (showTrend) View.VISIBLE else View.GONE
+
+        recyclerView.stopScroll()
+
+        if (showTrend) {
+            if (!force) {
+                updateCenterItemByPosition(currentCenterPosition)
+            }
+        } else {
+            renderCalendarTab()
+        }
+    }
+
+    private fun updateChartTabStyle() {
+        applyChartTabStyle(tabCalendar, currentChartTab == ChartTab.CALENDAR)
+        applyChartTabStyle(tabTrend, currentChartTab == ChartTab.TREND)
+    }
+
+    private fun applyChartTabStyle(button: TextView, isSelected: Boolean) {
+        if (isSelected) {
+            button.setBackgroundResource(R.drawable.bg_chart_tab_selected)
+            button.setTextColor(Color.parseColor("#1F2329"))
+            button.setTypeface(null, Typeface.BOLD)
+        } else {
+            button.background = null
+            button.setTextColor(Color.parseColor("#8A8F99"))
+            button.setTypeface(null, Typeface.NORMAL)
+        }
+    }
+
+    private fun setupCalendarGrid() {
+        calendarAdapter =
+            CalendarGridAdapter(
+                mutableListOf(),
+                selectedCalendarDate
+            ) { cell ->
+                onCalendarCellClick(cell)
+            }
+
+        val layoutManager =
+            GridLayoutManager(this, CALENDAR_COLUMNS)
+        calendarRecyclerView.layoutManager = layoutManager
+        calendarRecyclerView.adapter = calendarAdapter
+        calendarRecyclerView.itemAnimator = null    }
+
+    private fun renderCalendarTab() {
+        if (currentRange != TimeRange.DAY) {
+            calendarWeekHeader.visibility = View.GONE
+            calendarRecyclerView.visibility = View.GONE
+            tvCalendarHint.visibility = View.VISIBLE
+            tvCalendarHint.text = "按周 / 按月 / 按年的日历图暂未开放"
+            tvDate.text = selectedCalendarDate.format(calendarMonthFormatter)
+            setCalendarArrowsEnabled(false, false)
+            return
+        }
+
+        calendarWeekHeader.visibility = View.VISIBLE
+        calendarRecyclerView.visibility = View.VISIBLE
+        tvCalendarHint.visibility = View.GONE
+
+        if (!isDayIncomeLoaded) {
+            fetchDayIncome()
+        }
+
+        if (calendarMonths.isEmpty()) {
+            calendarWeekHeader.visibility = View.GONE
+            calendarRecyclerView.visibility = View.GONE
+            tvCalendarHint.visibility = View.VISIBLE
+            tvCalendarHint.text = "日历数据加载失败"
+            setCalendarArrowsEnabled(false, false)
+            return
+        }
+
+        renderCalendarMonth()
+    }
+
+    /**
+     * 读取 assets 里的 calendar_2026_mock.json。
+     * calendarList 每项是一个月，calendarCell 是该月从周日起的每日小方格。
+     */
+    private fun fetchDayIncome() {
+        val raw = try {
+            assets.open(CALENDAR_ASSET_FILE)
+                .bufferedReader()
+                .use { it.readText() }
+        } catch (e: Exception) {
+            null
+        }
+
+        if (raw == null) {
+            return
+        }
+
+        val parsed = try {
+            parseCalendarMonths(raw)
+        } catch (e: Exception) {
+            emptyList()
+        }
+
+        if (parsed.isEmpty()) {
+            return
+        }
+
+        calendarMonths = parsed
+        isDayIncomeLoaded = true
+
+        val months = parsed.map { it.month }
+        val today = LocalDate.now()
+        val todayMonth = YearMonth.from(today)
+
+        selectedCalendarDate =
+            if (months.contains(todayMonth)) {
+                today
+            } else {
+                months.last().atDay(1)
+            }
+    }
+
+    private fun parseCalendarMonths(raw: String): List<CalendarMonth> {
+        val result = mutableListOf<CalendarMonth>()
+        val calendarList =
+            JSONObject(raw).optJSONArray("calendarList")
+                ?: JSONArray()
+
+        for (i in 0 until calendarList.length()) {
+            val monthJson =
+                calendarList.optJSONObject(i) ?: continue
+
+            val month = try {
+                YearMonth.parse(monthJson.optString("calendarDate"))
+            } catch (e: Exception) {
+                continue
+            }
+
+            val cellJson =
+                monthJson.optJSONArray("calendarCell")
+                    ?: JSONArray()
+
+            val cells = mutableListOf<CalendarDayCell>()
+
+            for (j in 0 until cellJson.length()) {
+                val item =
+                    cellJson.optJSONObject(j) ?: continue
+
+                val date = try {
+                    LocalDate.parse(item.optString("date"))
+                } catch (e: Exception) {
+                    continue
+                }
+
+                val income =
+                    item.optString("income")
+                        .toDoubleOrNull() ?: 0.0
+
+                val displayDate =
+                    item.optString("displayDate")
+                        .ifEmpty { date.dayOfMonth.toString() }
+
+                cells.add(
+                    CalendarDayCell(
+                        displayDate = displayDate,
+                        date = date,
+                        income = income,
+                        incomeText = formatCalendarIncome(income),
+                        isCurrentMonth =
+                            YearMonth.from(date) == month
+                    )
+                )
+            }
+
+            result.add(
+                CalendarMonth(
+                    month = month,
+                    cells = cells
+                )
+            )
+        }
+
+        return result.sortedBy { it.month }
+    }
+
+    private fun renderCalendarMonth() {
+        val targetMonth = YearMonth.from(selectedCalendarDate)
+        val monthData =
+            calendarMonths.firstOrNull { it.month == targetMonth }
+
+        if (monthData == null) {
+            calendarWeekHeader.visibility = View.GONE
+            calendarRecyclerView.visibility = View.GONE
+            tvCalendarHint.visibility = View.VISIBLE
+            tvCalendarHint.text = "暂无该月收益数据"
+            setCalendarArrowsEnabled(false, false)
+            return
+        }
+
+        calendarWeekHeader.visibility = View.VISIBLE
+        calendarRecyclerView.visibility = View.VISIBLE
+        tvCalendarHint.visibility = View.GONE
+
+        calendarAdapter.setData(
+            monthData.cells,
+            selectedCalendarDate
+        )
+
+        tvDate.text =
+            selectedCalendarDate.format(calendarHeaderFormatter)
+
+        updateCalendarArrowState(targetMonth)
+        adjustCalendarCellHeight(monthData.cells.size)
+    }
+
+    private fun moveCalendarMonth(offset: Int) {
+        if (currentChartTab != ChartTab.CALENDAR ||
+            currentRange != TimeRange.DAY ||
+            calendarMonths.isEmpty()
+        ) {
+            return
+        }
+
+        val currentMonth = YearMonth.from(selectedCalendarDate)
+        val currentIndex =
+            calendarMonths.indexOfFirst { it.month == currentMonth }
+
+        if (currentIndex < 0) {
+            return
+        }
+
+        val targetIndex =
+            (currentIndex + offset)
+                .coerceIn(0, calendarMonths.lastIndex)
+
+        if (targetIndex == currentIndex) {
+            return
+        }
+
+        val targetMonth = calendarMonths[targetIndex].month
+        val targetDay =
+            selectedCalendarDate.dayOfMonth
+                .coerceAtMost(targetMonth.lengthOfMonth())
+
+        selectedCalendarDate = targetMonth.atDay(targetDay)
+        renderCalendarMonth()
+    }
+
+    private fun onCalendarCellClick(cell: CalendarDayCell) {
+        val cellMonth = YearMonth.from(cell.date)
+
+        if (calendarMonths.none { it.month == cellMonth }) {
+            return
+        }
+
+        selectedCalendarDate = cell.date
+        renderCalendarMonth()
+    }
+
+    private fun updateCalendarArrowState(month: YearMonth) {
+        val index =
+            calendarMonths.indexOfFirst { it.month == month }
+
+        val canGoPrev = index > 0
+        val canGoNext =
+            index >= 0 && index < calendarMonths.lastIndex
+
+        setCalendarArrowsEnabled(canGoPrev, canGoNext)
+    }
+
+    private fun setCalendarArrowsEnabled(
+        canGoPrev: Boolean,
+        canGoNext: Boolean
+    ) {
+        btnPrevDay.isEnabled = canGoPrev
+        btnPrevDay.isClickable = canGoPrev
+        btnNextDay.isEnabled = canGoNext
+        btnNextDay.isClickable = canGoNext
+    }
+
+    /**
+     * 按当月行数均分可用高度，让 4 / 5 / 6 行的月份都能铺满卡片。
+     */
+    private fun adjustCalendarCellHeight(cellCount: Int) {
+        if (cellCount <= 0) return
+
+        val rows =
+            ceil(cellCount.toDouble() / CALENDAR_COLUMNS)
+                .toInt()
+                .coerceAtLeast(1)
+
+        calendarRecyclerView.post {
+            val availableHeight =
+                calendarRecyclerView.height -
+                        calendarRecyclerView.paddingTop -
+                        calendarRecyclerView.paddingBottom
+
+            if (availableHeight <= 0) {
+                return@post
+            }
+
+            val density = resources.displayMetrics.density
+            val minHeight = (40 * density).toInt()
+            val maxHeight = (72 * density).toInt()
+
+            val height =
+                (availableHeight / rows)
+                    .coerceIn(minHeight, maxHeight)
+
+            calendarAdapter.setCellHeight(height)
+        }
+    }
+
+    private fun formatCalendarIncome(income: Double): String {
+        return when {
+            income > 0 -> String.format("+%.2f", income)
+            income < 0 -> String.format("%.2f", income)
+            else -> "0.00"
+        }
+    }
+
     private fun setupDateArrows() {
         btnPrevDay.setOnClickListener {
-            moveToDay(-1)
+            if (currentChartTab == ChartTab.CALENDAR) {
+                moveCalendarMonth(-1)
+            } else {
+                moveToDay(-1)
+            }
         }
 
         btnNextDay.setOnClickListener {
-            moveToDay(1)
+            if (currentChartTab == ChartTab.CALENDAR) {
+                moveCalendarMonth(1)
+            } else {
+                moveToDay(1)
+            }
         }
     }
 
@@ -570,6 +987,11 @@ class IncomeChartActivity : AppCompatActivity() {
         }
 
         currentCenterPosition = position
+
+        if (currentChartTab == ChartTab.CALENDAR) {
+            return
+        }
+
         updateArrowButtonsState(position)
 
         val item = data[position]
@@ -600,6 +1022,10 @@ class IncomeChartActivity : AppCompatActivity() {
     }
 
     private fun updateArrowButtonsState(position: Int) {
+        if (currentChartTab != ChartTab.TREND) {
+            return
+        }
+
         val atLeftEdge = position <= firstRealIndex
         val atRightEdge = position >= lastRealIndex
 

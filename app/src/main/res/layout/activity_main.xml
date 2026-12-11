@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <LinearLayout
@@ -28,7 +28,7 @@
                 android:gravity="center"
                 android:text="日"
                 android:textColor="#1976D2"
-                android:textSize="18sp"/>
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/btnWeekRange"
@@ -40,7 +40,7 @@
                 android:gravity="center"
                 android:text="周"
                 android:textColor="#30323A"
-                android:textSize="18sp"/>
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/btnMonthRange"
@@ -52,7 +52,7 @@
                 android:gravity="center"
                 android:text="月"
                 android:textColor="#30323A"
-                android:textSize="18sp"/>
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/btnYearRange"
@@ -64,16 +64,16 @@
                 android:gravity="center"
                 android:text="年"
                 android:textColor="#30323A"
-                android:textSize="18sp"/>
+                android:textSize="18sp" />
         </LinearLayout>
 
-        <!-- 顶部日期 + 左右箭头 -->
+        <!-- 顶部日期 + 左右箭头（走势图切天 / 日历图切月共用） -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
             android:layout_marginHorizontal="80dp"
+            android:layout_marginTop="24dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -81,40 +81,40 @@
                 android:id="@+id/btnPrevDay"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:gravity="center"
-                android:src="@drawable/prev_day_drawable"
                 android:background="@drawable/prev_day_bg"
-                android:textColor="#666666"
-                android:textSize="18sp"
-                android:scaleType="center"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true"
+                android:gravity="center"
+                android:scaleType="center"
+                android:src="@drawable/prev_day_drawable"
+                android:textColor="#666666"
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/tvDate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="4dp"
-                tools:text="2026年5月18日"
-                android:maxLines="1"
-                android:gravity="center"
-                android:ellipsize="end"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
                 android:textSize="16sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                tools:text="2026年5月18日" />
 
             <ImageView
                 android:id="@+id/btnNextDay"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:gravity="center"
-                android:src="@drawable/next_day_drawable"
                 android:background="@drawable/prev_day_bg"
-                android:textColor="#666666"
-                android:textSize="18sp"
-                android:scaleType="center"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true"
+                android:gravity="center"
+                android:scaleType="center"
+                android:src="@drawable/next_day_drawable"
+                android:textColor="#666666"
+                android:textSize="18sp" />
 
         </LinearLayout>
 
@@ -123,13 +123,13 @@
             android:id="@+id/tvIncome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
-            android:textColor="#666666"
-            android:text="0.00"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginTop="24dp"
+            android:text="0.00"
+            android:textColor="#666666"
+            android:textSize="20sp" />
 
-        <!-- 图表区域 -->
+        <!-- 走势图区域 -->
         <FrameLayout
             android:id="@+id/chartContainer"
             android:layout_width="match_parent"
@@ -147,42 +147,42 @@
                     android:layout_height="match_parent"
                     android:layout_marginTop="15dp">
 
-                <com.example.calendardemo.view.CenterDashedLineView
-                    android:id="@+id/line_view_1"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    app:layout_constraintVertical_chainStyle="spread_inside"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toTopOf="@+id/line_view_2"/>
+                    <com.example.calendardemo.view.CenterDashedLineView
+                        android:id="@+id/line_view_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        app:layout_constraintBottom_toTopOf="@+id/line_view_2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_chainStyle="spread_inside" />
 
                     <com.example.calendardemo.view.CenterDashedLineView
                         android:id="@+id/line_view_2"
                         android:layout_width="match_parent"
                         android:layout_height="0.5dp"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toTopOf="@+id/line_view_3"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/line_view_1"
-                        app:layout_constraintBottom_toTopOf="@+id/line_view_3"/>
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/line_view_1" />
 
                     <com.example.calendardemo.view.CenterDashedLineView
                         android:id="@+id/line_view_3"
                         android:layout_width="match_parent"
                         android:layout_height="0.5dp"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toTopOf="@+id/line_view_4"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/line_view_2"
-                        app:layout_constraintBottom_toTopOf="@+id/line_view_4"/>
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/line_view_2" />
 
                     <com.example.calendardemo.view.CenterDashedLineView
                         android:id="@+id/line_view_4"
                         android:layout_width="match_parent"
                         android:layout_height="0.5dp"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/line_view_3"
-                        app:layout_constraintBottom_toBottomOf="parent"/>
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/line_view_3" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -191,19 +191,17 @@
                     android:layout_width="1dp"
                     android:layout_height="match_parent"
                     android:layout_gravity="center_horizontal"
-                    android:background="#999999"/>
+                    android:background="#999999" />
 
                 <!-- RecyclerView -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerView"
-                    tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
-
+                    android:layout_height="match_parent"
+                    tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             </FrameLayout>
 
-<!--            android:background="@drawable/bg_privacy_overlay"-->
             <FrameLayout
                 android:id="@+id/privacyOverlay"
                 android:layout_width="match_parent"
@@ -226,7 +224,7 @@
                         android:layout_height="wrap_content"
                         android:text="已隐藏收益数据和图表"
                         android:textColor="#FF333333"
-                        android:textSize="14sp"/>
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/btnTogglePrivacy"
@@ -237,13 +235,122 @@
                         android:gravity="center"
                         android:text="展示数据"
                         android:textColor="#FF006AE9"
-                        android:textSize="14sp"/>
+                        android:textSize="14sp" />
                 </LinearLayout>
             </FrameLayout>
 
         </FrameLayout>
 
+        <!-- 日历图区域 -->
         <LinearLayout
+            android:id="@+id/calendarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/calendarWeekHeader"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_marginHorizontal="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="日"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="一"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="二"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="三"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="四"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="五"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="六"
+                    android:textColor="#9A9EA6"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/calendarRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:paddingHorizontal="6dp" />
+
+                <TextView
+                    android:id="@+id/tvCalendarHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="按周 / 按月 / 按年的日历图暂未开放"
+                    android:textColor="#9298A1"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/bottomDateRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -254,42 +361,80 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="start"
                 android:textColor="#9E9E9E"
                 android:textSize="10sp"
-                android:gravity="start"
-                tools:text="2026-03-23"/>
+                tools:text="2026-03-23" />
 
             <TextView
                 android:id="@+id/tvCenterDate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="center"
                 android:textColor="#9E9E9E"
                 android:textSize="10sp"
-                android:gravity="center"
-                tools:text="2026-04-12"/>
+                tools:text="2026-04-12" />
 
             <TextView
                 android:id="@+id/tvRightDate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="end"
                 android:textColor="#9E9E9E"
                 android:textSize="10sp"
-                android:gravity="end"
-                tools:text="2026-04-23"/>
+                tools:text="2026-04-23" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMaxIncomeDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:textColor="#666666"
+            android:textSize="14sp"
+            tools:text="最大收益/亏损：2026-02-24  -98.00" />
+
+        <!-- 走势图模式下把切换栏推到底部，日历图模式下由日历区域撑满 -->
+        <View
+            android:id="@+id/trendSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- 日历图 / 走势图 切换 -->
+        <LinearLayout
+            android:id="@+id/chartTabBar"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="22dp"
+            android:background="@drawable/bg_chart_tab_container"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/tabCalendar"
+                android:layout_width="88dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="日历图"
+                android:textColor="#8A8F99"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tabTrend"
+                android:layout_width="88dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="走势图"
+                android:textColor="#8A8F99"
+                android:textSize="13sp" />
         </LinearLayout>
 
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvMaxIncomeDay"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="24dp"
-        android:textSize="14sp"
-        android:textColor="#666666"
-        tools:text="最大收益/亏损：2026-02-24  -98.00"/>
 
 </FrameLayout>
