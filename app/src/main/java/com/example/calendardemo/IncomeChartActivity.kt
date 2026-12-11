@@ -104,7 +104,8 @@ class IncomeChartActivity : AppCompatActivity() {
     private var useLastItemOnFirstLoad = true
 
     private var calendarMonths: List<CalendarMonthJson> = emptyList()
-    private var selectedCalendarDate: String = DateUtils.today()
+    // 初始为空，等 JSON 反序列化后取 isCurrent == "1" 的那条数据
+    private var selectedCalendarDate: String = ""
     private var isDayIncomeLoaded = false
 
     private val firstRealIndex: Int
@@ -436,21 +437,22 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        calendarMonths = months
+        // 避免反复读取 assets，成功后不再重试
         isDayIncomeLoaded = true
 
-        val today = DateUtils.today()
-        val todayMonth = DateUtils.monthOf(today)
+        // 取第一条 isCurrent == "1" 的数据作为默认选中日期
+        val currentCell = months.asSequence()
+            .flatMap { it.calendarCell.orEmpty().asSequence() }
+            .firstOrNull { it.isCurrent == "1" }
 
-        selectedCalendarDate =
-            if (months.any { it.calendarDate == todayMonth }) {
-                today
-            } else {
-                DateUtils.dateOf(
-                    months.last().calendarDate.orEmpty(),
-                    1
-                )
-            }
+        val currentDate = currentCell?.date
+        if (currentDate.isNullOrEmpty()) {
+            // 没有 isCurrent 数据则不展示日历内容
+            return
+        }
+
+        calendarMonths = months
+        selectedCalendarDate = currentDate
     }
 
     private fun renderCalendarMonth() {
@@ -486,6 +488,7 @@ class IncomeChartActivity : AppCompatActivity() {
         adjustCalendarCellHeight(cells.size)
     }
 
+    // 日视图时，切换到上个月、下个月的日视图
     private fun moveCalendarMonth(offset: Int) {
         if (currentChartTab != ChartTab.CALENDAR ||
             currentRange != TimeRange.DAY ||
@@ -494,6 +497,7 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
+        // 当前选中月份
         val currentMonth = DateUtils.monthOf(selectedCalendarDate)
         val currentIndex =
             calendarMonths.indexOfFirst { it.calendarDate == currentMonth }
@@ -501,7 +505,7 @@ class IncomeChartActivity : AppCompatActivity() {
         if (currentIndex < 0) {
             return
         }
-
+        // 查找要跳转的月份
         val targetIndex =
             (currentIndex + offset)
                 .coerceIn(0, calendarMonths.lastIndex)
@@ -512,11 +516,13 @@ class IncomeChartActivity : AppCompatActivity() {
 
         val targetMonth =
             calendarMonths[targetIndex].calendarDate ?: return
-        val targetDay =
-            DateUtils.dayOfMonth(selectedCalendarDate)
-                .coerceAtMost(DateUtils.daysInMonth(targetMonth))
 
-        selectedCalendarDate = DateUtils.dateOf(targetMonth, targetDay)
+        // 切月后默认选中目标月的最后一天
+        selectedCalendarDate =
+            DateUtils.dateOf(
+                targetMonth,
+                DateUtils.daysInMonth(targetMonth)
+            )
         renderCalendarMonth()
     }
 

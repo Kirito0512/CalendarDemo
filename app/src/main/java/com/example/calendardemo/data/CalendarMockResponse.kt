@@ -18,5 +18,6 @@ data class CalendarCellJson(
     val displayDate: String? = null,
     val type: String? = null,
     val date: String? = null,
-    val income: String? = null
+    val income: String? = null,
+    val isCurrent: String? = null
 )
