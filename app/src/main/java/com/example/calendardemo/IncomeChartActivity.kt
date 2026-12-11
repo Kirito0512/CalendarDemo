@@ -378,6 +378,9 @@ class IncomeChartActivity : AppCompatActivity() {
         calendarRecyclerView.adapter = calendarAdapter
         calendarRecyclerView.itemAnimator = null    }
 
+    /**
+     * 点击底部走势图、日历图的响应事件
+     */
     private fun renderCalendarTab() {
         if (currentRange != TimeRange.DAY) {
             calendarWeekHeader.visibility = View.GONE
@@ -514,18 +517,26 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        val targetMonth =
-            calendarMonths[targetIndex].calendarDate ?: return
+        // calendarCell 里混有上月补位日和当月日：
+        // type == "1" 表示属于上个月，只用于补齐一周；
+        // type == "2" 表示属于 calendarDate 对应的月份。
+        // 因此最后一个 type == "2" 的条目就是该月最后一天，直接用它的 date 作为选中日期，
+        // 不再通过 Calendar 计算月末，避免与 JSON 数据不一致。
+        val targetDate = calendarMonths[targetIndex]
+            .calendarCell.orEmpty()
+            .lastOrNull { it.type == "2" }
+            ?.date
 
-        // 切月后默认选中目标月的最后一天
-        selectedCalendarDate =
-            DateUtils.dateOf(
-                targetMonth,
-                DateUtils.daysInMonth(targetMonth)
-            )
+        // 目标月没有 type == "2" 的格子时（数据异常），保持当前选中不变
+        if (targetDate.isNullOrEmpty()) {
+            return
+        }
+
+        selectedCalendarDate = targetDate
         renderCalendarMonth()
     }
 
+    // 点击日历日视图item，点击事件
     private fun onCalendarCellClick(cell: CalendarCellJson) {
         val cellDate = cell.date ?: return
         val cellMonth = DateUtils.monthOf(cellDate)
