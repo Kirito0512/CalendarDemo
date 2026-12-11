@@ -18,12 +18,13 @@ import java.math.RoundingMode
  */
 class CalendarGridAdapter(
     private val cells: MutableList<CalendarCellJson>,
-    private var month: String,
     private var selectedDate: String?,
     private val onCellClick: (CalendarCellJson) -> Unit
 ) : RecyclerView.Adapter<CalendarGridAdapter.VH>() {
 
     companion object {
+        /** type == "2" 表示该格子属于当前月份，type == "1" 是上个月的补位日期 */
+        private const val TYPE_CURRENT_MONTH = "2"
         private const val COLOR_DATE = "#30323A"
         private const val COLOR_INCOME_POSITIVE = "#F2545B"
         private const val COLOR_INCOME_NEGATIVE = "#23A26D"
@@ -60,7 +61,8 @@ class CalendarGridAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val cell = cells[position]
         val isSelected = selectedDate != null && selectedDate == cell.date
-        val isCurrentMonth = cell.date?.startsWith("$month-") == true
+        // 由 type 判断是否为本月格子，不再依赖日期字符串前缀
+        val isCurrentMonth = cell.type == TYPE_CURRENT_MONTH
 
         applyCellHeight(holder)
 
@@ -130,12 +132,10 @@ class CalendarGridAdapter(
 
     fun setData(
         newCells: List<CalendarCellJson>,
-        newMonth: String,
         newSelectedDate: String?
     ) {
         cells.clear()
         cells.addAll(newCells)
-        month = newMonth
         selectedDate = newSelectedDate
         notifyDataSetChanged()
     }
