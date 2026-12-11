@@ -6,8 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.calendardemo.data.CalendarDayCell
-import java.time.LocalDate
+import com.example.calendardemo.data.CalendarCellJson
+import java.math.BigDecimal
+import java.math.RoundingMode
 
 /**
  * 日历图的 7 列网格适配器。
@@ -16,9 +17,10 @@ import java.time.LocalDate
  * 选中日期用红色圆角块高亮。
  */
 class CalendarGridAdapter(
-    private val cells: MutableList<CalendarDayCell>,
-    private var selectedDate: LocalDate?,
-    private val onCellClick: (CalendarDayCell) -> Unit
+    private val cells: MutableList<CalendarCellJson>,
+    private var month: String,
+    private var selectedDate: String?,
+    private val onCellClick: (CalendarCellJson) -> Unit
 ) : RecyclerView.Adapter<CalendarGridAdapter.VH>() {
 
     companion object {
@@ -57,12 +59,13 @@ class CalendarGridAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val cell = cells[position]
-        val isSelected = selectedDate == cell.date
+        val isSelected = selectedDate != null && selectedDate == cell.date
+        val isCurrentMonth = cell.date?.startsWith("$month-") == true
 
         applyCellHeight(holder)
 
-        holder.tvDay.text = cell.displayDate
-        holder.tvIncome.text = cell.incomeText
+        holder.tvDay.text = displayDay(cell)
+        holder.tvIncome.text = formatIncome(cell.income)
 
         if (isSelected) {
             holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell_selected)
@@ -74,19 +77,20 @@ class CalendarGridAdapter(
 
         holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell)
         holder.itemView.alpha =
-            if (cell.isCurrentMonth) 1f else ALPHA_OUT_OF_MONTH
+            if (isCurrentMonth) 1f else ALPHA_OUT_OF_MONTH
 
-        if (!cell.isCurrentMonth) {
+        if (!isCurrentMonth) {
             holder.tvDay.setTextColor(Color.parseColor(COLOR_OUT_OF_MONTH))
             holder.tvIncome.setTextColor(Color.parseColor(COLOR_OUT_OF_MONTH))
             return
         }
 
         holder.tvDay.setTextColor(Color.parseColor(COLOR_DATE))
+        val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         holder.tvIncome.setTextColor(
             when {
-                cell.income > 0 -> Color.parseColor(COLOR_INCOME_POSITIVE)
-                cell.income < 0 -> Color.parseColor(COLOR_INCOME_NEGATIVE)
+                incomeValue > BigDecimal.ZERO -> Color.parseColor(COLOR_INCOME_POSITIVE)
+                incomeValue < BigDecimal.ZERO -> Color.parseColor(COLOR_INCOME_NEGATIVE)
                 else -> Color.parseColor(COLOR_INCOME_ZERO)
             }
         )
@@ -95,6 +99,23 @@ class CalendarGridAdapter(
     override fun onViewRecycled(holder: VH) {
         super.onViewRecycled(holder)
         holder.itemView.alpha = 1f
+    }
+
+    private fun displayDay(cell: CalendarCellJson): String {
+        val displayDate = cell.displayDate.orEmpty()
+        if (displayDate.isNotEmpty()) {
+            return displayDate
+        }
+        return cell.date?.takeLast(2) ?: ""
+    }
+
+    /**
+     * income 为 JSON 原始字符串，这里用 BigDecimal 统一格式化展示（正数带 +，保留两位小数）。
+     */
+    private fun formatIncome(income: String?): String {
+        val value = income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
+        val text = value.setScale(2, RoundingMode.HALF_UP).toPlainString()
+        return if (value > BigDecimal.ZERO) "+$text" else text
     }
 
     private fun applyCellHeight(holder: VH) {
@@ -108,16 +129,18 @@ class CalendarGridAdapter(
     }
 
     fun setData(
-        newCells: List<CalendarDayCell>,
-        newSelectedDate: LocalDate?
+        newCells: List<CalendarCellJson>,
+        newMonth: String,
+        newSelectedDate: String?
     ) {
         cells.clear()
         cells.addAll(newCells)
+        month = newMonth
         selectedDate = newSelectedDate
         notifyDataSetChanged()
     }
 
-    fun setSelectedDate(date: LocalDate?) {
+    fun setSelectedDate(date: String?) {
         if (selectedDate == date) return
         selectedDate = date
         notifyDataSetChanged()

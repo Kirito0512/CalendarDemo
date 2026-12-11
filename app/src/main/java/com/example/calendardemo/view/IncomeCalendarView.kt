@@ -10,8 +10,7 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
-import java.time.LocalDate
-import java.time.YearMonth
+import com.example.calendardemo.util.DateUtils
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -22,14 +21,19 @@ class IncomeCalendarView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    var onDateSelected: ((LocalDate) -> Unit)? = null
+    /** 日期使用 ISO 字符串 yyyy-MM-dd */
+    var onDateSelected: ((String) -> Unit)? = null
 
     private val weekLabels = arrayOf("日", "一", "二", "三", "四", "五", "六")
-    private val incomeData = mutableMapOf<LocalDate, Float>()
+    private val incomeData = mutableMapOf<String, Float>()
     private val touchCells = mutableListOf<CalendarCell>()
 
-    private var currentMonth = YearMonth.of(2026, 4)
-    private var selectedDate = currentMonth.atEndOfMonth()
+    private var currentMonth = "2026-04"
+    private var selectedDate =
+        DateUtils.dateOf(
+            currentMonth,
+            DateUtils.daysInMonth(currentMonth)
+        )
 
     private val weekPaint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -67,9 +71,9 @@ class IncomeCalendarView @JvmOverloads constructor(
     private val cellRadius = dp(12f)
 
     fun setMonthData(
-        month: YearMonth,
-        incomeData: Map<LocalDate, Float>,
-        selectedDate: LocalDate
+        month: String,
+        incomeData: Map<String, Float>,
+        selectedDate: String
     ) {
         currentMonth = month
         this.selectedDate = selectedDate
@@ -130,7 +134,7 @@ class IncomeCalendarView @JvmOverloads constructor(
         for (index in 0 until totalDays) {
             val row = index / 7
             val col = index % 7
-            val date = firstDate.plusDays(index.toLong())
+            val date = DateUtils.addDays(firstDate, index)
             val x = startX + col * (cellWidth + colGap)
             val y = gridTop + row * (cellHeight + rowGap)
 
@@ -151,7 +155,7 @@ class IncomeCalendarView @JvmOverloads constructor(
             }
 
         if (touchedCell != null &&
-            YearMonth.from(touchedCell.date) == currentMonth
+            DateUtils.monthOf(touchedCell.date) == currentMonth
         ) {
             selectedDate = touchedCell.date
             invalidate()
@@ -163,10 +167,10 @@ class IncomeCalendarView @JvmOverloads constructor(
 
     private fun drawCell(
         canvas: Canvas,
-        date: LocalDate,
+        date: String,
         rect: RectF
     ) {
-        val isCurrentMonth = YearMonth.from(date) == currentMonth
+        val isCurrentMonth = date.startsWith("$currentMonth-")
         val isSelected = date == selectedDate
         val income = incomeData[date] ?: 0f
 
@@ -214,7 +218,7 @@ class IncomeCalendarView @JvmOverloads constructor(
 
         drawFittedText(
             canvas = canvas,
-            text = date.dayOfMonth.toString(),
+            text = DateUtils.dayOfMonth(date).toString(),
             x = rect.centerX(),
             y = dayBaseline,
             paint = dayPaint,
@@ -251,15 +255,17 @@ class IncomeCalendarView @JvmOverloads constructor(
         paint.textSize = originalSize
     }
 
-    private fun getFirstGridDate(): LocalDate {
-        val firstDay = currentMonth.atDay(1)
-        val leadingDays = firstDay.dayOfWeek.value % 7
-        return firstDay.minusDays(leadingDays.toLong())
+    private fun getFirstGridDate(): String {
+        val firstDay = DateUtils.dateOf(currentMonth, 1)
+        // 0 = 周日，与 weekLabels 的排列保持一致
+        val leadingDays = DateUtils.dayOfWeekIndex(firstDay)
+        return DateUtils.addDays(firstDay, -leadingDays)
     }
 
     private fun getRowCount(): Int {
-        val leadingDays = currentMonth.atDay(1).dayOfWeek.value % 7
-        val totalSlots = leadingDays + currentMonth.lengthOfMonth()
+        val firstDay = DateUtils.dateOf(currentMonth, 1)
+        val leadingDays = DateUtils.dayOfWeekIndex(firstDay)
+        val totalSlots = leadingDays + DateUtils.daysInMonth(currentMonth)
         return ceil(totalSlots / 7f).toInt()
     }
 
@@ -296,7 +302,7 @@ class IncomeCalendarView @JvmOverloads constructor(
     }
 
     private data class CalendarCell(
-        val date: LocalDate,
+        val date: String,
         val rect: RectF
     )
 }

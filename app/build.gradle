@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "com.example.calendardemo"
-        minSdk 24
+        minSdk 21
         targetSdk 36
         versionCode 1
         versionName "1.0"
@@ -47,4 +47,6 @@ dependencies {
     androidTestImplementation libs.androidx.espresso.core
     // ZXing：生成二维码、条形码
     implementation("com.google.zxing:core:3.5.3")
+    // Gson：JSON 反序列化
+    implementation("com.google.code.gson:gson:2.11.0")
 }

@@ -18,14 +18,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
-import com.example.calendardemo.data.CalendarDayCell
-import com.example.calendardemo.data.CalendarMonth
+import com.example.calendardemo.data.CalendarCellJson
+import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.data.CalendarMonthJson
 import com.example.calendardemo.data.IncomeItem
-import org.json.JSONArray
-import org.json.JSONObject
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import com.example.calendardemo.util.DateUtils
+import com.google.gson.Gson
 import kotlin.math.abs
 import kotlin.math.ceil
 
@@ -105,14 +103,9 @@ class IncomeChartActivity : AppCompatActivity() {
     private var itemSlotWidthPx = 0
     private var useLastItemOnFirstLoad = true
 
-    private var calendarMonths: List<CalendarMonth> = emptyList()
-    private var selectedCalendarDate: LocalDate = LocalDate.now()
+    private var calendarMonths: List<CalendarMonthJson> = emptyList()
+    private var selectedCalendarDate: String = DateUtils.today()
     private var isDayIncomeLoaded = false
-
-    private val fullDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-    private val headerDateFormatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日")
-    private val calendarHeaderFormatter = DateTimeFormatter.ofPattern("yyyy年M月d日")
-    private val calendarMonthFormatter = DateTimeFormatter.ofPattern("yyyy年M月")
 
     private val firstRealIndex: Int
         get() = SIDE_PLACEHOLDER_COUNT
@@ -372,6 +365,7 @@ class IncomeChartActivity : AppCompatActivity() {
         calendarAdapter =
             CalendarGridAdapter(
                 mutableListOf(),
+                DateUtils.monthOf(selectedCalendarDate),
                 selectedCalendarDate
             ) { cell ->
                 onCalendarCellClick(cell)
@@ -389,7 +383,8 @@ class IncomeChartActivity : AppCompatActivity() {
             calendarRecyclerView.visibility = View.GONE
             tvCalendarHint.visibility = View.VISIBLE
             tvCalendarHint.text = "按周 / 按月 / 按年的日历图暂未开放"
-            tvDate.text = selectedCalendarDate.format(calendarMonthFormatter)
+            // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
+            tvDate.text = selectedCalendarDate
             setCalendarArrowsEnabled(false, false)
             return
         }
@@ -415,8 +410,8 @@ class IncomeChartActivity : AppCompatActivity() {
     }
 
     /**
-     * 读取 assets 里的 calendar_2026_mock.json。
-     * calendarList 每项是一个月，calendarCell 是该月从周日起的每日小方格。
+     * 一次性把 assets 里的 calendar_2026_mock.json 读成 String，
+     * 再交给 Gson 反序列化成 CalendarMockResponse。
      */
     private fun fetchDayIncome() {
         val raw = try {
@@ -425,104 +420,43 @@ class IncomeChartActivity : AppCompatActivity() {
                 .use { it.readText() }
         } catch (e: Exception) {
             null
-        }
+        } ?: return
 
-        if (raw == null) {
-            return
-        }
-
-        val parsed = try {
-            parseCalendarMonths(raw)
+        val response = try {
+            Gson().fromJson(raw, CalendarMockResponse::class.java)
         } catch (e: Exception) {
-            emptyList()
+            null
         }
 
-        if (parsed.isEmpty()) {
+        val months = response?.calendarList.orEmpty()
+            .filter { !it.calendarDate.isNullOrEmpty() }
+            .sortedBy { it.calendarDate }
+
+        if (months.isEmpty()) {
             return
         }
 
-        calendarMonths = parsed
+        calendarMonths = months
         isDayIncomeLoaded = true
 
-        val months = parsed.map { it.month }
-        val today = LocalDate.now()
-        val todayMonth = YearMonth.from(today)
+        val today = DateUtils.today()
+        val todayMonth = DateUtils.monthOf(today)
 
         selectedCalendarDate =
-            if (months.contains(todayMonth)) {
+            if (months.any { it.calendarDate == todayMonth }) {
                 today
             } else {
-                months.last().atDay(1)
-            }
-    }
-
-    private fun parseCalendarMonths(raw: String): List<CalendarMonth> {
-        val result = mutableListOf<CalendarMonth>()
-        val calendarList =
-            JSONObject(raw).optJSONArray("calendarList")
-                ?: JSONArray()
-
-        for (i in 0 until calendarList.length()) {
-            val monthJson =
-                calendarList.optJSONObject(i) ?: continue
-
-            val month = try {
-                YearMonth.parse(monthJson.optString("calendarDate"))
-            } catch (e: Exception) {
-                continue
-            }
-
-            val cellJson =
-                monthJson.optJSONArray("calendarCell")
-                    ?: JSONArray()
-
-            val cells = mutableListOf<CalendarDayCell>()
-
-            for (j in 0 until cellJson.length()) {
-                val item =
-                    cellJson.optJSONObject(j) ?: continue
-
-                val date = try {
-                    LocalDate.parse(item.optString("date"))
-                } catch (e: Exception) {
-                    continue
-                }
-
-                val income =
-                    item.optString("income")
-                        .toDoubleOrNull() ?: 0.0
-
-                val displayDate =
-                    item.optString("displayDate")
-                        .ifEmpty { date.dayOfMonth.toString() }
-
-                cells.add(
-                    CalendarDayCell(
-                        displayDate = displayDate,
-                        date = date,
-                        income = income,
-                        incomeText = formatCalendarIncome(income),
-                        isCurrentMonth =
-                            YearMonth.from(date) == month
-                    )
+                DateUtils.dateOf(
+                    months.last().calendarDate.orEmpty(),
+                    1
                 )
             }
-
-            result.add(
-                CalendarMonth(
-                    month = month,
-                    cells = cells
-                )
-            )
-        }
-
-        return result.sortedBy { it.month }
     }
 
     private fun renderCalendarMonth() {
-        val targetMonth = YearMonth.from(selectedCalendarDate)
+        val targetMonth = DateUtils.monthOf(selectedCalendarDate)
         val monthData =
-            calendarMonths.firstOrNull { it.month == targetMonth }
+            calendarMonths.firstOrNull { it.calendarDate == targetMonth }
 
         if (monthData == null) {
             calendarWeekHeader.visibility = View.GONE
@@ -537,16 +471,19 @@ class IncomeChartActivity : AppCompatActivity() {
         calendarRecyclerView.visibility = View.VISIBLE
         tvCalendarHint.visibility = View.GONE
 
+        val cells = monthData.calendarCell.orEmpty()
+
         calendarAdapter.setData(
-            monthData.cells,
+            cells,
+            targetMonth,
             selectedCalendarDate
         )
 
-        tvDate.text =
-            selectedCalendarDate.format(calendarHeaderFormatter)
+        // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
+        tvDate.text = selectedCalendarDate
 
         updateCalendarArrowState(targetMonth)
-        adjustCalendarCellHeight(monthData.cells.size)
+        adjustCalendarCellHeight(cells.size)
     }
 
     private fun moveCalendarMonth(offset: Int) {
@@ -557,9 +494,9 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        val currentMonth = YearMonth.from(selectedCalendarDate)
+        val currentMonth = DateUtils.monthOf(selectedCalendarDate)
         val currentIndex =
-            calendarMonths.indexOfFirst { it.month == currentMonth }
+            calendarMonths.indexOfFirst { it.calendarDate == currentMonth }
 
         if (currentIndex < 0) {
             return
@@ -573,29 +510,31 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        val targetMonth = calendarMonths[targetIndex].month
+        val targetMonth =
+            calendarMonths[targetIndex].calendarDate ?: return
         val targetDay =
-            selectedCalendarDate.dayOfMonth
-                .coerceAtMost(targetMonth.lengthOfMonth())
+            DateUtils.dayOfMonth(selectedCalendarDate)
+                .coerceAtMost(DateUtils.daysInMonth(targetMonth))
 
-        selectedCalendarDate = targetMonth.atDay(targetDay)
+        selectedCalendarDate = DateUtils.dateOf(targetMonth, targetDay)
         renderCalendarMonth()
     }
 
-    private fun onCalendarCellClick(cell: CalendarDayCell) {
-        val cellMonth = YearMonth.from(cell.date)
+    private fun onCalendarCellClick(cell: CalendarCellJson) {
+        val cellDate = cell.date ?: return
+        val cellMonth = DateUtils.monthOf(cellDate)
 
-        if (calendarMonths.none { it.month == cellMonth }) {
+        if (calendarMonths.none { it.calendarDate == cellMonth }) {
             return
         }
 
-        selectedCalendarDate = cell.date
+        selectedCalendarDate = cellDate
         renderCalendarMonth()
     }
 
-    private fun updateCalendarArrowState(month: YearMonth) {
+    private fun updateCalendarArrowState(month: String) {
         val index =
-            calendarMonths.indexOfFirst { it.month == month }
+            calendarMonths.indexOfFirst { it.calendarDate == month }
 
         val canGoPrev = index > 0
         val canGoNext =
@@ -644,14 +583,6 @@ class IncomeChartActivity : AppCompatActivity() {
                     .coerceIn(minHeight, maxHeight)
 
             calendarAdapter.setCellHeight(height)
-        }
-    }
-
-    private fun formatCalendarIncome(income: Double): String {
-        return when {
-            income > 0 -> String.format("+%.2f", income)
-            income < 0 -> String.format("%.2f", income)
-            else -> "0.00"
         }
     }
 
@@ -730,14 +661,14 @@ class IncomeChartActivity : AppCompatActivity() {
         val amountText = formatIncome(maxAbsItem.income)
 
         tvMaxIncomeDay.text =
-            "最大收益/亏损：${maxAbsItem.date.format(fullDateFormatter)}  $amountText"
+            "最大收益/亏损：${maxAbsItem.date}  $amountText"
     }
 
     private fun generateRangeData(realDataCount: Int): List<IncomeItem> {
         val result = mutableListOf<IncomeItem>()
 
         val realStartDate =
-            LocalDate.now().minusDays((realDataCount / 2).toLong())
+            DateUtils.addDays(DateUtils.today(), -(realDataCount / 2))
 
         val zeroIncomeCount =
             (realDataCount * 0.2f).toInt()
@@ -751,8 +682,9 @@ class IncomeChartActivity : AppCompatActivity() {
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
             result.add(
                 IncomeItem(
-                    date = realStartDate.minusDays(
-                        (SIDE_PLACEHOLDER_COUNT - i).toLong()
+                    date = DateUtils.addDays(
+                        realStartDate,
+                        -(SIDE_PLACEHOLDER_COUNT - i)
                     ),
                     income = 0f,
                     isPlaceholder = true
@@ -770,19 +702,19 @@ class IncomeChartActivity : AppCompatActivity() {
 
             result.add(
                 IncomeItem(
-                    date = realStartDate.plusDays(i.toLong()),
+                    date = DateUtils.addDays(realStartDate, i),
                     income = income
                 )
             )
         }
 
         val realEndDate =
-            realStartDate.plusDays((realDataCount - 1).toLong())
+            DateUtils.addDays(realStartDate, realDataCount - 1)
 
         repeat(SIDE_PLACEHOLDER_COUNT) { i ->
             result.add(
                 IncomeItem(
-                    date = realEndDate.plusDays((i + 1).toLong()),
+                    date = DateUtils.addDays(realEndDate, i + 1),
                     income = 0f,
                     isPlaceholder = true
                 )
@@ -1013,7 +945,7 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        tvDate.text = item.date.format(headerDateFormatter)
+        tvDate.text = DateUtils.toChineseDate(item.date)
         tvIncome.text = formatIncome(item.income)
 
         if (item.income > 0f) {
@@ -1076,8 +1008,7 @@ class IncomeChartActivity : AppCompatActivity() {
             data.getOrNull(selectedPosition)
                 ?: return
 
-        tvCenterDate.text =
-            selectedItem.date.format(fullDateFormatter)
+        tvCenterDate.text = selectedItem.date
         tvCenterDate.visibility = View.VISIBLE
 
         // 用“中心选中项 +/- 半屏偏移”来更新左右日期，避免滑动时因可见性临界判断导致闪烁。
@@ -1100,7 +1031,7 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
-        label.text = item.date.format(fullDateFormatter)
+        label.text = item.date
         label.visibility = View.VISIBLE
     }
 }

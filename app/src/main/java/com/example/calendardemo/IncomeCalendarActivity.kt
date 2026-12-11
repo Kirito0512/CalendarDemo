@@ -5,10 +5,9 @@ import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.calendardemo.util.DateUtils
 import com.example.calendardemo.view.IncomeCalendarView
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.random.Random
 
 class IncomeCalendarActivity : AppCompatActivity() {
@@ -18,13 +17,16 @@ class IncomeCalendarActivity : AppCompatActivity() {
     private lateinit var btnNextMonth: ImageButton
     private lateinit var incomeCalendarView: IncomeCalendarView
 
-    private val monthFormatter = DateTimeFormatter.ofPattern("yyyy年MM月")
     private val incomeData = generateYearIncomeData(2026)
-    private val minMonth = YearMonth.of(2026, 1)
-    private val maxMonth = YearMonth.of(2026, 12)
+    private val minMonth = "2026-01"
+    private val maxMonth = "2026-12"
 
-    private var currentMonth = YearMonth.of(2026, 4)
-    private var selectedDate = currentMonth.atEndOfMonth()
+    private var currentMonth = "2026-04"
+    private var selectedDate =
+        DateUtils.dateOf(
+            currentMonth,
+            DateUtils.daysInMonth(currentMonth)
+        )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,13 +39,13 @@ class IncomeCalendarActivity : AppCompatActivity() {
 
         btnPrevMonth.setOnClickListener {
             if (currentMonth > minMonth) {
-                showMonth(currentMonth.minusMonths(1))
+                showMonth(DateUtils.addMonths(currentMonth, -1))
             }
         }
 
         btnNextMonth.setOnClickListener {
             if (currentMonth < maxMonth) {
-                showMonth(currentMonth.plusMonths(1))
+                showMonth(DateUtils.addMonths(currentMonth, 1))
             }
         }
 
@@ -54,11 +56,15 @@ class IncomeCalendarActivity : AppCompatActivity() {
         showMonth(currentMonth)
     }
 
-    private fun showMonth(month: YearMonth) {
+    private fun showMonth(month: String) {
         currentMonth = month.coerceIn(minMonth, maxMonth)
-        selectedDate = currentMonth.atEndOfMonth()
+        selectedDate =
+            DateUtils.dateOf(
+                currentMonth,
+                DateUtils.daysInMonth(currentMonth)
+            )
 
-        tvMonthTitle.text = currentMonth.format(monthFormatter)
+        tvMonthTitle.text = DateUtils.toChineseMonth(currentMonth)
         incomeCalendarView.setMonthData(
             month = currentMonth,
             incomeData = incomeData,
@@ -91,9 +97,9 @@ class IncomeCalendarActivity : AppCompatActivity() {
         )
     }
 
-    private fun generateYearIncomeData(year: Int): Map<LocalDate, Float> {
+    private fun generateYearIncomeData(year: Int): Map<String, Float> {
         val random = Random(202604)
-        val result = linkedMapOf<LocalDate, Float>()
+        val result = linkedMapOf<String, Float>()
         val commonAmounts =
             floatArrayOf(
                 1.91f,
@@ -107,10 +113,15 @@ class IncomeCalendarActivity : AppCompatActivity() {
             )
 
         for (monthValue in 1..12) {
-            val month = YearMonth.of(year, monthValue)
-            for (day in 1..month.lengthOfMonth()) {
-                val date = month.atDay(day)
-                val isWeekend = date.dayOfWeek.value >= 6
+            val month =
+                String.format(Locale.US, "%04d-%02d", year, monthValue)
+            val dayCount = DateUtils.daysInMonth(month)
+
+            for (day in 1..dayCount) {
+                val date = DateUtils.dateOf(month, day)
+                // 0 = 周日，6 = 周六
+                val weekIndex = DateUtils.dayOfWeekIndex(date)
+                val isWeekend = weekIndex == 0 || weekIndex == 6
                 val zeroProbability =
                     if (isWeekend) {
                         0.72f
