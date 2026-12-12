@@ -20,7 +20,6 @@ import kotlin.math.ceil
  */
 class CalendarDayViewHelper(
     private val context: Context,
-    private val container: View,
     private val tvDate: TextView,
     private val weekHeader: View,
     private val recyclerView: RecyclerView,
@@ -57,17 +56,24 @@ class CalendarDayViewHelper(
             dayViewOnCellClick(cell)
         }
 
-        recyclerView.layoutManager =
-            GridLayoutManager(context, CALENDAR_COLUMNS)
-        recyclerView.adapter = adapter
-        recyclerView.itemAnimator = null
+        dayViewAttachAdapter()
     }
 
     /**
-     * 控制日历容器是否显示（切换底部“日历图 / 走势图”时调用）。
+     * 日视图与周视图共用同一个 RecyclerView，渲染前需要把自己的
+     * LayoutManager / Adapter 重新挂回去。
      */
-    fun dayViewSetVisible(visible: Boolean) {
-        container.visibility = if (visible) View.VISIBLE else View.GONE
+    private fun dayViewAttachAdapter() {
+        if (!::adapter.isInitialized) {
+            return
+        }
+
+        if (recyclerView.adapter !== adapter) {
+            recyclerView.layoutManager =
+                GridLayoutManager(context, CALENDAR_COLUMNS)
+            recyclerView.adapter = adapter
+            recyclerView.itemAnimator = null
+        }
     }
 
     /**
@@ -77,7 +83,7 @@ class CalendarDayViewHelper(
      */
     fun dayViewRender(isDayRange: Boolean) {
         if (!isDayRange) {
-            dayViewShowHint("按周 / 按月 / 按年的日历图暂未开放")
+            dayViewShowHint("按月 / 按年的日历图暂未开放")
             // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
             tvDate.text = selectedDate
             return
@@ -86,6 +92,7 @@ class CalendarDayViewHelper(
         weekHeader.visibility = View.VISIBLE
         recyclerView.visibility = View.VISIBLE
         hintView.visibility = View.GONE
+        dayViewAttachAdapter()
 
         if (!isDataLoaded) {
             dayViewFetchCalendarData()

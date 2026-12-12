@@ -137,7 +137,7 @@ class IncomeChartActivity : AppCompatActivity() {
                 btnPrev = btnPrevDay,
                 btnNext = btnNextDay
             ).apply {
-                dayViewSetup()
+                setup()
             }
 
         prepareRangeData()
@@ -206,8 +206,11 @@ class IncomeChartActivity : AppCompatActivity() {
 
             val range = rangeFromCheckedId(checkedId) ?: return@setOnCheckedChangeListener
 
-            // 日历图目前只实现“按日”，周 / 月 / 年点击后恢复到当前生效的选项。
-            if (currentChartTab == ChartTab.CALENDAR && range != TimeRange.DAY) {
+            // 日历图目前只实现“按日 / 按周”，月 / 年点击后恢复到当前生效的选项。
+            if (currentChartTab == ChartTab.CALENDAR &&
+                range != TimeRange.DAY &&
+                range != TimeRange.WEEK
+            ) {
                 suppressRangeCheck = true
                 rangeGroup.check(checkedIdFor(currentRange))
                 suppressRangeCheck = false
@@ -221,7 +224,10 @@ class IncomeChartActivity : AppCompatActivity() {
         // 日历图下重复点击“日”仍需要重新渲染日历。
         btnDayRange.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.dayViewRender(currentRange == TimeRange.DAY)
+                calendarHelper.render(
+                    isDayRange = currentRange == TimeRange.DAY,
+                    isWeekRange = currentRange == TimeRange.WEEK
+                )
             }
         }
     }
@@ -277,6 +283,14 @@ class IncomeChartActivity : AppCompatActivity() {
         }
 
         updateArrowButtonsState(defaultPosition)
+
+        // 日历图下切换“日 / 周”维度时，同步刷新日历内容
+        if (currentChartTab == ChartTab.CALENDAR) {
+            calendarHelper.render(
+                isDayRange = currentRange == TimeRange.DAY,
+                isWeekRange = currentRange == TimeRange.WEEK
+            )
+        }
     }
 
     private fun updateRangeTextColors() {
@@ -321,7 +335,7 @@ class IncomeChartActivity : AppCompatActivity() {
         tvIncome.visibility = if (showTrend) View.VISIBLE else View.GONE
         bottomDateRow.visibility = if (showTrend) View.VISIBLE else View.GONE
         tvMaxIncomeDay.visibility = if (showTrend) View.VISIBLE else View.GONE
-        calendarHelper.dayViewSetVisible(!showTrend)
+        calendarHelper.setVisible(!showTrend)
         trendSpacer.visibility = if (showTrend) View.VISIBLE else View.GONE
 
         recyclerView.stopScroll()
@@ -331,7 +345,10 @@ class IncomeChartActivity : AppCompatActivity() {
                 updateCenterItemByPosition(currentCenterPosition)
             }
         } else {
-            calendarHelper.dayViewRender(currentRange == TimeRange.DAY)
+            calendarHelper.render(
+                isDayRange = currentRange == TimeRange.DAY,
+                isWeekRange = currentRange == TimeRange.WEEK
+            )
         }
     }
 
@@ -355,9 +372,10 @@ class IncomeChartActivity : AppCompatActivity() {
     private fun setupDateArrows() {
         btnPrevDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.dayViewMoveMonth(
+                calendarHelper.moveMonth(
                     offset = -1,
-                    isDayRange = currentRange == TimeRange.DAY
+                    isDayRange = currentRange == TimeRange.DAY,
+                    isWeekRange = currentRange == TimeRange.WEEK
                 )
             } else {
                 moveToDay(-1)
@@ -366,9 +384,10 @@ class IncomeChartActivity : AppCompatActivity() {
 
         btnNextDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.dayViewMoveMonth(
+                calendarHelper.moveMonth(
                     offset = 1,
-                    isDayRange = currentRange == TimeRange.DAY
+                    isDayRange = currentRange == TimeRange.DAY,
+                    isWeekRange = currentRange == TimeRange.WEEK
                 )
             } else {
                 moveToDay(1)

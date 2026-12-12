@@ -2,4 +2,16 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- 日历图 · 周视图：选中态 -->
+    <color name="calendar_week_item_selected_profit_bg">#FFF26161</color>
+    <color name="calendar_week_item_selected_loss_bg">#FF2BBA82</color>
+    <color name="calendar_week_item_selected_zero_bg">#FFAEB2B9</color>
+    <color name="calendar_week_item_selected_text">#FFFFFFFF</color>
+
+    <!-- 日历图 · 周视图：未选中态 -->
+    <color name="calendar_week_item_normal_profit_bg">#FFFFF8F8</color>
+    <color name="calendar_week_item_normal_loss_bg">#FFEBFBF5</color>
+    <color name="calendar_week_item_normal_zero_bg">#FFF9FAFA</color>
+    <color name="calendar_week_item_normal_text">#FF333333</color>
 </resources>
