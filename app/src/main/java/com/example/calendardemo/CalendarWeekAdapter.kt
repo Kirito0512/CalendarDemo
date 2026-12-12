@@ -64,22 +64,22 @@ class CalendarWeekAdapter(
         val backgroundRes =
             when {
                 isSelected && incomeValue > BigDecimal.ZERO ->
-                    R.color.calendar_week_item_selected_profit_bg
+                    R.color.calendar_item_selected_profit_bg
 
                 isSelected && incomeValue < BigDecimal.ZERO ->
-                    R.color.calendar_week_item_selected_loss_bg
+                    R.color.calendar_item_selected_loss_bg
 
                 isSelected ->
-                    R.color.calendar_week_item_selected_zero_bg
+                    R.color.calendar_item_selected_zero_bg
 
                 incomeValue > BigDecimal.ZERO ->
-                    R.color.calendar_week_item_normal_profit_bg
+                    R.color.calendar_item_normal_profit_bg
 
                 incomeValue < BigDecimal.ZERO ->
-                    R.color.calendar_week_item_normal_loss_bg
+                    R.color.calendar_item_normal_loss_bg
 
                 else ->
-                    R.color.calendar_week_item_normal_zero_bg
+                    R.color.calendar_item_normal_zero_bg
             }
 
         holder.itemView.backgroundTintList =
@@ -95,9 +95,9 @@ class CalendarWeekAdapter(
         val textColor = ContextCompat.getColor(
             context,
             if (isSelected) {
-                R.color.calendar_week_item_selected_text
+                R.color.calendar_item_selected_text
             } else {
-                R.color.calendar_week_item_normal_text
+                R.color.calendar_item_normal_text
             }
         )
 

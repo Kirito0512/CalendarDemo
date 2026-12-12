@@ -19,7 +19,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@color/calendar_week_item_normal_text"
+        android:textColor="@color/calendar_item_normal_text"
         android:textSize="15sp"
         tools:text="2026-06-29至07-05" />
 
@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:maxLines="1"
-        android:textColor="@color/calendar_week_item_normal_text"
+        android:textColor="@color/calendar_item_normal_text"
         android:textSize="15sp"
         android:textStyle="bold"
         tools:text="+0.49" />

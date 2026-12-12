@@ -1,10 +1,11 @@
 package com.example.calendardemo
 
-import android.graphics.Color
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.data.CalendarCellJson
 import java.math.BigDecimal
@@ -25,12 +26,8 @@ class CalendarGridAdapter(
     companion object {
         /** type == "2" 表示该格子属于当前月份，type == "1" 是上个月的补位日期 */
         private const val TYPE_CURRENT_MONTH = "2"
-        private const val COLOR_DATE = "#30323A"
-        private const val COLOR_INCOME_POSITIVE = "#F2545B"
-        private const val COLOR_INCOME_NEGATIVE = "#23A26D"
-        private const val COLOR_INCOME_ZERO = "#9298A1"
-        private const val COLOR_OUT_OF_MONTH = "#B0B5BD"
         private const val ALPHA_OUT_OF_MONTH = 0.6f
+        private const val SELECTED_ELEVATION_DP = 4f
     }
 
     private var cellHeightPx = 0
@@ -60,42 +57,67 @@ class CalendarGridAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val cell = cells[position]
+        val context = holder.itemView.context
+        val incomeValue =
+            cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = selectedDate != null && selectedDate == cell.date
-        // 由 type 判断是否为本月格子，不再依赖日期字符串前缀
-        val isCurrentMonth = cell.type == TYPE_CURRENT_MONTH
 
         applyCellHeight(holder)
 
         holder.tvDay.text = displayDay(cell)
         holder.tvIncome.text = formatIncome(cell.income)
 
-        if (isSelected) {
-            holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell_selected)
-            holder.itemView.alpha = 1f
-            holder.tvDay.setTextColor(Color.WHITE)
-            holder.tvIncome.setTextColor(Color.WHITE)
-            return
-        }
+        // 背景颜色：先区分选中 / 未选中，再按收益正负零取色
+        val backgroundRes =
+            when {
+                isSelected && incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_selected_profit_bg
+
+                isSelected && incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_selected_loss_bg
+
+                isSelected ->
+                    R.color.calendar_item_selected_zero_bg
+
+                incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_profit_bg
+
+                incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_loss_bg
+
+                else ->
+                    R.color.calendar_item_normal_zero_bg
+            }
 
         holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell)
+        holder.itemView.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(context, backgroundRes)
+            )
+
+        // 非本月格子淡化显示
         holder.itemView.alpha =
-            if (isCurrentMonth) 1f else ALPHA_OUT_OF_MONTH
+            if (isSelected || cell.type == TYPE_CURRENT_MONTH) {
+                1f
+            } else {
+                ALPHA_OUT_OF_MONTH
+            }
 
-        if (!isCurrentMonth) {
-            holder.tvDay.setTextColor(Color.parseColor(COLOR_OUT_OF_MONTH))
-            holder.tvIncome.setTextColor(Color.parseColor(COLOR_OUT_OF_MONTH))
-            return
-        }
+        val density = context.resources.displayMetrics.density
+        holder.itemView.elevation =
+            if (isSelected) SELECTED_ELEVATION_DP * density else 0f
 
-        holder.tvDay.setTextColor(Color.parseColor(COLOR_DATE))
-        val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
-        holder.tvIncome.setTextColor(
-            when {
-                incomeValue > BigDecimal.ZERO -> Color.parseColor(COLOR_INCOME_POSITIVE)
-                incomeValue < BigDecimal.ZERO -> Color.parseColor(COLOR_INCOME_NEGATIVE)
-                else -> Color.parseColor(COLOR_INCOME_ZERO)
+        // 文案颜色：选中 / 未选中各自统一
+        val textColor = ContextCompat.getColor(
+            context,
+            if (isSelected) {
+                R.color.calendar_item_selected_text
+            } else {
+                R.color.calendar_item_normal_text
             }
         )
+        holder.tvDay.setTextColor(textColor)
+        holder.tvIncome.setTextColor(textColor)
     }
 
     override fun onViewRecycled(holder: VH) {
