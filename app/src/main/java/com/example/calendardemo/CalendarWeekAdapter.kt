@@ -8,10 +8,8 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.data.CalendarCellJson
+import com.example.calendardemo.util.IncomeFormatter
 import java.math.BigDecimal
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
-import java.util.Locale
 
 /**
  * 日历图“按周”列表适配器。
@@ -33,9 +31,6 @@ class CalendarWeekAdapter(
         val tvRange: TextView = view.findViewById(R.id.tvWeekRange)
         val tvIncome: TextView = view.findViewById(R.id.tvWeekIncome)
     }
-
-    private val incomeFormat =
-        DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.US))
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val view = LayoutInflater.from(parent.context)
@@ -104,16 +99,8 @@ class CalendarWeekAdapter(
         holder.tvRange.text = cell.displayDate.orEmpty()
         holder.tvRange.setTextColor(textColor)
 
-        holder.tvIncome.text = formatIncome(incomeValue)
+        holder.tvIncome.text = IncomeFormatter.format(cell.income)
         holder.tvIncome.setTextColor(textColor)
-    }
-
-    /**
-     * income 为 JSON 原始字符串，用 BigDecimal 格式化：正数带 +，千分位分隔，保留两位小数。
-     */
-    private fun formatIncome(value: BigDecimal): String {
-        val text = incomeFormat.format(value)
-        return if (value > BigDecimal.ZERO) "+$text" else text
     }
 
     fun setData(

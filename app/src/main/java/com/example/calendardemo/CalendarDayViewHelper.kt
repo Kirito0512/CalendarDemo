@@ -83,7 +83,7 @@ class CalendarDayViewHelper(
      */
     fun dayViewRender(isDayRange: Boolean) {
         if (!isDayRange) {
-            dayViewShowHint("按月 / 按年的日历图暂未开放")
+            dayViewShowHint("按年的日历图暂未开放")
             // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
             tvDate.text = selectedDate
             return

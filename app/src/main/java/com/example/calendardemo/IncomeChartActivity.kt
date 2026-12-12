@@ -206,10 +206,9 @@ class IncomeChartActivity : AppCompatActivity() {
 
             val range = rangeFromCheckedId(checkedId) ?: return@setOnCheckedChangeListener
 
-            // 日历图目前只实现“按日 / 按周”，月 / 年点击后恢复到当前生效的选项。
+            // 日历图目前只实现“按日 / 按周 / 按月”，年点击后恢复到当前生效的选项。
             if (currentChartTab == ChartTab.CALENDAR &&
-                range != TimeRange.DAY &&
-                range != TimeRange.WEEK
+                range == TimeRange.YEAR
             ) {
                 suppressRangeCheck = true
                 rangeGroup.check(checkedIdFor(currentRange))
@@ -224,10 +223,7 @@ class IncomeChartActivity : AppCompatActivity() {
         // 日历图下重复点击“日”仍需要重新渲染日历。
         btnDayRange.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.render(
-                    isDayRange = currentRange == TimeRange.DAY,
-                    isWeekRange = currentRange == TimeRange.WEEK
-                )
+                calendarHelper.render(currentRange.toCalendarRange())
             }
         }
     }
@@ -245,6 +241,14 @@ class IncomeChartActivity : AppCompatActivity() {
         TimeRange.WEEK -> R.id.btnWeekRange
         TimeRange.MONTH -> R.id.btnMonthRange
         TimeRange.YEAR -> R.id.btnYearRange
+    }
+
+    /** 把顶部的维度枚举转换成日历图使用的维度 */
+    private fun TimeRange.toCalendarRange(): CalendarRange = when (this) {
+        TimeRange.DAY -> CalendarRange.DAY
+        TimeRange.WEEK -> CalendarRange.WEEK
+        TimeRange.MONTH -> CalendarRange.MONTH
+        TimeRange.YEAR -> CalendarRange.YEAR
     }
 
     private fun switchRange(range: TimeRange, force: Boolean = false) {
@@ -284,12 +288,9 @@ class IncomeChartActivity : AppCompatActivity() {
 
         updateArrowButtonsState(defaultPosition)
 
-        // 日历图下切换“日 / 周”维度时，同步刷新日历内容
+        // 日历图下切换“日 / 周 / 月”维度时，同步刷新日历内容
         if (currentChartTab == ChartTab.CALENDAR) {
-            calendarHelper.render(
-                isDayRange = currentRange == TimeRange.DAY,
-                isWeekRange = currentRange == TimeRange.WEEK
-            )
+            calendarHelper.render(currentRange.toCalendarRange())
         }
     }
 
@@ -345,10 +346,7 @@ class IncomeChartActivity : AppCompatActivity() {
                 updateCenterItemByPosition(currentCenterPosition)
             }
         } else {
-            calendarHelper.render(
-                isDayRange = currentRange == TimeRange.DAY,
-                isWeekRange = currentRange == TimeRange.WEEK
-            )
+            calendarHelper.render(currentRange.toCalendarRange())
         }
     }
 
@@ -372,11 +370,7 @@ class IncomeChartActivity : AppCompatActivity() {
     private fun setupDateArrows() {
         btnPrevDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.moveMonth(
-                    offset = -1,
-                    isDayRange = currentRange == TimeRange.DAY,
-                    isWeekRange = currentRange == TimeRange.WEEK
-                )
+                calendarHelper.move(-1, currentRange.toCalendarRange())
             } else {
                 moveToDay(-1)
             }
@@ -384,11 +378,7 @@ class IncomeChartActivity : AppCompatActivity() {
 
         btnNextDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
-                calendarHelper.moveMonth(
-                    offset = 1,
-                    isDayRange = currentRange == TimeRange.DAY,
-                    isWeekRange = currentRange == TimeRange.WEEK
-                )
+                calendarHelper.move(1, currentRange.toCalendarRange())
             } else {
                 moveToDay(1)
             }

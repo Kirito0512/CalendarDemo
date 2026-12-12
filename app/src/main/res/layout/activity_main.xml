@@ -335,7 +335,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="按月 / 按年的日历图暂未开放"
+                    android:text="按年的日历图暂未开放"
                     android:textColor="#9298A1"
                     android:textSize="13sp"
                     android:visibility="gone" />

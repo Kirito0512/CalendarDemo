@@ -6,10 +6,20 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 /**
- * 日历图的统一入口，按维度（日 / 周 / 月 / 年）持有对应的 ViewHelper。
+ * 日历图支持的维度。
+ */
+enum class CalendarRange {
+    DAY,
+    WEEK,
+    MONTH,
+    YEAR
+}
+
+/**
+ * 日历图的统一入口，按维度持有对应的 ViewHelper。
  *
- * 目前实现了“日”和“周”，实际逻辑分别在 [CalendarDayViewHelper]、
- * [CalendarWeekViewHelper] 中，这里只负责创建和分发调用。
+ * 实际逻辑分别在 [CalendarDayViewHelper]、[CalendarWeekViewHelper]、
+ * [CalendarMonthViewHelper] 中，这里只负责创建和分发调用。
  */
 class IncomeCalendarHelper(
     private val container: View,
@@ -44,12 +54,24 @@ class IncomeCalendarHelper(
             btnNext = btnNext
         )
 
+    private val monthViewHelper =
+        CalendarMonthViewHelper(
+            context = context,
+            tvDate = tvDate,
+            weekHeader = weekHeader,
+            recyclerView = recyclerView,
+            hintView = hintView,
+            btnPrev = btnPrev,
+            btnNext = btnNext
+        )
+
     /**
      * 初始化各维度的 Adapter，只调用一次。
      */
     fun setup() {
         dayViewHelper.dayViewSetup()
         weekViewHelper.weekViewSetup()
+        monthViewHelper.monthViewSetup()
     }
 
     /**
@@ -61,30 +83,28 @@ class IncomeCalendarHelper(
 
     /**
      * 按当前选中的维度渲染日历。
-     *
-     * @param isDayRange 是否选中“日”
-     * @param isWeekRange 是否选中“周”
      */
-    fun render(isDayRange: Boolean, isWeekRange: Boolean) {
-        when {
-            isWeekRange -> weekViewHelper.weekViewRender()
-            else -> dayViewHelper.dayViewRender(isDayRange)
+    fun render(range: CalendarRange) {
+        when (range) {
+            CalendarRange.DAY -> dayViewHelper.dayViewRender(true)
+            CalendarRange.WEEK -> weekViewHelper.weekViewRender()
+            CalendarRange.MONTH -> monthViewHelper.monthViewRender()
+            // 年视图暂未实现，复用日视图的占位提示
+            CalendarRange.YEAR -> dayViewHelper.dayViewRender(false)
         }
     }
 
     /**
-     * 左右箭头切换月份。
+     * 左右箭头切换区间。
      *
-     * @param offset -1 表示上一月，1 表示下一月
+     * @param offset -1 表示上一个区间，1 表示下一个区间
      */
-    fun moveMonth(
-        offset: Int,
-        isDayRange: Boolean,
-        isWeekRange: Boolean
-    ) {
-        when {
-            isWeekRange -> weekViewHelper.weekViewMoveMonth(offset)
-            isDayRange -> dayViewHelper.dayViewMoveMonth(offset, true)
+    fun move(offset: Int, range: CalendarRange) {
+        when (range) {
+            CalendarRange.DAY -> dayViewHelper.dayViewMoveMonth(offset, true)
+            CalendarRange.WEEK -> weekViewHelper.weekViewMoveMonth(offset)
+            CalendarRange.MONTH -> monthViewHelper.monthViewMoveYear(offset)
+            CalendarRange.YEAR -> Unit
         }
     }
 }
