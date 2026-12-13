@@ -35,6 +35,15 @@ class CalendarDayViewHelper(
 
         /** type == "2" 表示该格子属于 calendarDate 对应的月份，type == "1" 是上个月的补位日期 */
         private const val TYPE_CURRENT_MONTH = "2"
+
+        /** 模拟耗时请求：延迟 500ms 后再解析日历数据 */
+        private const val LOADING_DELAY_MS = 1000L
+
+        /** 加载态占位格子行数（7 列 x 5 行） */
+        private const val LOADING_ROW_COUNT = 5
+
+        /** 加载态日期占位文案 */
+        private const val LOADING_DATE_TEXT = "--"
     }
 
     private lateinit var adapter: CalendarGridAdapter
@@ -45,6 +54,9 @@ class CalendarDayViewHelper(
     private var selectedDate: String = ""
 
     private var isDataLoaded = false
+
+    /** 是否有正在进行的模拟请求，避免重复起线程 */
+    private var isLoading = false
 
     /**
      * 初始化 RecyclerView 与 Adapter，只调用一次。
@@ -96,7 +108,10 @@ class CalendarDayViewHelper(
         dayViewAttachAdapter()
 
         if (!isDataLoaded) {
-            dayViewFetchCalendarData()
+            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
+            dayViewShowLoading()
+            dayViewLoadCalendarDataAsync()
+            return
         }
 
         if (months.isEmpty()) {
@@ -105,6 +120,61 @@ class CalendarDayViewHelper(
         }
 
         dayViewRenderMonth()
+    }
+
+    /**
+     * 日视图加载态：7 列 x 5 行空白占位格子（尺寸与正常格子一致），
+     * 左右箭头不可点击，日期文案显示为 “--”。
+     */
+    private fun dayViewShowLoading() {
+        weekHeader.visibility = View.VISIBLE
+        recyclerView.visibility = View.VISIBLE
+        hintView.visibility = View.GONE
+        dayViewAttachAdapter()
+
+        tvDate.text = LOADING_DATE_TEXT
+        dayViewSetArrowsEnabled(false, false)
+
+        val cellCount = LOADING_ROW_COUNT * CALENDAR_COLUMNS
+        adapter.showLoading(cellCount)
+        dayViewAdjustCellHeight(cellCount)
+    }
+
+    /**
+     * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
+     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     */
+    private fun dayViewLoadCalendarDataAsync() {
+        if (isLoading) {
+            return
+        }
+        isLoading = true
+
+        Thread {
+            try {
+                Thread.sleep(LOADING_DELAY_MS)
+            } catch (e: InterruptedException) {
+                isLoading = false
+                return@Thread
+            }
+
+            dayViewFetchCalendarData()
+            isLoading = false
+
+            recyclerView.post {
+                // 期间已切到其他维度（Adapter 被替换）时不再刷新日视图
+                if (recyclerView.adapter !== adapter) {
+                    return@post
+                }
+
+                if (months.isEmpty() || selectedDate.isEmpty()) {
+                    dayViewShowHint("日历数据加载失败")
+                    return@post
+                }
+
+                dayViewRenderMonth()
+            }
+        }.start()
     }
 
     /**

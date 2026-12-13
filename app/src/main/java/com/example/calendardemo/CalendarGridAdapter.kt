@@ -1,5 +1,6 @@
 package com.example.calendardemo
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
@@ -32,6 +33,9 @@ class CalendarGridAdapter(
 
     private var cellHeightPx = 0
 
+    /** 加载态：只画空白占位格子，不展示文案、不可点击 */
+    private var isLoading = false
+
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
         val tvDay: TextView = view.findViewById(R.id.tvDay)
         val tvIncome: TextView = view.findViewById(R.id.tvCellIncome)
@@ -43,6 +47,10 @@ class CalendarGridAdapter(
 
         val holder = VH(view)
         view.setOnClickListener {
+            if (isLoading) {
+                return@setOnClickListener
+            }
+
             val position = holder.adapterPosition
             if (position != RecyclerView.NO_POSITION &&
                 position in cells.indices
@@ -56,13 +64,22 @@ class CalendarGridAdapter(
     override fun getItemCount(): Int = cells.size
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val cell = cells[position]
         val context = holder.itemView.context
+
+        if (isLoading) {
+            bindLoadingCell(holder, context)
+            return
+        }
+
+        val cell = cells[position]
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = selectedDate != null && selectedDate == cell.date
 
         applyCellHeight(holder)
+
+        holder.itemView.isEnabled = true
+        holder.itemView.isClickable = true
 
         holder.tvDay.text = displayDay(cell)
         holder.tvIncome.text = formatIncome(cell.income)
@@ -125,6 +142,30 @@ class CalendarGridAdapter(
         holder.itemView.alpha = 1f
     }
 
+    /**
+     * 加载态占位格子：尺寸与正常格子一致，背景用禁用色，无文案且不可点击。
+     */
+    private fun bindLoadingCell(holder: VH, context: Context) {
+        applyCellHeight(holder)
+
+        holder.tvDay.text = ""
+        holder.tvIncome.text = ""
+
+        holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell)
+        holder.itemView.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    context,
+                    R.color.calendar_item_disabled_bg
+                )
+            )
+
+        holder.itemView.alpha = 1f
+        holder.itemView.elevation = 0f
+        holder.itemView.isEnabled = false
+        holder.itemView.isClickable = false
+    }
+
     private fun displayDay(cell: CalendarCellJson): String {
         val displayDate = cell.displayDate.orEmpty()
         if (displayDate.isNotEmpty()) {
@@ -156,9 +197,27 @@ class CalendarGridAdapter(
         newCells: List<CalendarCellJson>,
         newSelectedDate: String?
     ) {
+        isLoading = false
         cells.clear()
         cells.addAll(newCells)
         selectedDate = newSelectedDate
+        notifyDataSetChanged()
+    }
+
+    /**
+     * 展示加载态：生成 [cellCount] 个空白占位格子。
+     */
+    fun showLoading(cellCount: Int) {
+        if (cellCount <= 0) {
+            return
+        }
+
+        isLoading = true
+        selectedDate = null
+        cells.clear()
+        repeat(cellCount) {
+            cells.add(CalendarCellJson())
+        }
         notifyDataSetChanged()
     }
 
