@@ -1,4 +1,4 @@
-package com.example.calendardemo
+package com.example.calendardemo.calendar
 
 import android.content.Context
 import android.view.View

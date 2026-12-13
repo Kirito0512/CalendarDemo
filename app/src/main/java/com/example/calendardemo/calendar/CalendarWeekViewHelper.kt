@@ -1,10 +1,11 @@
-package com.example.calendardemo
+package com.example.calendardemo.calendar
 
 import android.content.Context
 import android.view.View
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.calendardemo.CalendarWeekAdapter
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockResponse
 import com.example.calendardemo.data.CalendarMonthJson
