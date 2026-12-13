@@ -1,0 +1,153 @@
+package com.example.calendardemo
+
+import android.content.res.ColorStateList
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.example.calendardemo.data.CalendarCellJson
+import com.example.calendardemo.util.IncomeFormatter
+import java.math.BigDecimal
+
+/**
+ * 日历图“按年”网格适配器。
+ *
+ * 第一行展示 displayDate，第二行展示 income；
+ * income 为空字符串表示该年不可选中，使用禁用态背景与文字色；
+ * 其余按选中态、收益正 / 负 / 零切换背景与文字颜色。
+ */
+class CalendarYearAdapter(
+    private val items: MutableList<CalendarCellJson>,
+    private var selectedDate: String?,
+    private val onItemClick: (CalendarCellJson) -> Unit
+) : RecyclerView.Adapter<CalendarYearAdapter.VH>() {
+
+    companion object {
+        private const val SELECTED_ELEVATION_DP = 4f
+    }
+
+    inner class VH(view: View) : RecyclerView.ViewHolder(view) {
+        val tvYear: TextView = view.findViewById(R.id.tvYear)
+        val tvYearIncome: TextView = view.findViewById(R.id.tvYearIncome)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_calendar_year, parent, false)
+
+        val holder = VH(view)
+        view.setOnClickListener {
+            val position = holder.adapterPosition
+            if (position == RecyclerView.NO_POSITION ||
+                position !in items.indices
+            ) {
+                return@setOnClickListener
+            }
+
+            val cell = items[position]
+
+            // income 为空字符串：该年不可选中，忽略点击
+            if (cell.income.isNullOrEmpty()) {
+                return@setOnClickListener
+            }
+
+            onItemClick(cell)
+        }
+        return holder
+    }
+
+    override fun getItemCount(): Int = items.size
+
+    override fun onBindViewHolder(holder: VH, position: Int) {
+        val cell = items[position]
+        val context = holder.itemView.context
+        val incomeValue =
+            cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
+        val isDisabled = cell.income.isNullOrEmpty()
+        val isSelected =
+            !isDisabled && selectedDate != null && selectedDate == cell.date
+
+        val backgroundRes =
+            when {
+                isDisabled ->
+                    R.color.calendar_item_disabled_bg
+
+                isSelected && incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_selected_profit_bg
+
+                isSelected && incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_selected_loss_bg
+
+                isSelected ->
+                    R.color.calendar_item_selected_zero_bg
+
+                incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_profit_bg
+
+                incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_loss_bg
+
+                else ->
+                    R.color.calendar_item_normal_zero_bg
+            }
+
+        // 背景走 tint，保留 bg_calendar_year_item 的圆角
+        holder.itemView.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(context, backgroundRes)
+            )
+
+        // 选中项抬高一点，做出阴影层次
+        val density = context.resources.displayMetrics.density
+        holder.itemView.elevation =
+            if (isSelected) SELECTED_ELEVATION_DP * density else 0f
+
+        holder.itemView.isEnabled = !isDisabled
+        holder.itemView.isClickable = !isDisabled
+
+        val yearColor = ContextCompat.getColor(
+            context,
+            when {
+                isDisabled -> R.color.calendar_item_disabled_text
+                isSelected -> R.color.calendar_item_selected_text
+                else -> R.color.calendar_item_normal_text
+            }
+        )
+
+        val incomeColor = ContextCompat.getColor(
+            context,
+            when {
+                isDisabled -> R.color.calendar_item_disabled_text
+                isSelected -> R.color.calendar_item_selected_text
+                incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_profit_text
+
+                incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_normal_loss_text
+
+                else -> R.color.calendar_item_normal_zero_text
+            }
+        )
+
+        holder.tvYear.text = cell.displayDate.orEmpty()
+        holder.tvYear.setTextColor(yearColor)
+
+        // 禁用态没有收益文案，隐藏第二行让年份垂直居中
+        holder.tvYearIncome.visibility =
+            if (isDisabled) View.GONE else View.VISIBLE
+        holder.tvYearIncome.text = IncomeFormatter.format(cell.income)
+        holder.tvYearIncome.setTextColor(incomeColor)
+    }
+
+    fun setData(
+        newItems: List<CalendarCellJson>,
+        newSelectedDate: String?
+    ) {
+        items.clear()
+        items.addAll(newItems)
+        selectedDate = newSelectedDate
+        notifyDataSetChanged()
+    }
+}

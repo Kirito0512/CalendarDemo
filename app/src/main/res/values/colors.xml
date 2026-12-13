@@ -14,4 +14,13 @@
     <color name="calendar_item_normal_loss_bg">#FFEBFBF5</color>
     <color name="calendar_item_normal_zero_bg">#FFF9FAFA</color>
     <color name="calendar_item_normal_text">#FF333333</color>
+
+    <!-- 日历图：不可选中项 -->
+    <color name="calendar_item_disabled_bg">#FFFAFAFA</color>
+    <color name="calendar_item_disabled_text">#FFCED2D9</color>
+
+    <!-- 日历图（年视图）：未选中态收益文案 -->
+    <color name="calendar_item_normal_profit_text">#FFF26161</color>
+    <color name="calendar_item_normal_loss_text">#FF2BBA82</color>
+    <color name="calendar_item_normal_zero_text">#FFAEB2B9</color>
 </resources>

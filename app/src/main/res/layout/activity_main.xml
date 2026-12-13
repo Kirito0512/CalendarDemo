@@ -63,6 +63,7 @@
 
         <!-- 顶部日期 + 左右箭头（走势图切天 / 日历图切月共用） -->
         <LinearLayout
+            android:id="@+id/selector_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"

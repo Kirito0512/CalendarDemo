@@ -68,6 +68,7 @@ class IncomeChartActivity : AppCompatActivity() {
     private lateinit var chartContainer: View
     private lateinit var bottomDateRow: View
     private lateinit var trendSpacer: View
+    private lateinit var selectorLayout: View
 
     private lateinit var tabCalendar: TextView
     private lateinit var tabTrend: TextView
@@ -82,7 +83,6 @@ class IncomeChartActivity : AppCompatActivity() {
 
     private var currentRange = TimeRange.DAY
     private var currentChartTab = ChartTab.TREND
-    private var suppressRangeCheck = false
     private var currentCenterPosition = 0
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
@@ -123,6 +123,7 @@ class IncomeChartActivity : AppCompatActivity() {
         chartContainer = findViewById(R.id.chartContainer)
         bottomDateRow = findViewById(R.id.bottomDateRow)
         trendSpacer = findViewById(R.id.trendSpacer)
+        selectorLayout = findViewById(R.id.selector_layout)
         tabCalendar = findViewById(R.id.tabCalendar)
         tabTrend = findViewById(R.id.tabTrend)
 
@@ -200,22 +201,11 @@ class IncomeChartActivity : AppCompatActivity() {
 
     private fun setupRangeButtons() {
         rangeGroup.setOnCheckedChangeListener { _, checkedId ->
-            if (checkedId == View.NO_ID || suppressRangeCheck) {
+            if (checkedId == View.NO_ID) {
                 return@setOnCheckedChangeListener
             }
 
             val range = rangeFromCheckedId(checkedId) ?: return@setOnCheckedChangeListener
-
-            // 日历图目前只实现“按日 / 按周 / 按月”，年点击后恢复到当前生效的选项。
-            if (currentChartTab == ChartTab.CALENDAR &&
-                range == TimeRange.YEAR
-            ) {
-                suppressRangeCheck = true
-                rangeGroup.check(checkedIdFor(currentRange))
-                suppressRangeCheck = false
-                updateRangeTextColors()
-                return@setOnCheckedChangeListener
-            }
 
             switchRange(range)
         }
@@ -236,13 +226,6 @@ class IncomeChartActivity : AppCompatActivity() {
         else -> null
     }
 
-    private fun checkedIdFor(range: TimeRange): Int = when (range) {
-        TimeRange.DAY -> R.id.btnDayRange
-        TimeRange.WEEK -> R.id.btnWeekRange
-        TimeRange.MONTH -> R.id.btnMonthRange
-        TimeRange.YEAR -> R.id.btnYearRange
-    }
-
     /** 把顶部的维度枚举转换成日历图使用的维度 */
     private fun TimeRange.toCalendarRange(): CalendarRange = when (this) {
         TimeRange.DAY -> CalendarRange.DAY
@@ -258,6 +241,7 @@ class IncomeChartActivity : AppCompatActivity() {
 
         currentRange = range
         updateRangeTextColors()
+        updateSelectorVisibility()
 
         recyclerView.stopScroll()
         pendingTargetPosition = RecyclerView.NO_POSITION
@@ -292,6 +276,19 @@ class IncomeChartActivity : AppCompatActivity() {
         if (currentChartTab == ChartTab.CALENDAR) {
             calendarHelper.render(currentRange.toCalendarRange())
         }
+    }
+
+    /**
+     * 日历图的年视图不支持左右切换，
+     * 选中“年”时整块日期 / 箭头区域直接隐藏。
+     */
+    private fun updateSelectorVisibility() {
+        val hideSelector =
+            currentChartTab == ChartTab.CALENDAR &&
+                    currentRange == TimeRange.YEAR
+
+        selectorLayout.visibility =
+            if (hideSelector) View.GONE else View.VISIBLE
     }
 
     private fun updateRangeTextColors() {
@@ -329,6 +326,7 @@ class IncomeChartActivity : AppCompatActivity() {
 
         currentChartTab = tab
         updateChartTabStyle()
+        updateSelectorVisibility()
 
         val showTrend = tab == ChartTab.TREND
 
@@ -370,6 +368,10 @@ class IncomeChartActivity : AppCompatActivity() {
     private fun setupDateArrows() {
         btnPrevDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
+                // 年视图不切换区间
+                if (currentRange == TimeRange.YEAR) {
+                    return@setOnClickListener
+                }
                 calendarHelper.move(-1, currentRange.toCalendarRange())
             } else {
                 moveToDay(-1)
@@ -378,6 +380,10 @@ class IncomeChartActivity : AppCompatActivity() {
 
         btnNextDay.setOnClickListener {
             if (currentChartTab == ChartTab.CALENDAR) {
+                // 年视图不切换区间
+                if (currentRange == TimeRange.YEAR) {
+                    return@setOnClickListener
+                }
                 calendarHelper.move(1, currentRange.toCalendarRange())
             } else {
                 moveToDay(1)

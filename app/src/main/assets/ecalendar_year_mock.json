@@ -4,52 +4,67 @@
       "calendarDate": "",
       "calendarCell": [
         {
+          "displayDate": "2018年",
+          "type": "1",
+          "date": "2018",
+          "income": "",
+          "isCurrent": "0"
+        },
+        {
           "displayDate": "2019年",
           "type": "1",
           "date": "2019",
-          "income": "98183"
+          "income": "98183",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2020年",
           "type": "1",
           "date": "2020",
-          "income": "-79477"
+          "income": "-79477",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2021年",
           "type": "1",
           "date": "2021",
-          "income": "9142"
+          "income": "9142",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2022年",
           "type": "1",
           "date": "2022",
-          "income": "-20268"
+          "income": "-20268",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2023年",
           "type": "1",
           "date": "2023",
-          "income": "17442"
+          "income": "17442",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2024年",
           "type": "1",
           "date": "2024",
-          "income": "-6822"
+          "income": "-6822",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2025年",
           "type": "1",
           "date": "2025",
-          "income": "2665"
+          "income": "2665",
+          "isCurrent": "0"
         },
         {
           "displayDate": "2026年",
-          "type": "1",
+          "type": "2",
           "date": "2026",
-          "income": "26182"
+          "income": "26182",
+          "isCurrent": "1"
         }
       ]
     }

@@ -65,6 +65,16 @@ class IncomeCalendarHelper(
             btnNext = btnNext
         )
 
+    private val yearViewHelper =
+        CalendarYearViewHelper(
+            context = context,
+            weekHeader = weekHeader,
+            recyclerView = recyclerView,
+            hintView = hintView,
+            btnPrev = btnPrev,
+            btnNext = btnNext
+        )
+
     /**
      * 初始化各维度的 Adapter，只调用一次。
      */
@@ -72,6 +82,7 @@ class IncomeCalendarHelper(
         dayViewHelper.dayViewSetup()
         weekViewHelper.weekViewSetup()
         monthViewHelper.monthViewSetup()
+        yearViewHelper.yearViewSetup()
     }
 
     /**
@@ -89,8 +100,7 @@ class IncomeCalendarHelper(
             CalendarRange.DAY -> dayViewHelper.dayViewRender(true)
             CalendarRange.WEEK -> weekViewHelper.weekViewRender()
             CalendarRange.MONTH -> monthViewHelper.monthViewRender()
-            // 年视图暂未实现，复用日视图的占位提示
-            CalendarRange.YEAR -> dayViewHelper.dayViewRender(false)
+            CalendarRange.YEAR -> yearViewHelper.yearViewRender()
         }
     }
 
