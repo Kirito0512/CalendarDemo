@@ -9,21 +9,20 @@
     <color name="calendar_item_selected_zero_bg">#FFAEB2B9</color>
     <color name="calendar_item_selected_text">#FFFFFFFF</color>
 
-    <!-- 日历图（日 / 周视图共用）：未选中态 -->
+    <!-- 日历图（未选中态）：item 背景，按收益正 / 负 / 零区分 -->
     <color name="calendar_item_normal_profit_bg">#FFFFF8F8</color>
     <color name="calendar_item_normal_loss_bg">#FFEBFBF5</color>
     <color name="calendar_item_normal_zero_bg">#FFF9FAFA</color>
-    <color name="calendar_item_normal_text">#FF333333</color>
+
+    <!-- 日历图（未选中态）：主文案（日期 / 周区间 / 月份 / 年份）及零收益文案 -->
+    <color name="calendar_item_unselected_text">#FF333333</color>
 
     <!-- 日历图：不可选中项 -->
     <color name="calendar_item_disabled_bg">#FFFAFAFA</color>
     <color name="calendar_item_disabled_text">#FFCED2D9</color>
 
-    <!-- 日历图（年视图）：未选中态收益文案 -->
-    <color name="calendar_item_normal_profit_text">#FFF26161</color>
-    <color name="calendar_item_normal_loss_text">#FF2BBA82</color>
-    <color name="calendar_item_normal_zero_text">#FFAEB2B9</color>
-
-    <!-- 日历图（日视图）：未选中正收益文案 -->
-    <color name="calendar_item_profit_text">#FFEE2D3D</color>
+    <!-- 日历图：未选中态收益文案色值 -->
+    <color name="calendar_item_profit_income_text">#FFEE2D3D</color>
+    <color name="calendar_item_loss_income_text">#FF00A26E</color>
+    <color name="calendar_item_zero_income_text">#FFAEB2B9</color>
 </resources>

@@ -136,7 +136,7 @@ class CalendarGridAdapter(
             if (isSelected) {
                 R.color.calendar_item_selected_text
             } else {
-                R.color.calendar_item_normal_text
+                R.color.calendar_item_unselected_text
             }
         )
         holder.tvDay.setTextColor(textColor)
@@ -151,9 +151,9 @@ class CalendarGridAdapter(
                     R.color.calendar_item_selected_loss_bg
 
                 incomeValue > BigDecimal.ZERO ->
-                    R.color.calendar_item_profit_text
+                    R.color.calendar_item_profit_income_text
 
-                else -> R.color.calendar_item_normal_text
+                else -> R.color.calendar_item_unselected_text
             }
         )
         holder.tvIncome.setTextColor(incomeColor)

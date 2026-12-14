@@ -126,7 +126,7 @@ class CalendarYearAdapter(
             when {
                 isDisabled -> R.color.calendar_item_disabled_text
                 isSelected -> R.color.calendar_item_selected_text
-                else -> R.color.calendar_item_normal_text
+                else -> R.color.calendar_item_unselected_text
             }
         )
 
@@ -136,12 +136,12 @@ class CalendarYearAdapter(
                 isDisabled -> R.color.calendar_item_disabled_text
                 isSelected -> R.color.calendar_item_selected_text
                 incomeValue > BigDecimal.ZERO ->
-                    R.color.calendar_item_normal_profit_text
+                    R.color.calendar_item_profit_income_text
 
                 incomeValue < BigDecimal.ZERO ->
-                    R.color.calendar_item_normal_loss_text
+                    R.color.calendar_item_loss_income_text
 
-                else -> R.color.calendar_item_normal_zero_text
+                else -> R.color.calendar_item_zero_income_text
             }
         )
 

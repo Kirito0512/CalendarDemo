@@ -116,7 +116,23 @@ class CalendarWeekAdapter(
             if (isSelected) {
                 R.color.calendar_item_selected_text
             } else {
-                R.color.calendar_item_normal_text
+                R.color.calendar_item_unselected_text
+            }
+        )
+
+        // 收益文案颜色：选中统一白色，未选中按收益正负取色
+        val incomeColor = ContextCompat.getColor(
+            context,
+            when {
+                isSelected -> R.color.calendar_item_selected_text
+
+                incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_profit_income_text
+
+                incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_loss_income_text
+
+                else -> R.color.calendar_item_unselected_text
             }
         )
 
@@ -124,7 +140,7 @@ class CalendarWeekAdapter(
         holder.tvRange.setTextColor(textColor)
 
         holder.tvIncome.text = IncomeFormatter.format(cell.income)
-        holder.tvIncome.setTextColor(textColor)
+        holder.tvIncome.setTextColor(incomeColor)
     }
 
     /**

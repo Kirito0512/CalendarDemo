@@ -15,7 +15,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:includeFontPadding="false"
-        android:textColor="@color/calendar_item_normal_text"
+        android:textColor="@color/calendar_item_unselected_text"
         android:textSize="15sp"
         android:textStyle="bold"
         tools:text="11月" />
@@ -29,7 +29,7 @@
         android:gravity="center"
         android:includeFontPadding="false"
         android:maxLines="1"
-        android:textColor="@color/calendar_item_normal_text"
+        android:textColor="@color/calendar_item_unselected_text"
         android:textSize="10sp"
         tools:text="+98,765.00" />
 </LinearLayout>
