@@ -2596,7 +2596,7 @@
           "displayDate": "29",
           "type": "1",
           "date": "2026-11-29",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
@@ -2638,14 +2638,14 @@
           "displayDate": "5",
           "type": "2",
           "date": "2026-12-05",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2026-12-06",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
@@ -2687,14 +2687,14 @@
           "displayDate": "12",
           "type": "2",
           "date": "2026-12-12",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2026-12-13",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
@@ -2736,14 +2736,14 @@
           "displayDate": "19",
           "type": "2",
           "date": "2026-12-19",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2026-12-20",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
@@ -2785,14 +2785,14 @@
           "displayDate": "26",
           "type": "2",
           "date": "2026-12-26",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2026-12-27",
-          "income": "0",
+          "income": "",
           "isCurrent": "0"
         },
         {

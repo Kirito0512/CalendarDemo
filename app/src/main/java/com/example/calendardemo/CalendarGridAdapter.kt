@@ -27,6 +27,7 @@ class CalendarGridAdapter(
     companion object {
         /** type == "2" 表示该格子属于当前月份，type == "1" 是上个月的补位日期 */
         private const val TYPE_CURRENT_MONTH = "2"
+        private const val TYPE_PREVIOUS_MONTH = "1"
         private const val ALPHA_OUT_OF_MONTH = 0.6f
         private const val SELECTED_ELEVATION_DP = 4f
     }
@@ -78,11 +79,20 @@ class CalendarGridAdapter(
         holder.itemView.isClickable = true
 
         holder.tvDay.text = displayDay(cell)
-        holder.tvIncome.text = formatIncome(cell.income)
 
-        // 背景颜色：先区分选中 / 未选中，再按收益正负零取色
+        // income 为 null 或空字符串（如周末）时不展示收益文案
+        val isIncomeEmpty = cell.income.isNullOrEmpty()
+        holder.tvIncome.visibility =
+            if (isIncomeEmpty) View.GONE else View.VISIBLE
+        holder.tvIncome.text =
+            if (isIncomeEmpty) "" else formatIncome(cell.income)
+
+        // 背景颜色：上月补位日纯白，其余先区分选中 / 未选中，再按收益正负零取色
         val backgroundRes =
             when {
+                cell.type == TYPE_PREVIOUS_MONTH ->
+                    R.color.white
+
                 isSelected && incomeValue > BigDecimal.ZERO ->
                     R.color.calendar_item_selected_profit_bg
 
@@ -120,7 +130,7 @@ class CalendarGridAdapter(
         holder.itemView.elevation =
             if (isSelected) SELECTED_ELEVATION_DP * density else 0f
 
-        // 文案颜色：选中 / 未选中各自统一
+        // 日期文案颜色：选中 / 未选中各自统一
         val textColor = ContextCompat.getColor(
             context,
             if (isSelected) {
@@ -130,7 +140,23 @@ class CalendarGridAdapter(
             }
         )
         holder.tvDay.setTextColor(textColor)
-        holder.tvIncome.setTextColor(textColor)
+
+        // 收益文案颜色：选中统一白色，未选中按收益正负取色
+        val incomeColor = ContextCompat.getColor(
+            context,
+            when {
+                isSelected -> R.color.calendar_item_selected_text
+
+                incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_selected_loss_bg
+
+                incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_profit_text
+
+                else -> R.color.calendar_item_normal_text
+            }
+        )
+        holder.tvIncome.setTextColor(incomeColor)
     }
 
     override fun onViewRecycled(holder: VH) {
@@ -144,6 +170,7 @@ class CalendarGridAdapter(
     private fun bindLoadingCell(holder: VH, context: Context) {
         holder.tvDay.text = ""
         holder.tvIncome.text = ""
+        holder.tvIncome.visibility = View.GONE
 
         holder.itemView.setBackgroundResource(R.drawable.bg_calendar_cell)
         holder.itemView.backgroundTintList =
