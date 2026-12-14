@@ -33,6 +33,16 @@ class CalendarMonthViewHelper(
             "ecalendar_month_2021_2026_mock.json"
 
         private const val MONTH_COLUMNS = 3
+
+        /** 模拟耗时请求：延迟 500ms 后再解析月数据 */
+        private const val LOADING_DELAY_MS = 500L
+
+        /** 加载态占位网格：4 列 x 3 行 */
+        private const val LOADING_COLUMNS = 4
+        private const val LOADING_ROW_COUNT = 3
+
+        /** 加载态日期占位文案 */
+        private const val LOADING_DATE_TEXT = "--"
     }
 
     private lateinit var adapter: CalendarMonthAdapter
@@ -46,6 +56,9 @@ class CalendarMonthViewHelper(
     private var selectedDate: String = ""
 
     private var isDataLoaded = false
+
+    /** 是否有正在进行的模拟请求，避免重复起线程 */
+    private var isLoading = false
 
     /**
      * 初始化 Adapter，只调用一次。
@@ -67,10 +80,13 @@ class CalendarMonthViewHelper(
         recyclerView.visibility = View.VISIBLE
         hintView.visibility = View.GONE
 
-        attachAdapter()
+        attachAdapter(MONTH_COLUMNS)
 
         if (!isDataLoaded) {
-            monthViewFetchCalendarData()
+            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
+            monthViewShowLoading()
+            monthViewLoadCalendarDataAsync()
+            return
         }
 
         if (years.isEmpty() || selectedDate.isEmpty()) {
@@ -79,6 +95,60 @@ class CalendarMonthViewHelper(
         }
 
         monthViewRenderYear()
+    }
+
+    /**
+     * 月视图加载态：4 列 x 3 行空白占位格（每格 88dp），
+     * 左右箭头不可点击，日期文案显示为 “--”。
+     */
+    private fun monthViewShowLoading() {
+        weekHeader.visibility = View.GONE
+        recyclerView.visibility = View.VISIBLE
+        hintView.visibility = View.GONE
+
+        attachAdapter(LOADING_COLUMNS)
+
+        tvDate.text = LOADING_DATE_TEXT
+        monthViewSetArrowsEnabled(false, false)
+
+        adapter.showLoading(LOADING_ROW_COUNT * LOADING_COLUMNS)
+    }
+
+    /**
+     * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
+     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     */
+    private fun monthViewLoadCalendarDataAsync() {
+        if (isLoading) {
+            return
+        }
+        isLoading = true
+
+        Thread {
+            try {
+                Thread.sleep(LOADING_DELAY_MS)
+            } catch (e: InterruptedException) {
+                isLoading = false
+                return@Thread
+            }
+
+            monthViewFetchCalendarData()
+            isLoading = false
+
+            recyclerView.post {
+                // 期间已切到其他维度（Adapter 被替换）时不再刷新月视图
+                if (recyclerView.adapter !== adapter) {
+                    return@post
+                }
+
+                if (years.isEmpty() || selectedDate.isEmpty()) {
+                    monthViewShowHint("日历数据加载失败")
+                    return@post
+                }
+
+                monthViewRenderYear()
+            }
+        }.start()
     }
 
     /**
@@ -122,17 +192,33 @@ class CalendarMonthViewHelper(
         monthViewRenderYear()
     }
 
-    private fun attachAdapter() {
-        if (!::adapter.isInitialized ||
-            recyclerView.adapter === adapter
-        ) {
+    /**
+     * 挂载 Adapter，并保证列数与当前模式一致
+     * （加载态 4 列，正常月份 3 列）。
+     */
+    private fun attachAdapter(columns: Int) {
+        if (!::adapter.isInitialized) {
+            return
+        }
+
+        ensureLayoutManager(columns)
+
+        if (recyclerView.adapter !== adapter) {
+            recyclerView.adapter = adapter
+            recyclerView.itemAnimator = null
+        }
+    }
+
+    private fun ensureLayoutManager(columns: Int) {
+        val current =
+            recyclerView.layoutManager as? GridLayoutManager
+
+        if (current != null && current.spanCount == columns) {
             return
         }
 
         recyclerView.layoutManager =
-            GridLayoutManager(context, MONTH_COLUMNS)
-        recyclerView.adapter = adapter
-        recyclerView.itemAnimator = null
+            GridLayoutManager(context, columns)
     }
 
     /**
@@ -203,7 +289,7 @@ class CalendarMonthViewHelper(
         }
 
         displayedYear = targetYear
-        attachAdapter()
+        attachAdapter(MONTH_COLUMNS)
         adapter.setData(cells, selectedDate)
 
         tvDate.text = "${targetYear}年"
