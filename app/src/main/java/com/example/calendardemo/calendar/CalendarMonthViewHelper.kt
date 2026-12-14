@@ -32,13 +32,13 @@ class CalendarMonthViewHelper(
         private const val MONTH_CALENDAR_ASSET_FILE =
             "ecalendar_month_2021_2026_mock.json"
 
-        private const val MONTH_COLUMNS = 3
+        /** 月份网格：4 列 x 3 行 */
+        private const val MONTH_COLUMNS = 4
 
         /** 模拟耗时请求：延迟 500ms 后再解析月数据 */
         private const val LOADING_DELAY_MS = 500L
 
-        /** 加载态占位网格：4 列 x 3 行 */
-        private const val LOADING_COLUMNS = 4
+        /** 加载态占位网格行数（列数同 MONTH_COLUMNS） */
         private const val LOADING_ROW_COUNT = 3
 
         /** 加载态日期占位文案 */
@@ -73,7 +73,7 @@ class CalendarMonthViewHelper(
     }
 
     /**
-     * 渲染月视图：隐藏星期表头，切换为 3 列月份网格。
+     * 渲染月视图：隐藏星期表头，切换为 4 列月份网格。
      */
     fun monthViewRender() {
         weekHeader.visibility = View.GONE
@@ -106,12 +106,12 @@ class CalendarMonthViewHelper(
         recyclerView.visibility = View.VISIBLE
         hintView.visibility = View.GONE
 
-        attachAdapter(LOADING_COLUMNS)
+        attachAdapter(MONTH_COLUMNS)
 
         tvDate.text = LOADING_DATE_TEXT
         monthViewSetArrowsEnabled(false, false)
 
-        adapter.showLoading(LOADING_ROW_COUNT * LOADING_COLUMNS)
+        adapter.showLoading(LOADING_ROW_COUNT * MONTH_COLUMNS)
     }
 
     /**
@@ -193,8 +193,7 @@ class CalendarMonthViewHelper(
     }
 
     /**
-     * 挂载 Adapter，并保证列数与当前模式一致
-     * （加载态 4 列，正常月份 3 列）。
+     * 挂载 Adapter，并保证网格列数正确。
      */
     private fun attachAdapter(columns: Int) {
         if (!::adapter.isInitialized) {
