@@ -31,6 +31,12 @@ class CalendarYearViewHelper(
             "ecalendar_year_mock.json"
 
         private const val YEAR_COLUMNS = 3
+
+        /** 模拟耗时请求：延迟 500ms 后再解析年数据 */
+        private const val LOADING_DELAY_MS = 500L
+
+        /** 加载态占位网格：3 列 x 3 行 */
+        private const val LOADING_ROW_COUNT = 3
     }
 
     private lateinit var adapter: CalendarYearAdapter
@@ -41,6 +47,9 @@ class CalendarYearViewHelper(
     private var selectedDate: String = ""
 
     private var isDataLoaded = false
+
+    /** 是否有正在进行的模拟请求，避免重复起线程 */
+    private var isLoading = false
 
     /**
      * 初始化 Adapter，只调用一次。
@@ -68,7 +77,10 @@ class CalendarYearViewHelper(
         attachAdapter()
 
         if (!isDataLoaded) {
-            yearViewFetchCalendarData()
+            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
+            yearViewShowLoading()
+            yearViewLoadCalendarDataAsync()
+            return
         }
 
         if (years.isEmpty() || selectedDate.isEmpty()) {
@@ -77,6 +89,58 @@ class CalendarYearViewHelper(
         }
 
         adapter.setData(years, selectedDate)
+    }
+
+    /**
+     * 年视图加载态：3 列 x 3 行空白占位格（每格 110dp），不可点击。
+     * 年视图本身隐藏了日期 / 箭头区域，这里只负责网格。
+     */
+    private fun yearViewShowLoading() {
+        weekHeader.visibility = View.GONE
+        recyclerView.visibility = View.VISIBLE
+        hintView.visibility = View.GONE
+
+        yearViewSetArrowsEnabled(false, false)
+        attachAdapter()
+
+        adapter.showLoading(LOADING_ROW_COUNT * YEAR_COLUMNS)
+    }
+
+    /**
+     * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
+     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     */
+    private fun yearViewLoadCalendarDataAsync() {
+        if (isLoading) {
+            return
+        }
+        isLoading = true
+
+        Thread {
+            try {
+                Thread.sleep(LOADING_DELAY_MS)
+            } catch (e: InterruptedException) {
+                isLoading = false
+                return@Thread
+            }
+
+            yearViewFetchCalendarData()
+            isLoading = false
+
+            recyclerView.post {
+                // 期间已切到其他维度（Adapter 被替换）时不再刷新年视图
+                if (recyclerView.adapter !== adapter) {
+                    return@post
+                }
+
+                if (years.isEmpty() || selectedDate.isEmpty()) {
+                    yearViewShowHint("日历数据加载失败")
+                    return@post
+                }
+
+                adapter.setData(years, selectedDate)
+            }
+        }.start()
     }
 
     private fun attachAdapter() {

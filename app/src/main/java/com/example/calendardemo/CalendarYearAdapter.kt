@@ -1,5 +1,6 @@
 package com.example.calendardemo
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
@@ -28,6 +29,9 @@ class CalendarYearAdapter(
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
+    /** 加载态：只画空白占位格，不展示文案、不可点击 */
+    private var isLoading = false
+
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
         val tvYear: TextView = view.findViewById(R.id.tvYear)
         val tvYearIncome: TextView = view.findViewById(R.id.tvYearIncome)
@@ -39,6 +43,10 @@ class CalendarYearAdapter(
 
         val holder = VH(view)
         view.setOnClickListener {
+            if (isLoading) {
+                return@setOnClickListener
+            }
+
             val position = holder.adapterPosition
             if (position == RecyclerView.NO_POSITION ||
                 position !in items.indices
@@ -61,8 +69,14 @@ class CalendarYearAdapter(
     override fun getItemCount(): Int = items.size
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val cell = items[position]
         val context = holder.itemView.context
+
+        if (isLoading) {
+            bindLoadingCell(holder, context)
+            return
+        }
+
+        val cell = items[position]
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isDisabled = cell.income.isNullOrEmpty()
@@ -141,13 +155,54 @@ class CalendarYearAdapter(
         holder.tvYearIncome.setTextColor(incomeColor)
     }
 
+    /**
+     * 加载态占位格：尺寸与正常格子一致（110dp），
+     * 背景用禁用色，无文案且不可点击。
+     */
+    private fun bindLoadingCell(holder: VH, context: Context) {
+        holder.tvYear.text = ""
+        holder.tvYearIncome.text = ""
+        holder.tvYearIncome.visibility = View.GONE
+
+        holder.itemView.setBackgroundResource(R.drawable.bg_calendar_year_item)
+        holder.itemView.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    context,
+                    R.color.calendar_item_disabled_bg
+                )
+            )
+
+        holder.itemView.elevation = 0f
+        holder.itemView.isEnabled = false
+        holder.itemView.isClickable = false
+    }
+
     fun setData(
         newItems: List<CalendarCellJson>,
         newSelectedDate: String?
     ) {
+        isLoading = false
         items.clear()
         items.addAll(newItems)
         selectedDate = newSelectedDate
+        notifyDataSetChanged()
+    }
+
+    /**
+     * 展示加载态：生成 [cellCount] 个空白占位格。
+     */
+    fun showLoading(cellCount: Int) {
+        if (cellCount <= 0) {
+            return
+        }
+
+        isLoading = true
+        selectedDate = null
+        items.clear()
+        repeat(cellCount) {
+            items.add(CalendarCellJson())
+        }
         notifyDataSetChanged()
     }
 }
