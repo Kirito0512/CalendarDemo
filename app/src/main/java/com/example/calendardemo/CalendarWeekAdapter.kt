@@ -1,5 +1,6 @@
 package com.example.calendardemo
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
@@ -25,11 +26,20 @@ class CalendarWeekAdapter(
 
     companion object {
         private const val SELECTED_ELEVATION_DP = 4f
+
+        /** 加载态占位行高度 */
+        private const val LOADING_ITEM_HEIGHT_DP = 54
     }
+
+    /** 加载态：只画空白占位行，不展示文案、不可点击 */
+    private var isLoading = false
 
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
         val tvRange: TextView = view.findViewById(R.id.tvWeekRange)
         val tvIncome: TextView = view.findViewById(R.id.tvWeekIncome)
+
+        /** 布局里的默认行高，加载态结束后需要还原 */
+        val defaultHeightPx: Int = view.layoutParams?.height ?: 0
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -38,6 +48,10 @@ class CalendarWeekAdapter(
 
         val holder = VH(view)
         view.setOnClickListener {
+            if (isLoading) {
+                return@setOnClickListener
+            }
+
             val position = holder.adapterPosition
             if (position != RecyclerView.NO_POSITION &&
                 position in items.indices
@@ -51,10 +65,20 @@ class CalendarWeekAdapter(
     override fun getItemCount(): Int = items.size
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val cell = items[position]
         val context = holder.itemView.context
+
+        if (isLoading) {
+            bindLoadingCell(holder, context)
+            return
+        }
+
+        val cell = items[position]
         val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = selectedDate != null && selectedDate == cell.date
+
+        applyItemHeight(holder, holder.defaultHeightPx)
+        holder.itemView.isEnabled = true
+        holder.itemView.isClickable = true
 
         val backgroundRes =
             when {
@@ -103,13 +127,73 @@ class CalendarWeekAdapter(
         holder.tvIncome.setTextColor(textColor)
     }
 
+    /**
+     * 加载态占位行：固定 54dp 高，背景用禁用色，无文案且不可点击。
+     */
+    private fun bindLoadingCell(holder: VH, context: Context) {
+        val density = context.resources.displayMetrics.density
+        applyItemHeight(holder, (LOADING_ITEM_HEIGHT_DP * density).toInt())
+
+        holder.tvRange.text = ""
+        holder.tvIncome.text = ""
+
+        holder.itemView.setBackgroundResource(R.drawable.bg_calendar_week_item)
+        holder.itemView.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    context,
+                    R.color.calendar_item_disabled_bg
+                )
+            )
+
+        holder.itemView.elevation = 0f
+        holder.itemView.isEnabled = false
+        holder.itemView.isClickable = false
+    }
+
+    private fun applyItemHeight(holder: VH, heightPx: Int) {
+        if (heightPx <= 0) {
+            return
+        }
+
+        val lp =
+            holder.itemView.layoutParams
+                    as? ViewGroup.MarginLayoutParams
+                ?: return
+
+        if (lp.height == heightPx) {
+            return
+        }
+
+        lp.height = heightPx
+        holder.itemView.layoutParams = lp
+    }
+
     fun setData(
         newItems: List<CalendarCellJson>,
         newSelectedDate: String?
     ) {
+        isLoading = false
         items.clear()
         items.addAll(newItems)
         selectedDate = newSelectedDate
+        notifyDataSetChanged()
+    }
+
+    /**
+     * 展示加载态：生成 [rowCount] 个空白占位行。
+     */
+    fun showLoading(rowCount: Int) {
+        if (rowCount <= 0) {
+            return
+        }
+
+        isLoading = true
+        selectedDate = null
+        items.clear()
+        repeat(rowCount) {
+            items.add(CalendarCellJson())
+        }
         notifyDataSetChanged()
     }
 

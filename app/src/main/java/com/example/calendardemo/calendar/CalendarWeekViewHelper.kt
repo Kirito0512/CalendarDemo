@@ -34,6 +34,15 @@ class CalendarWeekViewHelper(
 
         /** type == "1" 表示该周的起始日期在上个月 */
         private const val TYPE_PREVIOUS_MONTH = "1"
+
+        /** 模拟耗时请求：延迟 500ms 后再解析周数据 */
+        private const val LOADING_DELAY_MS = 1000L
+
+        /** 加载态占位行数量 */
+        private const val LOADING_ROW_COUNT = 5
+
+        /** 加载态日期占位文案 */
+        private const val LOADING_DATE_TEXT = "--"
     }
 
     private lateinit var adapter: CalendarWeekAdapter
@@ -47,6 +56,9 @@ class CalendarWeekViewHelper(
     private var selectedDate: String = ""
 
     private var isDataLoaded = false
+
+    /** 是否有正在进行的模拟请求，避免重复起线程 */
+    private var isLoading = false
 
     /**
      * 初始化 Adapter，只调用一次。
@@ -71,7 +83,10 @@ class CalendarWeekViewHelper(
         attachAdapter()
 
         if (!isDataLoaded) {
-            weekViewFetchCalendarData()
+            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
+            weekViewShowLoading()
+            weekViewLoadCalendarDataAsync()
+            return
         }
 
         if (months.isEmpty() || selectedDate.isEmpty()) {
@@ -80,6 +95,59 @@ class CalendarWeekViewHelper(
         }
 
         weekViewRenderMonth()
+    }
+
+    /**
+     * 周视图加载态：固定 5 行空白占位行（每行 54dp），
+     * 左右箭头不可点击，日期文案显示为 “--”。
+     */
+    private fun weekViewShowLoading() {
+        weekHeader.visibility = View.GONE
+        recyclerView.visibility = View.VISIBLE
+        hintView.visibility = View.GONE
+        attachAdapter()
+
+        tvDate.text = LOADING_DATE_TEXT
+        weekViewSetArrowsEnabled(false, false)
+
+        adapter.showLoading(LOADING_ROW_COUNT)
+    }
+
+    /**
+     * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
+     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     */
+    private fun weekViewLoadCalendarDataAsync() {
+        if (isLoading) {
+            return
+        }
+        isLoading = true
+
+        Thread {
+            try {
+                Thread.sleep(LOADING_DELAY_MS)
+            } catch (e: InterruptedException) {
+                isLoading = false
+                return@Thread
+            }
+
+            weekViewFetchCalendarData()
+            isLoading = false
+
+            recyclerView.post {
+                // 期间已切到其他维度（Adapter 被替换）时不再刷新周视图
+                if (recyclerView.adapter !== adapter) {
+                    return@post
+                }
+
+                if (months.isEmpty() || selectedDate.isEmpty()) {
+                    weekViewShowHint("日历数据加载失败")
+                    return@post
+                }
+
+                weekViewRenderMonth()
+            }
+        }.start()
     }
 
     /**
