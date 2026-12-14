@@ -26,9 +26,6 @@ class CalendarWeekAdapter(
 
     companion object {
         private const val SELECTED_ELEVATION_DP = 4f
-
-        /** 加载态占位行高度 */
-        private const val LOADING_ITEM_HEIGHT_DP = 54
     }
 
     /** 加载态：只画空白占位行，不展示文案、不可点击 */
@@ -37,9 +34,6 @@ class CalendarWeekAdapter(
     inner class VH(view: View) : RecyclerView.ViewHolder(view) {
         val tvRange: TextView = view.findViewById(R.id.tvWeekRange)
         val tvIncome: TextView = view.findViewById(R.id.tvWeekIncome)
-
-        /** 布局里的默认行高，加载态结束后需要还原 */
-        val defaultHeightPx: Int = view.layoutParams?.height ?: 0
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -76,7 +70,6 @@ class CalendarWeekAdapter(
         val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = selectedDate != null && selectedDate == cell.date
 
-        applyItemHeight(holder, holder.defaultHeightPx)
         holder.itemView.isEnabled = true
         holder.itemView.isClickable = true
 
@@ -144,12 +137,9 @@ class CalendarWeekAdapter(
     }
 
     /**
-     * 加载态占位行：固定 54dp 高，背景用禁用色，无文案且不可点击。
+     * 加载态占位行：与正常行同为 54dp，背景用禁用色，无文案且不可点击。
      */
     private fun bindLoadingCell(holder: VH, context: Context) {
-        val density = context.resources.displayMetrics.density
-        applyItemHeight(holder, (LOADING_ITEM_HEIGHT_DP * density).toInt())
-
         holder.tvRange.text = ""
         holder.tvIncome.text = ""
 
@@ -165,24 +155,6 @@ class CalendarWeekAdapter(
         holder.itemView.elevation = 0f
         holder.itemView.isEnabled = false
         holder.itemView.isClickable = false
-    }
-
-    private fun applyItemHeight(holder: VH, heightPx: Int) {
-        if (heightPx <= 0) {
-            return
-        }
-
-        val lp =
-            holder.itemView.layoutParams
-                    as? ViewGroup.MarginLayoutParams
-                ?: return
-
-        if (lp.height == heightPx) {
-            return
-        }
-
-        lp.height = heightPx
-        holder.itemView.layoutParams = lp
     }
 
     fun setData(
