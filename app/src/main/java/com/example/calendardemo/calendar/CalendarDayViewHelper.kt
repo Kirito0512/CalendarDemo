@@ -11,11 +11,10 @@ import com.example.calendardemo.data.CalendarMockResponse
 import com.example.calendardemo.data.CalendarMonthJson
 import com.example.calendardemo.util.DateUtils
 import com.google.gson.Gson
-import kotlin.math.ceil
 
 /**
  * 日历图“按日”维度的全部逻辑：
- * 容器显隐、数据加载、月份渲染、上下月切换、格子点击、箭头状态、格子高度计算。
+ * 容器显隐、数据加载、月份渲染、上下月切换、格子点击、箭头状态。
  *
  * 由 IncomeCalendarHelper 持有并转发调用。
  */
@@ -137,7 +136,6 @@ class CalendarDayViewHelper(
 
         val cellCount = LOADING_ROW_COUNT * CALENDAR_COLUMNS
         adapter.showLoading(cellCount)
-        dayViewAdjustCellHeight(cellCount)
     }
 
     /**
@@ -301,7 +299,6 @@ class CalendarDayViewHelper(
         tvDate.text = selectedDate
 
         dayViewUpdateArrowState(targetMonth)
-        dayViewAdjustCellHeight(cells.size)
     }
 
     /**
@@ -349,38 +346,5 @@ class CalendarDayViewHelper(
         hintView.visibility = View.VISIBLE
         hintView.text = text
         dayViewSetArrowsEnabled(false, false)
-    }
-
-    /**
-     * 按当月行数均分可用高度，让 4 / 5 / 6 行的月份都能铺满卡片。
-     */
-    private fun dayViewAdjustCellHeight(cellCount: Int) {
-        if (cellCount <= 0) return
-
-        val rows =
-            ceil(cellCount.toDouble() / CALENDAR_COLUMNS)
-                .toInt()
-                .coerceAtLeast(1)
-
-        recyclerView.post {
-            val availableHeight =
-                recyclerView.height -
-                        recyclerView.paddingTop -
-                        recyclerView.paddingBottom
-
-            if (availableHeight <= 0) {
-                return@post
-            }
-
-            val density = context.resources.displayMetrics.density
-            val minHeight = (40 * density).toInt()
-            val maxHeight = (72 * density).toInt()
-
-            val height =
-                (availableHeight / rows)
-                    .coerceIn(minHeight, maxHeight)
-
-            adapter.setCellHeight(height)
-        }
     }
 }

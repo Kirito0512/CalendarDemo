@@ -31,8 +31,6 @@ class CalendarGridAdapter(
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
-    private var cellHeightPx = 0
-
     /** 加载态：只画空白占位格子，不展示文案、不可点击 */
     private var isLoading = false
 
@@ -75,8 +73,6 @@ class CalendarGridAdapter(
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = selectedDate != null && selectedDate == cell.date
-
-        applyCellHeight(holder)
 
         holder.itemView.isEnabled = true
         holder.itemView.isClickable = true
@@ -146,8 +142,6 @@ class CalendarGridAdapter(
      * 加载态占位格子：尺寸与正常格子一致，背景用禁用色，无文案且不可点击。
      */
     private fun bindLoadingCell(holder: VH, context: Context) {
-        applyCellHeight(holder)
-
         holder.tvDay.text = ""
         holder.tvIncome.text = ""
 
@@ -183,16 +177,6 @@ class CalendarGridAdapter(
         return if (value > BigDecimal.ZERO) "+$text" else text
     }
 
-    private fun applyCellHeight(holder: VH) {
-        if (cellHeightPx <= 0) return
-
-        val lp = holder.itemView.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-        if (lp.height == cellHeightPx) return
-
-        lp.height = cellHeightPx
-        holder.itemView.layoutParams = lp
-    }
-
     fun setData(
         newCells: List<CalendarCellJson>,
         newSelectedDate: String?
@@ -224,12 +208,6 @@ class CalendarGridAdapter(
     fun setSelectedDate(date: String?) {
         if (selectedDate == date) return
         selectedDate = date
-        notifyDataSetChanged()
-    }
-
-    fun setCellHeight(heightPx: Int) {
-        if (heightPx <= 0 || cellHeightPx == heightPx) return
-        cellHeightPx = heightPx
         notifyDataSetChanged()
     }
 }
