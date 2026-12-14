@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarYearAdapter
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.view.GridSpacingItemDecoration
 import com.google.gson.Gson
 
 /**
@@ -37,9 +38,25 @@ class CalendarYearViewHelper(
 
         /** 加载态占位网格：3 列 x 3 行 */
         private const val LOADING_ROW_COUNT = 3
+
+        /** 格子之间的间距：左右 6dp，上下 9dp（首尾不留额外留白） */
+        private const val ITEM_HORIZONTAL_GAP_DP = 6f
+        private const val ITEM_VERTICAL_GAP_DP = 9f
     }
 
     private lateinit var adapter: CalendarYearAdapter
+
+    /** 年视图专用的等距装饰（仅 3 列网格生效） */
+    private val spacingDecoration: GridSpacingItemDecoration by lazy {
+        val density = context.resources.displayMetrics.density
+        GridSpacingItemDecoration(
+            spanCount = YEAR_COLUMNS,
+            horizontalGapPx =
+                (ITEM_HORIZONTAL_GAP_DP * density).toInt(),
+            verticalGapPx =
+                (ITEM_VERTICAL_GAP_DP * density).toInt()
+        )
+    }
 
     private var years: List<CalendarCellJson> = emptyList()
 
@@ -144,9 +161,13 @@ class CalendarYearViewHelper(
     }
 
     private fun attachAdapter() {
-        if (!::adapter.isInitialized ||
-            recyclerView.adapter === adapter
-        ) {
+        if (!::adapter.isInitialized) {
+            return
+        }
+
+        attachSpacingDecoration()
+
+        if (recyclerView.adapter === adapter) {
             return
         }
 
@@ -154,6 +175,22 @@ class CalendarYearViewHelper(
             GridLayoutManager(context, YEAR_COLUMNS)
         recyclerView.adapter = adapter
         recyclerView.itemAnimator = null
+    }
+
+    /**
+     * 装饰是共用 RecyclerView 上的对象，避免重复添加。
+     */
+    private fun attachSpacingDecoration() {
+        val exists =
+            (0 until recyclerView.itemDecorationCount)
+                .any {
+                    recyclerView.getItemDecorationAt(it) ===
+                            spacingDecoration
+                }
+
+        if (!exists) {
+            recyclerView.addItemDecoration(spacingDecoration)
+        }
     }
 
     /**
