@@ -20,16 +20,19 @@ import java.math.RoundingMode
  */
 class CalendarGridAdapter(
     private val cells: MutableList<CalendarCellJson>,
-    private var selectedDate: String?,
-    private val onCellClick: (CalendarCellJson) -> Unit
+    /** 当前选中格子的下标，-1 表示没有选中 */
+    private var selectedIndex: Int,
+    private val onCellClick: (CalendarCellJson, Int) -> Unit
 ) : RecyclerView.Adapter<CalendarGridAdapter.VH>() {
 
     companion object {
-        /** type == "2" 本月日期，type == "1" 上月补位，type == "3" 下月补位，type == "4" 本月未来日期 */
+        /** type == "2" 本月日期，type == "1" 上月补位，type == "3" 下月补位 */
         private const val TYPE_CURRENT_MONTH = "2"
         private const val TYPE_PREVIOUS_MONTH = "1"
         private const val TYPE_NEXT_MONTH = "3"
-        private const val TYPE_FUTURE_MONTH = "4"
+
+        /** isCurrent == "2" 表示本月未来日期 */
+        private const val IS_CURRENT_FUTURE = "2"
         private const val ALPHA_OUT_OF_MONTH = 0.6f
         private const val SELECTED_ELEVATION_DP = 4f
     }
@@ -58,10 +61,10 @@ class CalendarGridAdapter(
             ) {
                 val cell = cells[position]
                 // 本月未来的日期不可点击
-                if (cell.type == TYPE_FUTURE_MONTH) {
+                if (cell.isCurrent == IS_CURRENT_FUTURE) {
                     return@setOnClickListener
                 }
-                onCellClick(cell)
+                onCellClick(cell, position)
             }
         }
         return holder
@@ -80,11 +83,11 @@ class CalendarGridAdapter(
         val cell = cells[position]
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val isSelected = selectedDate != null && selectedDate == cell.date
+        val isSelected = position == selectedIndex
 
-        val isFutureMonth = cell.type == TYPE_FUTURE_MONTH
-        holder.itemView.isEnabled = !isFutureMonth
-        holder.itemView.isClickable = !isFutureMonth
+        val isFutureDate = cell.isCurrent == IS_CURRENT_FUTURE
+        holder.itemView.isEnabled = !isFutureDate
+        holder.itemView.isClickable = !isFutureDate
 
         holder.tvDay.text = displayDay(cell)
 
@@ -96,7 +99,7 @@ class CalendarGridAdapter(
             if (isIncomeEmpty) "" else formatIncome(cell.income)
 
         // 背景颜色：上月 / 下月补位日纯白；选中态优先；
-        // 本月未来日期（type == "4"）未选中时纯白；其余按收益正负零取色
+        // 本月未来日期（isCurrent == "2"）未选中时纯白；其余按收益正负零取色
         val backgroundRes =
             when {
                 cell.type == TYPE_PREVIOUS_MONTH ||
@@ -112,7 +115,7 @@ class CalendarGridAdapter(
                 isSelected ->
                     R.color.calendar_item_selected_zero_bg
 
-                cell.type == TYPE_FUTURE_MONTH ->
+                cell.isCurrent == IS_CURRENT_FUTURE ->
                     R.color.white
 
                 incomeValue > BigDecimal.ZERO ->
@@ -131,11 +134,11 @@ class CalendarGridAdapter(
                 ContextCompat.getColor(context, backgroundRes)
             )
 
-        // 非本月格子淡化显示；本月未来日期（type == "4"）不淡化
+        // 非本月格子淡化显示；本月未来日期（isCurrent == "2"）不淡化
         holder.itemView.alpha =
             if (isSelected ||
                 cell.type == TYPE_CURRENT_MONTH ||
-                cell.type == TYPE_FUTURE_MONTH
+                cell.isCurrent == IS_CURRENT_FUTURE
             ) {
                 1f
             } else {
@@ -204,11 +207,7 @@ class CalendarGridAdapter(
     }
 
     private fun displayDay(cell: CalendarCellJson): String {
-        val displayDate = cell.displayDate.orEmpty()
-        if (displayDate.isNotEmpty()) {
-            return displayDate
-        }
-        return cell.date?.takeLast(2) ?: ""
+        return cell.displayDate.orEmpty()
     }
 
     /**
@@ -222,12 +221,12 @@ class CalendarGridAdapter(
 
     fun setData(
         newCells: List<CalendarCellJson>,
-        newSelectedDate: String?
+        newSelectedIndex: Int = -1
     ) {
         isLoading = false
         cells.clear()
         cells.addAll(newCells)
-        selectedDate = newSelectedDate
+        selectedIndex = newSelectedIndex
         notifyDataSetChanged()
     }
 
@@ -240,17 +239,11 @@ class CalendarGridAdapter(
         }
 
         isLoading = true
-        selectedDate = null
+        selectedIndex = -1
         cells.clear()
         repeat(cellCount) {
             cells.add(CalendarCellJson())
         }
         notifyDataSetChanged()
     }
-
-//    fun setSelectedDate(date: String?) {
-//        if (selectedDate == date) return
-//        selectedDate = date
-//        notifyDataSetChanged()
-//    }
 }

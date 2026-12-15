@@ -9,7 +9,6 @@ import com.example.calendardemo.CalendarGridAdapter
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockResponse
 import com.example.calendardemo.data.CalendarMonthJson
-import com.example.calendardemo.util.DateUtils
 import com.google.gson.Gson
 
 /**
@@ -36,11 +35,12 @@ class CalendarDayViewHelper(
         private const val CALENDAR_COLUMNS = 7
 
         /**
-         * type == "2" 本月日期，type == "1" 上月补位，type == "4" 本月未来日期。
-         * 2 和 4 都属于 calendarDate 对应的月份。
+         * type == "2" 本月日期，type == "1" 上月补位，type == "3" 下月补位；
+         * isCurrent == "2" 表示本月未来日期。
          */
         private const val TYPE_CURRENT_MONTH = "2"
-        private const val TYPE_FUTURE_MONTH = "4"
+        private const val TYPE_PREVIOUS_MONTH = "1"
+        private const val TYPE_NEXT_MONTH = "3"
 
         /** 模拟耗时请求：延迟 500ms 后再解析日历数据 */
         private const val LOADING_DELAY_MS = 1000L
@@ -59,8 +59,11 @@ class CalendarDayViewHelper(
 
     private var months: List<CalendarMonthJson> = emptyList()
 
-    // 初始为空，等 JSON 反序列化后取 isCurrent == "1" 的那条数据
-    private var selectedDate: String = ""
+    /** 当前展示 / 选中的月份（yyyy-MM），用于在 [months] 里定位对应月份 */
+    private var currentCalendarDate: String = ""
+
+    /** 当前月份里选中格子的下标，-1 表示没有选中 */
+    private var selectedCellIndex: Int = -1
 
     private var isDataLoaded = false
 
@@ -83,9 +86,9 @@ class CalendarDayViewHelper(
     fun dayViewSetup() {
         adapter = CalendarGridAdapter(
             mutableListOf(),
-            selectedDate
-        ) { cell ->
-            dayViewOnCellClick(cell)
+            selectedCellIndex
+        ) { cell, position ->
+            dayViewOnCellClick(cell, position)
         }
 
         dayViewAttachAdapter()
@@ -116,8 +119,7 @@ class CalendarDayViewHelper(
     fun dayViewRender(isDayRange: Boolean) {
         if (!isDayRange) {
             dayViewShowHint("按年的日历图暂未开放")
-            // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
-            tvDate.text = selectedDate
+            tvDate.text = currentCalendarDate
             return
         }
 
@@ -185,7 +187,7 @@ class CalendarDayViewHelper(
                     return@post
                 }
 
-                if (months.isEmpty() || selectedDate.isEmpty()) {
+                if (months.isEmpty() || currentCalendarDate.isEmpty()) {
                     dayViewShowHint("日历数据加载失败")
                     return@post
                 }
@@ -204,15 +206,15 @@ class CalendarDayViewHelper(
     fun dayViewMoveMonth(offset: Int, isDayRange: Boolean) {
         if (!isDayRange ||
             months.isEmpty() ||
-            selectedDate.isEmpty()
+            currentCalendarDate.isEmpty()
         ) {
             return
         }
-
-        // 当前选中月份
-        val currentMonth = DateUtils.monthOf(selectedDate)
+        // 查找当前月份对应的index
         val currentIndex =
-            months.indexOfFirst { it.calendarDate == currentMonth }
+            months.indexOfFirst {
+                it.calendarDate == currentCalendarDate
+            }
 
         if (currentIndex < 0) {
             return
@@ -236,22 +238,32 @@ class CalendarDayViewHelper(
             return
         }
 
-        // calendarCell 里混有上月补位日、当月日和下月补位日：
-        // type == "1" 属于上个月，type == "3" 属于下个月，都只用于补齐一周；
-        // type == "2" 是本月日期，type == "4" 是本月未来的日期。
-        // 最后一个 type 为 "2" 的条目就是该月最后一天，
-        // 直接用它的 date 作为选中日期，不再通过 Calendar 计算月末，避免与 JSON 数据不一致。
-        val targetDate = months[targetIndex]
-            .calendarCell.orEmpty()
-            .lastOrNull { it.type == TYPE_CURRENT_MONTH }
-            ?.date
-
-        // 目标月没有本月日期（数据异常）时，保持当前选中不变
-        if (targetDate.isNullOrEmpty()) {
+        val targetMonth = months[targetIndex]
+        val targetCalendarDate = targetMonth.calendarDate
+        if (targetCalendarDate.isNullOrEmpty()) {
             return
         }
 
-        selectedDate = targetDate
+        // 目标月默认选中：优先 isCurrent == "1" 的格子
+        val cells = targetMonth.calendarCell.orEmpty()
+        val isCurrentCellIndex =
+            cells.indexOfFirst { it.isCurrent == "1" }
+        val targetCellIndex =
+            if (isCurrentCellIndex >= 0) {
+                // 目标月默认选中：优先 isCurrent == "1" 的格子
+                isCurrentCellIndex
+            } else {
+                // 没有的话再取最后一个本月日（type == "2"）
+                cells.indexOfLast { it.type == TYPE_CURRENT_MONTH }
+            }
+
+        // 目标月没有可选中格子时，保持当前状态不变
+        if (targetCellIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = targetCalendarDate
+        selectedCellIndex = targetCellIndex
         dayViewRenderMonth()
     }
 
@@ -285,19 +297,23 @@ class CalendarDayViewHelper(
         // 避免反复读取 assets，成功后不再重试
         isDataLoaded = true
 
-        // 取第一条 isCurrent == "1" 的数据作为默认选中日期
-        val currentCell = parsedMonths.asSequence()
-            .flatMap { it.calendarCell.orEmpty().asSequence() }
-            .firstOrNull { it.isCurrent == "1" }
+        // 取第一条 isCurrent == "1" 的格子所在月份作为默认展示月份，并选中该格子；
+        // 全程不依赖 cell.date，月份直接记录 calendarDate
+        val currentMonth = parsedMonths.firstOrNull { month ->
+            month.calendarCell.orEmpty().any { it.isCurrent == "1" }
+        }
+        val currentCalendarDate = currentMonth?.calendarDate
+        val currentCellIndex = currentMonth?.calendarCell.orEmpty()
+            .indexOfFirst { it.isCurrent == "1" }
 
-        val currentDate = currentCell?.date
-        if (currentDate.isNullOrEmpty()) {
+        if (currentCalendarDate.isNullOrEmpty() || currentCellIndex < 0) {
             // 没有 isCurrent 数据则不展示日历内容
             return
         }
 
         months = parsedMonths
-        selectedDate = currentDate
+        this.currentCalendarDate = currentCalendarDate
+        selectedCellIndex = currentCellIndex
         // 记录当前 JSON 的 isLastPage，决定后续是否还能加载更早数据
         isLastPage = response?.isLastPage
     }
@@ -313,7 +329,7 @@ class CalendarDayViewHelper(
 
         isLoadingMoreData = true
         // 加载中：左箭头不可点击
-        dayViewUpdateArrowState(DateUtils.monthOf(selectedDate))
+        dayViewUpdateArrowState(currentCalendarDate)
 
         Thread {
             try {
@@ -333,7 +349,7 @@ class CalendarDayViewHelper(
                     return@post
                 }
 
-                dayViewUpdateArrowState(DateUtils.monthOf(selectedDate))
+                dayViewUpdateArrowState(currentCalendarDate)
             }
         }.start()
     }
@@ -374,10 +390,10 @@ class CalendarDayViewHelper(
     }
 
     /**
-     * 渲染 selectedDate 所在月份的数据。
+     * 渲染 currentCalendarDate 对应月份的数据。
      */
     private fun dayViewRenderMonth() {
-        val targetMonth = DateUtils.monthOf(selectedDate)
+        val targetMonth = currentCalendarDate
         val monthData =
             months.firstOrNull { it.calendarDate == targetMonth }
 
@@ -392,29 +408,66 @@ class CalendarDayViewHelper(
 
         val cells = monthData.calendarCell.orEmpty()
 
-        adapter.setData(
-            cells,
-            selectedDate
-        )
+        adapter.setData(cells, selectedCellIndex)
 
-        // 直接展示 JSON 里的 date 内容（ISO 格式 yyyy-MM-dd）
-        tvDate.text = selectedDate
+        // 顶部日期直接展示对应月份的 calendarDate
+        tvDate.text = targetMonth
 
         dayViewUpdateArrowState(targetMonth)
     }
 
     /**
      * 点击日历日视图 item。
+     *
+     * 点击补位日（type "1" / "3"）时跳到对应月份并选中同一日号；
+     * 目标月份还没加载则忽略。同一个月内则直接切换选中格子。
      */
-    private fun dayViewOnCellClick(cell: CalendarCellJson) {
-        val cellDate = cell.date ?: return
-        val cellMonth = DateUtils.monthOf(cellDate)
-        // 点击的是同一个月的日期，直接返回
-        if (months.none { it.calendarDate == cellMonth }) {
+    private fun dayViewOnCellClick(cell: CalendarCellJson, position: Int) {
+        val currentIndex =
+            months.indexOfFirst {
+                it.calendarDate == currentCalendarDate
+            }
+        if (currentIndex < 0) {
             return
         }
 
-        selectedDate = cellDate
+        // type "1" 属于上个月，type "3" 属于下个月，type "2" 属于当前月
+        val targetMonthIndex = when (cell.type) {
+            TYPE_PREVIOUS_MONTH -> currentIndex - 1
+            TYPE_NEXT_MONTH -> currentIndex + 1
+            else -> currentIndex
+        }
+
+        if (targetMonthIndex !in months.indices) {
+            // 目标月份尚未加载，不跳转
+            return
+        }
+
+        if (targetMonthIndex == currentIndex) {
+            // 同一个月：直接切换选中格子
+            selectedCellIndex = position
+            dayViewRenderMonth()
+            return
+        }
+
+        val targetMonth = months[targetMonthIndex]
+        val targetCalendarDate = targetMonth.calendarDate
+        if (targetCalendarDate.isNullOrEmpty()) {
+            return
+        }
+
+        // 在目标月里找到同一个日号（displayDate）的本月格子 & 并且type为2是本月的日期
+        val targetCellIndex = targetMonth.calendarCell.orEmpty()
+            .indexOfFirst {
+                it.displayDate == cell.displayDate && (it.type == TYPE_CURRENT_MONTH)
+            }
+
+        if (targetCellIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = targetCalendarDate
+        selectedCellIndex = targetCellIndex
         dayViewRenderMonth()
     }
 
