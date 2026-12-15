@@ -46,6 +46,9 @@ class CalendarDayViewHelper(
 
         /** 加载态日期占位文案 */
         private const val LOADING_DATE_TEXT = "--"
+
+        /** JSON 里 isLastPage == "F" 表示还有下一页（更早月份）可加载 */
+        private const val FLAG_CAN_LOAD_MORE_DATA = "F"
     }
 
     private lateinit var adapter: CalendarGridAdapter
@@ -60,8 +63,12 @@ class CalendarDayViewHelper(
     /** 是否有正在进行的模拟请求，避免重复起线程 */
     private var isLoading = false
 
-    /** 是否已加载过更早一年（2025）的数据 */
-    private var isMoreDataLoaded = false
+    /** 最近一次加载的 JSON 里的 isLastPage 值："F" 表示还有更早数据可加载，"T" / null 表示没有 */
+    private var isLastPage: String? = null
+
+    /** 当前是否还可以加载更早的月份 */
+    private val canLoadMoreData: Boolean
+        get() = isLastPage == FLAG_CAN_LOAD_MORE_DATA
 
     /** 是否正在加载更早一年的数据 */
     private var isLoadingMoreData = false
@@ -210,7 +217,7 @@ class CalendarDayViewHelper(
         // 已翻到最早月份（当前网格所属的第一个月）仍点击左箭头：
         // 触发加载更早一年（2025）的数据，加载期间左箭头不可点击
         if (offset < 0 && currentIndex == 0) {
-            if (!isMoreDataLoaded && !isLoadingMoreData) {
+            if (canLoadMoreData && !isLoadingMoreData) {
                 dayViewLoadMoreDataAsync()
             }
             return
@@ -287,6 +294,8 @@ class CalendarDayViewHelper(
 
         months = parsedMonths
         selectedDate = currentDate
+        // 记录当前 JSON 的 isLastPage，决定后续是否还能加载更早数据
+        isLastPage = response?.isLastPage
     }
 
     /**
@@ -294,7 +303,7 @@ class CalendarDayViewHelper(
      * 加载期间左箭头不可点击，完成后按新数据恢复箭头状态。
      */
     private fun dayViewLoadMoreDataAsync() {
-        if (isLoadingMoreData || isMoreDataLoaded) {
+        if (isLoadingMoreData || !canLoadMoreData) {
             return
         }
 
@@ -352,10 +361,12 @@ class CalendarDayViewHelper(
             return
         }
 
-        isMoreDataLoaded = true
         months = (parsedMonths + months)
             .distinctBy { it.calendarDate }
             .sortedBy { it.calendarDate }
+
+        // 以新一页的 isLastPage 为准："T" / null 表示没有更早数据了
+        isLastPage = response?.isLastPage
     }
 
     /**
@@ -394,7 +405,7 @@ class CalendarDayViewHelper(
     private fun dayViewOnCellClick(cell: CalendarCellJson) {
         val cellDate = cell.date ?: return
         val cellMonth = DateUtils.monthOf(cellDate)
-
+        // 点击的是同一个月的日期，直接返回
         if (months.none { it.calendarDate == cellMonth }) {
             return
         }
@@ -408,10 +419,11 @@ class CalendarDayViewHelper(
             months.indexOfFirst { it.calendarDate == month }
 
         // 最早月份：左箭头仍可点击以触发加载更早的数据；
-        // 加载中不可点击，已加载过（没有更早数据）也不可点击
+        // 最早月份：isLastPage == "F" 且未在加载中时可点击（用于触发加载更早数据）；
+        // 加载中或已没有更早数据（"T" / null）则不可点击
         val canGoPrev = index > 0 ||
                 (index == 0 &&
-                        !isMoreDataLoaded &&
+                        canLoadMoreData &&
                         !isLoadingMoreData)
 
         val canGoNext =

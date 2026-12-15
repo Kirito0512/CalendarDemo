@@ -6,7 +6,9 @@ package com.example.calendardemo.data
  * 字段全部用可空类型，避免 JSON 缺字段时出现意外的空值崩溃。
  */
 data class CalendarMockResponse(
-    val calendarList: List<CalendarMonthJson>? = null
+    val calendarList: List<CalendarMonthJson>? = null,
+    /** "F"：还有下一页（更早月份）可加载；"T" 或 null：没有更多数据 */
+    val isLastPage: String? = null
 )
 
 data class CalendarMonthJson(
