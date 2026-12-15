@@ -20,11 +20,14 @@ import java.math.BigDecimal
  */
 class CalendarWeekAdapter(
     private val items: MutableList<CalendarCellJson>,
-    private var selectedDate: String?,
-    private val onItemClick: (CalendarCellJson) -> Unit
+    /** 当前选中条目的下标，-1 表示没有选中 */
+    private var selectedIndex: Int,
+    private val onItemClick: (CalendarCellJson, Int) -> Unit
 ) : RecyclerView.Adapter<CalendarWeekAdapter.VH>() {
 
     companion object {
+        /** isCurrent == "2" 表示未来的周 */
+        private const val IS_CURRENT_FUTURE = "2"
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
@@ -50,7 +53,7 @@ class CalendarWeekAdapter(
             if (position != RecyclerView.NO_POSITION &&
                 position in items.indices
             ) {
-                onItemClick(items[position])
+                onItemClick(items[position], position)
             }
         }
         return holder
@@ -68,13 +71,18 @@ class CalendarWeekAdapter(
 
         val cell = items[position]
         val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val isSelected = selectedDate != null && selectedDate == cell.date
+        val isSelected = position == selectedIndex
+        val isFutureWeek = cell.isCurrent == IS_CURRENT_FUTURE
 
         holder.itemView.isEnabled = true
         holder.itemView.isClickable = true
 
         val backgroundRes =
             when {
+                // 未来的周背景纯白
+                isFutureWeek ->
+                    R.color.white
+
                 isSelected && incomeValue > BigDecimal.ZERO ->
                     R.color.calendar_item_selected_profit_bg
 
@@ -159,12 +167,12 @@ class CalendarWeekAdapter(
 
     fun setData(
         newItems: List<CalendarCellJson>,
-        newSelectedDate: String?
+        newSelectedIndex: Int = -1
     ) {
         isLoading = false
         items.clear()
         items.addAll(newItems)
-        selectedDate = newSelectedDate
+        selectedIndex = newSelectedIndex
         notifyDataSetChanged()
     }
 
@@ -177,17 +185,11 @@ class CalendarWeekAdapter(
         }
 
         isLoading = true
-        selectedDate = null
+        selectedIndex = -1
         items.clear()
         repeat(rowCount) {
             items.add(CalendarCellJson())
         }
-        notifyDataSetChanged()
-    }
-
-    fun setSelectedDate(date: String?) {
-        if (selectedDate == date) return
-        selectedDate = date
         notifyDataSetChanged()
     }
 }

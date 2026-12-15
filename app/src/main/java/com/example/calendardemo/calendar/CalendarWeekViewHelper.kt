@@ -9,7 +9,6 @@ import com.example.calendardemo.CalendarWeekAdapter
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockResponse
 import com.example.calendardemo.data.CalendarMonthJson
-import com.example.calendardemo.util.DateUtils
 import com.google.gson.Gson
 
 /**
@@ -32,8 +31,17 @@ class CalendarWeekViewHelper(
         private const val WEEK_CALENDAR_ASSET_FILE =
             "ecalendar_week_2026_mock.json"
 
-        /** type == "1" 表示该周的起始日期在上个月 */
+        /**
+         * type == "1" 该周起始日期在上个月，
+         * type == "2" 属于当月，
+         * type == "3" 该周结束日期在下个月（仍属于当月）。
+         */
         private const val TYPE_PREVIOUS_MONTH = "1"
+        private const val TYPE_CURRENT_MONTH = "2"
+        private const val TYPE_NEXT_MONTH = "3"
+
+        /** isCurrent == "2" 表示未来的周 */
+        private const val IS_CURRENT_FUTURE = "2"
 
         /** 模拟耗时请求：延迟 500ms 后再解析周数据 */
         private const val LOADING_DELAY_MS = 1000L
@@ -49,11 +57,11 @@ class CalendarWeekViewHelper(
 
     private var months: List<CalendarMonthJson> = emptyList()
 
-    /** 当前列表展示的月份，yyyy-MM */
-    private var displayedMonth: String = ""
+    /** 当前展示 / 选中的月份（calendarDate，yyyy-MM），用于在 [months] 里定位对应月份 */
+    private var currentCalendarDate: String = ""
 
-    /** 当前选中的周，取该周起始日期 yyyy-MM-dd */
-    private var selectedDate: String = ""
+    /** 当前月份里选中周条目的下标，-1 表示没有选中 */
+    private var selectedIndex: Int = -1
 
     private var isDataLoaded = false
 
@@ -66,9 +74,9 @@ class CalendarWeekViewHelper(
     fun weekViewSetup() {
         adapter = CalendarWeekAdapter(
             mutableListOf(),
-            selectedDate
-        ) { cell ->
-            weekViewOnItemClick(cell)
+            selectedIndex
+        ) { cell, position ->
+            weekViewOnItemClick(cell, position)
         }
     }
 
@@ -89,7 +97,7 @@ class CalendarWeekViewHelper(
             return
         }
 
-        if (months.isEmpty() || selectedDate.isEmpty()) {
+        if (months.isEmpty() || currentCalendarDate.isEmpty()) {
             weekViewShowHint("日历数据加载失败")
             return
         }
@@ -140,7 +148,7 @@ class CalendarWeekViewHelper(
                     return@post
                 }
 
-                if (months.isEmpty() || selectedDate.isEmpty()) {
+                if (months.isEmpty() || currentCalendarDate.isEmpty()) {
                     weekViewShowHint("日历数据加载失败")
                     return@post
                 }
@@ -156,14 +164,14 @@ class CalendarWeekViewHelper(
      * @param offset -1 表示上一月，1 表示下一月
      */
     fun weekViewMoveMonth(offset: Int) {
-        if (months.isEmpty() || selectedDate.isEmpty()) {
+        if (months.isEmpty() || currentCalendarDate.isEmpty()) {
             return
         }
 
-        val currentMonth =
-            displayedMonth.ifEmpty { DateUtils.monthOf(selectedDate) }
         val currentIndex =
-            months.indexOfFirst { it.calendarDate == currentMonth }
+            months.indexOfFirst {
+                it.calendarDate == currentCalendarDate
+            }
 
         if (currentIndex < 0) {
             return
@@ -177,17 +185,24 @@ class CalendarWeekViewHelper(
             return
         }
 
-        // 切月后默认选中目标月的最后一条周数据
-        val targetDate = months[targetIndex]
-            .calendarCell.orEmpty()
-            .lastOrNull()
-            ?.date
-
-        if (targetDate.isNullOrEmpty()) {
+        val targetMonth = months[targetIndex]
+        val targetCalendarDate = targetMonth.calendarDate
+        if (targetCalendarDate.isNullOrEmpty()) {
             return
         }
 
-        selectedDate = targetDate
+        // 切月后优先选中目标月 isCurrent == "1" 的周，找不到则默认选中最后一条
+        val cells = targetMonth.calendarCell.orEmpty()
+        val currentCellIndex =
+            cells.indexOfFirst { it.isCurrent == "1" }
+        val targetCellIndex =
+            if (currentCellIndex >= 0) currentCellIndex else cells.lastIndex
+        if (targetCellIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = targetCalendarDate
+        selectedIndex = targetCellIndex
         weekViewRenderMonth()
     }
 
@@ -231,26 +246,30 @@ class CalendarWeekViewHelper(
 
         isDataLoaded = true
 
-        // 默认选中第一条 isCurrent == "1" 的数据
-        val currentCell = parsedMonths.asSequence()
-            .flatMap { it.calendarCell.orEmpty().asSequence() }
-            .firstOrNull { it.isCurrent == "1" }
+        // 默认选中第一条 isCurrent == "1" 的周：记录其所在月份 calendarDate 与下标，不依赖 cell.date
+        val currentMonthData = parsedMonths.firstOrNull { month ->
+            month.calendarCell.orEmpty().any { it.isCurrent == "1" }
+        }
+        val currentCalendarDate = currentMonthData?.calendarDate
+        val currentCellIndex = currentMonthData
+            ?.calendarCell.orEmpty()
+            ?.indexOfFirst { it.isCurrent == "1" }
+            ?: -1
 
-        val currentDate = currentCell?.date
-        if (currentDate.isNullOrEmpty()) {
+        if (currentCalendarDate.isNullOrEmpty() || currentCellIndex < 0) {
             return
         }
 
         months = parsedMonths
-        selectedDate = currentDate
-        displayedMonth = DateUtils.monthOf(currentDate)
+        this.currentCalendarDate = currentCalendarDate
+        selectedIndex = currentCellIndex
     }
 
     /**
-     * 渲染 displayedMonth 对应的周列表。
+     * 渲染 currentCalendarDate 对应的周列表。
      */
     private fun weekViewRenderMonth() {
-        val targetMonth = DateUtils.monthOf(selectedDate)
+        val targetMonth = currentCalendarDate
         val monthData =
             months.firstOrNull { it.calendarDate == targetMonth }
 
@@ -264,34 +283,42 @@ class CalendarWeekViewHelper(
         hintView.visibility = View.GONE
 
         val cells = monthData.calendarCell.orEmpty()
-
-        // 选中的日期不在本月时，退回本月最后一条，保证始终有选中项
-        if (cells.none { it.date == selectedDate }) {
-            selectedDate = cells.lastOrNull()?.date ?: return
+        if (cells.isEmpty()) {
+            weekViewShowHint("暂无该月收益数据")
+            return
         }
 
-        displayedMonth = targetMonth
-        attachAdapter()
-        adapter.setData(cells, selectedDate)
+        // 选中下标不在范围内时，退回本月最后一条，保证始终有选中项
+        if (selectedIndex !in cells.indices) {
+            selectedIndex = cells.lastIndex
+        }
 
-        tvDate.text = DateUtils.toChineseMonth(targetMonth)
+        attachAdapter()
+        adapter.setData(cells, selectedIndex)
+
+        // 顶部日期直接展示对应月份的 calendarDate
+        tvDate.text = targetMonth
         weekViewUpdateArrowState(targetMonth)
     }
 
     /**
      * 点击周条目：
+     * - isCurrent == "2"：未来的周，不可选中；
      * - type == "1"：该周起始日在上个月，切换到上个月视图，并选中 displayDate 相同的那条；
      * - 其他：直接选中当前条目。
      */
-    private fun weekViewOnItemClick(cell: CalendarCellJson) {
-        val date = cell.date ?: return
+    private fun weekViewOnItemClick(cell: CalendarCellJson, position: Int) {
+        // 未来的周不可选中
+        if (cell.isCurrent == IS_CURRENT_FUTURE) {
+            return
+        }
 
         if (cell.type == TYPE_PREVIOUS_MONTH) {
             weekViewSelectSameWeekInPreviousMonth(cell)
             return
         }
 
-        selectedDate = date
+        selectedIndex = position
         weekViewRenderMonth()
     }
 
@@ -299,7 +326,9 @@ class CalendarWeekViewHelper(
         cell: CalendarCellJson
     ) {
         val currentIndex =
-            months.indexOfFirst { it.calendarDate == displayedMonth }
+            months.indexOfFirst {
+                it.calendarDate == currentCalendarDate
+            }
 
         if (currentIndex <= 0) {
             return
@@ -307,17 +336,25 @@ class CalendarWeekViewHelper(
 
         val displayDate = cell.displayDate.orEmpty()
         val previousMonth = months[currentIndex - 1]
-
-        // 边界周在两个月的 calendarCell 里都存在，按 displayDate 匹配
-        val targetDate = previousMonth.calendarCell.orEmpty()
-            .firstOrNull { it.displayDate == displayDate }
-            ?.date
-
-        if (targetDate.isNullOrEmpty()) {
+        val targetCalendarDate = previousMonth.calendarDate
+        if (targetCalendarDate.isNullOrEmpty()) {
             return
         }
 
-        selectedDate = targetDate
+        // 边界周在两个月的 calendarCell 里都存在，按 displayDate 匹配；
+        // 只在上月自己的周里找（当月周 type "2"，或跨到下个月的周 type "3"），避免命中补位周
+        val targetIndex = previousMonth.calendarCell.orEmpty()
+            .indexOfFirst {
+                it.displayDate == displayDate &&
+                        (it.type == TYPE_CURRENT_MONTH ||
+                                it.type == TYPE_NEXT_MONTH)
+            }
+        if (targetIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = targetCalendarDate
+        selectedIndex = targetIndex
         weekViewRenderMonth()
     }
 
