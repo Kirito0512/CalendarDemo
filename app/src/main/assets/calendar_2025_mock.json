@@ -240,6 +240,13 @@
           "date": "2025-01-31",
           "income": "6335",
           "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-02-01",
+          "income": "",
+          "isCurrent": "0"
         }
       ]
     },
@@ -482,6 +489,13 @@
           "type": "2",
           "date": "2025-02-28",
           "income": "5717",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-03-01",
+          "income": "",
           "isCurrent": "0"
         }
       ]
@@ -747,6 +761,41 @@
           "date": "2025-03-31",
           "income": "9310",
           "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-04-01",
+          "income": "5529",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-04-02",
+          "income": "8449",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-04-03",
+          "income": "-4195",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "4",
+          "type": "3",
+          "date": "2025-04-04",
+          "income": "8354",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "5",
+          "type": "3",
+          "date": "2025-04-05",
+          "income": "",
+          "isCurrent": "0"
         }
       ]
     },
@@ -975,6 +1024,27 @@
           "type": "2",
           "date": "2025-04-30",
           "income": "-465",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-05-01",
+          "income": "9812",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-05-02",
+          "income": "9677",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-05-03",
+          "income": "",
           "isCurrent": "0"
         }
       ]
@@ -1441,6 +1511,41 @@
           "date": "2025-06-30",
           "income": "2497",
           "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-07-01",
+          "income": "1459",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-07-02",
+          "income": "4419",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-07-03",
+          "income": "4805",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "4",
+          "type": "3",
+          "date": "2025-07-04",
+          "income": "-2852",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "5",
+          "type": "3",
+          "date": "2025-07-05",
+          "income": "",
+          "isCurrent": "0"
         }
       ]
     },
@@ -1676,6 +1781,20 @@
           "type": "2",
           "date": "2025-07-31",
           "income": "-5344",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-08-01",
+          "income": "4792",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-08-02",
+          "income": "",
           "isCurrent": "0"
         }
       ]
@@ -1934,6 +2053,48 @@
           "date": "2025-08-31",
           "income": "",
           "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-09-01",
+          "income": "2976",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-09-02",
+          "income": "8280",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-09-03",
+          "income": "0",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "4",
+          "type": "3",
+          "date": "2025-09-04",
+          "income": "9778",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "5",
+          "type": "3",
+          "date": "2025-09-05",
+          "income": "0",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "6",
+          "type": "3",
+          "date": "2025-09-06",
+          "income": "",
+          "isCurrent": "0"
         }
       ]
     },
@@ -2155,6 +2316,34 @@
           "type": "2",
           "date": "2025-09-30",
           "income": "9259",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-10-01",
+          "income": "2295",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-10-02",
+          "income": "-5813",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-10-03",
+          "income": "2722",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "4",
+          "type": "3",
+          "date": "2025-10-04",
+          "income": "",
           "isCurrent": "0"
         }
       ]
@@ -2398,6 +2587,13 @@
           "type": "2",
           "date": "2025-10-31",
           "income": "-5496",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-11-01",
+          "income": "",
           "isCurrent": "0"
         }
       ]
@@ -2656,6 +2852,48 @@
           "date": "2025-11-30",
           "income": "",
           "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2025-12-01",
+          "income": "5105",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2025-12-02",
+          "income": "7543",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2025-12-03",
+          "income": "-1977",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "4",
+          "type": "3",
+          "date": "2025-12-04",
+          "income": "-1882",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "5",
+          "type": "3",
+          "date": "2025-12-05",
+          "income": "0",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "6",
+          "type": "3",
+          "date": "2025-12-06",
+          "income": "",
+          "isCurrent": "0"
         }
       ]
     },
@@ -2884,6 +3122,27 @@
           "type": "2",
           "date": "2025-12-31",
           "income": "29",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "1",
+          "type": "3",
+          "date": "2026-01-01",
+          "income": "-757",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "2",
+          "type": "3",
+          "date": "2026-01-02",
+          "income": "-346",
+          "isCurrent": "0"
+        },
+        {
+          "displayDate": "3",
+          "type": "3",
+          "date": "2026-01-03",
+          "income": "0",
           "isCurrent": "0"
         }
       ]

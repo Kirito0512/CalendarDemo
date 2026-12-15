@@ -25,9 +25,10 @@ class CalendarGridAdapter(
 ) : RecyclerView.Adapter<CalendarGridAdapter.VH>() {
 
     companion object {
-        /** type == "2" 表示该格子属于当前月份，type == "1" 是上个月的补位日期 */
+        /** type == "2" 表示该格子属于当前月份，type == "1" 是上个月补位日期，type == "3" 是下个月补位日期 */
         private const val TYPE_CURRENT_MONTH = "2"
         private const val TYPE_PREVIOUS_MONTH = "1"
+        private const val TYPE_NEXT_MONTH = "3"
         private const val ALPHA_OUT_OF_MONTH = 0.6f
         private const val SELECTED_ELEVATION_DP = 4f
     }
@@ -87,10 +88,11 @@ class CalendarGridAdapter(
         holder.tvIncome.text =
             if (isIncomeEmpty) "" else formatIncome(cell.income)
 
-        // 背景颜色：上月补位日纯白，其余先区分选中 / 未选中，再按收益正负零取色
+        // 背景颜色：上月 / 下月补位日纯白，其余先区分选中 / 未选中，再按收益正负零取色
         val backgroundRes =
             when {
-                cell.type == TYPE_PREVIOUS_MONTH ->
+                cell.type == TYPE_PREVIOUS_MONTH ||
+                        cell.type == TYPE_NEXT_MONTH ->
                     R.color.white
 
                 isSelected && incomeValue > BigDecimal.ZERO ->
