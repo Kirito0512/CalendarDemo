@@ -30,6 +30,9 @@ class CalendarDayViewHelper(
 
     companion object {
         private const val CALENDAR_ASSET_FILE = "calendar_2026_mock.json"
+
+        /** 向左翻到最早月份时，再加载的更早一年数据 */
+        private const val MORE_CALENDAR_ASSET_FILE = "calendar_2025_mock.json"
         private const val CALENDAR_COLUMNS = 7
 
         /** type == "2" 表示该格子属于 calendarDate 对应的月份，type == "1" 是上个月的补位日期 */
@@ -56,6 +59,12 @@ class CalendarDayViewHelper(
 
     /** 是否有正在进行的模拟请求，避免重复起线程 */
     private var isLoading = false
+
+    /** 是否已加载过更早一年（2025）的数据 */
+    private var isMoreDataLoaded = false
+
+    /** 是否正在加载更早一年的数据 */
+    private var isLoadingMoreData = false
 
     /**
      * 初始化 RecyclerView 与 Adapter，只调用一次。
@@ -198,6 +207,15 @@ class CalendarDayViewHelper(
             return
         }
 
+        // 已翻到最早月份（当前网格所属的第一个月）仍点击左箭头：
+        // 触发加载更早一年（2025）的数据，加载期间左箭头不可点击
+        if (offset < 0 && currentIndex == 0) {
+            if (!isMoreDataLoaded && !isLoadingMoreData) {
+                dayViewLoadMoreDataAsync()
+            }
+            return
+        }
+
         // 查找要跳转的月份
         val targetIndex =
             (currentIndex + offset)
@@ -272,6 +290,75 @@ class CalendarDayViewHelper(
     }
 
     /**
+     * 子线程延迟 [LOADING_DELAY_MS] 后加载更早一年（2025）的数据；
+     * 加载期间左箭头不可点击，完成后按新数据恢复箭头状态。
+     */
+    private fun dayViewLoadMoreDataAsync() {
+        if (isLoadingMoreData || isMoreDataLoaded) {
+            return
+        }
+
+        isLoadingMoreData = true
+        // 加载中：左箭头不可点击
+        dayViewUpdateArrowState(DateUtils.monthOf(selectedDate))
+
+        Thread {
+            try {
+                Thread.sleep(LOADING_DELAY_MS)
+            } catch (e: InterruptedException) {
+                isLoadingMoreData = false
+                return@Thread
+            }
+
+            dayViewFetchMoreData()
+
+            recyclerView.post {
+                isLoadingMoreData = false
+
+                // 期间已切到其他维度（Adapter 被替换）时不覆盖共用箭头状态
+                if (recyclerView.adapter !== adapter) {
+                    return@post
+                }
+
+                dayViewUpdateArrowState(DateUtils.monthOf(selectedDate))
+            }
+        }.start()
+    }
+
+    /**
+     * 一次性把 assets 里的 calendar_2025_mock.json 读成 String，
+     * 再交给 Gson 反序列化，并把更早一年的月份合并进 [months]。
+     */
+    private fun dayViewFetchMoreData() {
+        val raw = try {
+            context.assets.open(MORE_CALENDAR_ASSET_FILE)
+                .bufferedReader()
+                .use { it.readText() }
+        } catch (e: Exception) {
+            null
+        } ?: return
+
+        val response = try {
+            Gson().fromJson(raw, CalendarMockResponse::class.java)
+        } catch (e: Exception) {
+            null
+        }
+
+        val parsedMonths = response?.calendarList.orEmpty()
+            .filter { !it.calendarDate.isNullOrEmpty() }
+            .sortedBy { it.calendarDate }
+
+        if (parsedMonths.isEmpty()) {
+            return
+        }
+
+        isMoreDataLoaded = true
+        months = (parsedMonths + months)
+            .distinctBy { it.calendarDate }
+            .sortedBy { it.calendarDate }
+    }
+
+    /**
      * 渲染 selectedDate 所在月份的数据。
      */
     private fun dayViewRenderMonth() {
@@ -320,7 +407,13 @@ class CalendarDayViewHelper(
         val index =
             months.indexOfFirst { it.calendarDate == month }
 
-        val canGoPrev = index > 0
+        // 最早月份：左箭头仍可点击以触发加载更早的数据；
+        // 加载中不可点击，已加载过（没有更早数据）也不可点击
+        val canGoPrev = index > 0 ||
+                (index == 0 &&
+                        !isMoreDataLoaded &&
+                        !isLoadingMoreData)
+
         val canGoNext =
             index >= 0 && index < months.lastIndex
 
