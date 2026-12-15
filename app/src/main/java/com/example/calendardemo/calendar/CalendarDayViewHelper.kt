@@ -35,8 +35,12 @@ class CalendarDayViewHelper(
         private const val MORE_CALENDAR_ASSET_FILE = "calendar_2025_mock.json"
         private const val CALENDAR_COLUMNS = 7
 
-        /** type == "2" 表示该格子属于 calendarDate 对应的月份，type == "1" 是上个月的补位日期 */
+        /**
+         * type == "2" 本月日期，type == "1" 上月补位，type == "4" 本月未来日期。
+         * 2 和 4 都属于 calendarDate 对应的月份。
+         */
         private const val TYPE_CURRENT_MONTH = "2"
+        private const val TYPE_FUTURE_MONTH = "4"
 
         /** 模拟耗时请求：延迟 500ms 后再解析日历数据 */
         private const val LOADING_DELAY_MS = 1000L
@@ -232,17 +236,17 @@ class CalendarDayViewHelper(
             return
         }
 
-        // calendarCell 里混有上月补位日和当月日：
-        // type == "1" 表示属于上个月，只用于补齐一周；
-        // type == "2" 表示属于 calendarDate 对应的月份。
-        // 因此最后一个 type == "2" 的条目就是该月最后一天，直接用它的 date 作为选中日期，
-        // 不再通过 Calendar 计算月末，避免与 JSON 数据不一致。
+        // calendarCell 里混有上月补位日、当月日和下月补位日：
+        // type == "1" 属于上个月，type == "3" 属于下个月，都只用于补齐一周；
+        // type == "2" 是本月日期，type == "4" 是本月未来的日期。
+        // 最后一个 type 为 "2" 的条目就是该月最后一天，
+        // 直接用它的 date 作为选中日期，不再通过 Calendar 计算月末，避免与 JSON 数据不一致。
         val targetDate = months[targetIndex]
             .calendarCell.orEmpty()
             .lastOrNull { it.type == TYPE_CURRENT_MONTH }
             ?.date
 
-        // 目标月没有 type == "2" 的格子时（数据异常），保持当前选中不变
+        // 目标月没有本月日期（数据异常）时，保持当前选中不变
         if (targetDate.isNullOrEmpty()) {
             return
         }
