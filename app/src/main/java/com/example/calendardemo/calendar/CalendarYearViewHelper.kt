@@ -42,6 +42,9 @@ class CalendarYearViewHelper(
         /** 格子之间的间距：左右 6dp，上下 9dp（首尾不留额外留白） */
         private const val ITEM_HORIZONTAL_GAP_DP = 6f
         private const val ITEM_VERTICAL_GAP_DP = 9f
+
+        /** timeRangeType == "2" 表示当前年份 */
+        private const val TIME_RANGE_TYPE_CURRENT = "2"
     }
 
     private lateinit var adapter: CalendarYearAdapter
@@ -222,9 +225,11 @@ class CalendarYearViewHelper(
 
         isDataLoaded = true
 
-        // 默认选中第一条 isCurrent == "1" 的年份，不依赖 cell.date
+        // 默认选中第一条 timeRangeType == "2"（当前年份）的年份，不依赖 cell.date
         val currentIndex =
-            parsedYears.indexOfFirst { it.isCurrent == "1" }
+            parsedYears.indexOfFirst {
+                it.timeRangeType == TIME_RANGE_TYPE_CURRENT
+            }
 
         if (currentIndex < 0) {
             return

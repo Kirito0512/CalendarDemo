@@ -21,5 +21,7 @@ data class CalendarCellJson(
     val type: String? = null,
     val date: String? = null,
     val income: String? = null,
-    val isCurrent: String? = null
+    val isCurrent: String? = null,
+    /** 年视图 JSON 使用："2" 表示当前年份，"1" 表示非当前年份 */
+    val timeRangeType: String? = null
 )
