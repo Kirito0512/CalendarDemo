@@ -43,6 +43,9 @@ class CalendarMonthViewHelper(
 
         /** 加载态日期占位文案 */
         private const val LOADING_DATE_TEXT = "--"
+
+        /** isCurrent == "2" 表示未来的月份 */
+        private const val IS_CURRENT_FUTURE = "2"
     }
 
     private lateinit var adapter: CalendarMonthAdapter
@@ -52,8 +55,8 @@ class CalendarMonthViewHelper(
     /** 当前展示的年份，yyyy */
     private var displayedYear: String = ""
 
-    /** 当前选中的月份，yyyy-MM */
-    private var selectedDate: String = ""
+    /** 当前年份里选中月份条目的下标，-1 表示没有选中 */
+    private var selectedIndex: Int = -1
 
     private var isDataLoaded = false
 
@@ -66,9 +69,9 @@ class CalendarMonthViewHelper(
     fun monthViewSetup() {
         adapter = CalendarMonthAdapter(
             mutableListOf(),
-            selectedDate
-        ) { cell ->
-            monthViewOnItemClick(cell)
+            selectedIndex
+        ) { cell, position ->
+            monthViewOnItemClick(cell, position)
         }
     }
 
@@ -89,7 +92,7 @@ class CalendarMonthViewHelper(
             return
         }
 
-        if (years.isEmpty() || selectedDate.isEmpty()) {
+        if (years.isEmpty() || displayedYear.isEmpty()) {
             monthViewShowHint("日历数据加载失败")
             return
         }
@@ -141,7 +144,7 @@ class CalendarMonthViewHelper(
                     return@post
                 }
 
-                if (years.isEmpty() || selectedDate.isEmpty()) {
+                if (years.isEmpty() || displayedYear.isEmpty()) {
                     monthViewShowHint("日历数据加载失败")
                     return@post
                 }
@@ -157,14 +160,12 @@ class CalendarMonthViewHelper(
      * @param offset -1 表示上一年，1 表示下一年
      */
     fun monthViewMoveYear(offset: Int) {
-        if (years.isEmpty() || selectedDate.isEmpty()) {
+        if (years.isEmpty() || displayedYear.isEmpty()) {
             return
         }
 
-        val currentYear =
-            displayedYear.ifEmpty { selectedDate.take(4) }
         val currentIndex =
-            years.indexOfFirst { it.calendarDate == currentYear }
+            years.indexOfFirst { it.calendarDate == displayedYear }
 
         if (currentIndex < 0) {
             return
@@ -178,17 +179,24 @@ class CalendarMonthViewHelper(
             return
         }
 
-        // 切年默认选中目标年最后一个月
-        val targetDate = years[targetIndex]
-            .calendarCell.orEmpty()
-            .lastOrNull()
-            ?.date
-
-        if (targetDate.isNullOrEmpty()) {
+        val targetYear = years[targetIndex]
+        val targetCalendarDate = targetYear.calendarDate
+        if (targetCalendarDate.isNullOrEmpty()) {
             return
         }
 
-        selectedDate = targetDate
+        // 切年默认优先选中第一个 isCurrent == "1" 的月份，找不到则选中最后一个月
+        val cells = targetYear.calendarCell.orEmpty()
+        val currentCellIndex =
+            cells.indexOfFirst { it.isCurrent == "1" }
+        val targetCellIndex =
+            if (currentCellIndex >= 0) currentCellIndex else cells.lastIndex
+        if (targetCellIndex < 0) {
+            return
+        }
+
+        displayedYear = targetCalendarDate
+        selectedIndex = targetCellIndex
         monthViewRenderYear()
     }
 
@@ -248,28 +256,30 @@ class CalendarMonthViewHelper(
 
         isDataLoaded = true
 
-        // 默认选中第一条 isCurrent == "1" 的数据
-        val currentCell = parsedYears.asSequence()
-            .flatMap { it.calendarCell.orEmpty().asSequence() }
-            .firstOrNull { it.isCurrent == "1" }
+        // 默认选中第一条 isCurrent == "1" 的月份：记录其所在年份与下标，不依赖 cell.date
+        val currentYearData = parsedYears.firstOrNull { year ->
+            year.calendarCell.orEmpty().any { it.isCurrent == "1" }
+        }
+        val currentCalendarDate = currentYearData?.calendarDate
+        val currentCellIndex = currentYearData
+            ?.calendarCell.orEmpty()
+            .indexOfFirst { it.isCurrent == "1" }
 
-        val currentDate = currentCell?.date
-        if (currentDate.isNullOrEmpty()) {
+        if (currentCalendarDate.isNullOrEmpty() || currentCellIndex < 0) {
             return
         }
 
         years = parsedYears
-        selectedDate = currentDate
-        displayedYear = currentDate.take(4)
+        displayedYear = currentCalendarDate
+        selectedIndex = currentCellIndex
     }
 
     /**
      * 渲染 displayedYear 对应的 12 个月网格。
      */
     private fun monthViewRenderYear() {
-        val targetYear = selectedDate.take(4)
         val yearData =
-            years.firstOrNull { it.calendarDate == targetYear }
+            years.firstOrNull { it.calendarDate == displayedYear }
 
         if (yearData == null) {
             monthViewShowHint("暂无该年收益数据")
@@ -281,27 +291,35 @@ class CalendarMonthViewHelper(
         hintView.visibility = View.GONE
 
         val cells = yearData.calendarCell.orEmpty()
-
-        // 选中日期不在本年时，退回本年最后一个月，保证始终有选中项
-        if (cells.none { it.date == selectedDate }) {
-            selectedDate = cells.lastOrNull()?.date ?: return
+        if (cells.isEmpty()) {
+            monthViewShowHint("暂无该年收益数据")
+            return
         }
 
-        displayedYear = targetYear
-        attachAdapter(MONTH_COLUMNS)
-        adapter.setData(cells, selectedDate)
+        // 选中下标不在范围内时，退回本年最后一个月，保证始终有选中项
+        if (selectedIndex !in cells.indices) {
+            selectedIndex = cells.lastIndex
+        }
 
-        tvDate.text = "${targetYear}年"
-        monthViewUpdateArrowState(targetYear)
+        attachAdapter(MONTH_COLUMNS)
+        adapter.setData(cells, selectedIndex)
+
+        tvDate.text = displayedYear
+        monthViewUpdateArrowState(displayedYear)
     }
 
     /**
-     * 点击月份：直接选中该月。
+     * 点击月份：
+     * - isCurrent == "2"：未来的月份，不可选中；
+     * - 其他：直接选中该月。
      */
-    private fun monthViewOnItemClick(cell: CalendarCellJson) {
-        val date = cell.date ?: return
+    private fun monthViewOnItemClick(cell: CalendarCellJson, position: Int) {
+        // 未来的月份不可选中
+        if (cell.isCurrent == IS_CURRENT_FUTURE) {
+            return
+        }
 
-        selectedDate = date
+        selectedIndex = position
         monthViewRenderYear()
     }
 

@@ -20,11 +20,14 @@ import java.math.BigDecimal
  */
 class CalendarMonthAdapter(
     private val items: MutableList<CalendarCellJson>,
-    private var selectedDate: String?,
-    private val onItemClick: (CalendarCellJson) -> Unit
+    /** 当前选中条目的下标，-1 表示没有选中 */
+    private var selectedIndex: Int,
+    private val onItemClick: (CalendarCellJson, Int) -> Unit
 ) : RecyclerView.Adapter<CalendarMonthAdapter.VH>() {
 
     companion object {
+        /** isCurrent == "2" 表示未来的月份 */
+        private const val IS_CURRENT_FUTURE = "2"
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
@@ -50,7 +53,7 @@ class CalendarMonthAdapter(
             if (position != RecyclerView.NO_POSITION &&
                 position in items.indices
             ) {
-                onItemClick(items[position])
+                onItemClick(items[position], position)
             }
         }
         return holder
@@ -69,13 +72,18 @@ class CalendarMonthAdapter(
         val cell = items[position]
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val isSelected = selectedDate != null && selectedDate == cell.date
+        val isFutureMonth = cell.isCurrent == IS_CURRENT_FUTURE
+        val isSelected = !isFutureMonth && position == selectedIndex
 
-        holder.itemView.isEnabled = true
-        holder.itemView.isClickable = true
+        holder.itemView.isEnabled = !isFutureMonth
+        holder.itemView.isClickable = !isFutureMonth
 
         val backgroundRes =
             when {
+                // 未来的月份背景纯白
+                isFutureMonth ->
+                    R.color.white
+
                 isSelected && incomeValue > BigDecimal.ZERO ->
                     R.color.calendar_item_selected_profit_bg
 
@@ -106,17 +114,22 @@ class CalendarMonthAdapter(
 
         val textColor = ContextCompat.getColor(
             context,
-            if (isSelected) {
-                R.color.calendar_item_selected_text
-            } else {
-                R.color.calendar_item_unselected_text
+            when {
+                // 未来的月份文案置灰
+                isFutureMonth -> R.color.calendar_item_disabled_text
+
+                isSelected -> R.color.calendar_item_selected_text
+
+                else -> R.color.calendar_item_unselected_text
             }
         )
 
-        // 收益文案颜色：选中统一白色，未选中按收益正负取色
+        // 收益文案颜色：未来的月份置灰；选中统一白色，未选中按收益正负取色
         val incomeColor = ContextCompat.getColor(
             context,
             when {
+                isFutureMonth -> R.color.calendar_item_disabled_text
+
                 isSelected -> R.color.calendar_item_selected_text
 
                 incomeValue > BigDecimal.ZERO ->
@@ -159,12 +172,12 @@ class CalendarMonthAdapter(
 
     fun setData(
         newItems: List<CalendarCellJson>,
-        newSelectedDate: String?
+        newSelectedIndex: Int = -1
     ) {
         isLoading = false
         items.clear()
         items.addAll(newItems)
-        selectedDate = newSelectedDate
+        selectedIndex = newSelectedIndex
         notifyDataSetChanged()
     }
 
@@ -177,7 +190,7 @@ class CalendarMonthAdapter(
         }
 
         isLoading = true
-        selectedDate = null
+        selectedIndex = -1
         items.clear()
         repeat(cellCount) {
             items.add(CalendarCellJson())

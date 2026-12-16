@@ -1,7 +1,7 @@
 {
   "calendarList": [
     {
-      "calendarDate": "2021",
+      "calendarDate": "2021年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "calendarDate": "2022",
+      "calendarDate": "2022年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "calendarDate": "2023",
+      "calendarDate": "2023年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "calendarDate": "2024",
+      "calendarDate": "2024年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "calendarDate": "2025",
+      "calendarDate": "2025年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "calendarDate": "2026",
+      "calendarDate": "2026年",
       "calendarCell": [
         {
           "displayDate": "1月",
@@ -529,8 +529,8 @@
           "displayDate": "12月",
           "type": "1",
           "date": "2026-12",
-          "income": "3021",
-          "isCurrent": "0"
+          "income": "",
+          "isCurrent": "2"
         }
       ]
     }
