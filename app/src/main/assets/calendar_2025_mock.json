@@ -2,3148 +2,3148 @@
   "calendarList": [
     {
       "calendarDate": "2025-01",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "29",
           "type": "1",
           "date": "2024-12-29",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2024-12-30",
           "income": "4988",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "1",
           "date": "2024-12-31",
           "income": "-5024",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-01-01",
           "income": "-4346",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-01-02",
           "income": "7588",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-01-03",
           "income": "5219",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-01-04",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-01-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-01-06",
           "income": "-3718",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-01-07",
           "income": "937",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-01-08",
           "income": "5617",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-01-09",
           "income": "6731",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-01-10",
           "income": "-2742",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-01-11",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-01-12",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-01-13",
           "income": "6659",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-01-14",
           "income": "5631",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-01-15",
           "income": "-5444",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-01-16",
           "income": "2841",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-01-17",
           "income": "9783",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-01-18",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-01-19",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-01-20",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-01-21",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-01-22",
           "income": "8933",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-01-23",
           "income": "1612",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-01-24",
           "income": "3815",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-01-25",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-01-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-01-27",
           "income": "-2807",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-01-28",
           "income": "-5435",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-01-29",
           "income": "-558",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-01-30",
           "income": "-1273",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-01-31",
           "income": "6335",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-02-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-02",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "26",
           "type": "1",
           "date": "2025-01-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "1",
           "date": "2025-01-27",
           "income": "-2807",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-01-28",
           "income": "-5435",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-01-29",
           "income": "-558",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-01-30",
           "income": "-1273",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "1",
           "date": "2025-01-31",
           "income": "6335",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-02-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-02-02",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-02-03",
           "income": "-2270",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-02-04",
           "income": "5494",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-02-05",
           "income": "-2263",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-02-06",
           "income": "5313",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-02-07",
           "income": "9474",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-02-08",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-02-09",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-02-10",
           "income": "-1354",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-02-11",
           "income": "-1207",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-02-12",
           "income": "77",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-02-13",
           "income": "-4334",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-02-14",
           "income": "4382",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-02-15",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-02-16",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-02-17",
           "income": "7265",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-02-18",
           "income": "-4713",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-02-19",
           "income": "9300",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-02-20",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-02-21",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-02-22",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-02-23",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-02-24",
           "income": "7906",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-02-25",
           "income": "-1539",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-02-26",
           "income": "673",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-02-27",
           "income": "2067",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-02-28",
           "income": "5717",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-03-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-03",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "23",
           "type": "1",
           "date": "2025-02-23",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "1",
           "date": "2025-02-24",
           "income": "7906",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "1",
           "date": "2025-02-25",
           "income": "-1539",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "1",
           "date": "2025-02-26",
           "income": "673",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "1",
           "date": "2025-02-27",
           "income": "2067",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-02-28",
           "income": "5717",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-03-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-03-02",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-03-03",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-03-04",
           "income": "-1561",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-03-05",
           "income": "8019",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-03-06",
           "income": "-1354",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-03-07",
           "income": "3289",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-03-08",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-03-09",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-03-10",
           "income": "3459",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-03-11",
           "income": "6766",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-03-12",
           "income": "4578",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-03-13",
           "income": "-3198",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-03-14",
           "income": "4462",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-03-15",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-03-16",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-03-17",
           "income": "9766",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-03-18",
           "income": "7245",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-03-19",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-03-20",
           "income": "6271",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-03-21",
           "income": "7146",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-03-22",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-03-23",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-03-24",
           "income": "9916",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-03-25",
           "income": "6256",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-03-26",
           "income": "-2187",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-03-27",
           "income": "-2367",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-03-28",
           "income": "-3841",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-03-29",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-03-30",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-03-31",
           "income": "9310",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-04-01",
           "income": "5529",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-04-02",
           "income": "8449",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-04-03",
           "income": "-4195",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "3",
           "date": "2025-04-04",
           "income": "8354",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "3",
           "date": "2025-04-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-04",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-03-30",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "1",
           "date": "2025-03-31",
           "income": "9310",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-04-01",
           "income": "5529",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-04-02",
           "income": "8449",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-04-03",
           "income": "-4195",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-04-04",
           "income": "8354",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-04-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-04-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-04-07",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-04-08",
           "income": "794",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-04-09",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-04-10",
           "income": "-1153",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-04-11",
           "income": "115",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-04-12",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-04-13",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-04-14",
           "income": "-977",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-04-15",
           "income": "-2186",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-04-16",
           "income": "5594",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-04-17",
           "income": "2646",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-04-18",
           "income": "-2310",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-04-19",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-04-20",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-04-21",
           "income": "1211",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-04-22",
           "income": "-4244",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-04-23",
           "income": "-4532",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-04-24",
           "income": "5341",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-04-25",
           "income": "4542",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-04-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-04-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-04-28",
           "income": "-513",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-04-29",
           "income": "7978",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-04-30",
           "income": "-465",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-05-01",
           "income": "9812",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-05-02",
           "income": "9677",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-05-03",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-05",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "27",
           "type": "1",
           "date": "2025-04-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-04-28",
           "income": "-513",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-04-29",
           "income": "7978",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-04-30",
           "income": "-465",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-05-01",
           "income": "9812",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-05-02",
           "income": "9677",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-05-03",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-05-04",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-05-05",
           "income": "-3684",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-05-06",
           "income": "3231",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-05-07",
           "income": "731",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-05-08",
           "income": "-619",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-05-09",
           "income": "6263",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-05-10",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-05-11",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-05-12",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-05-13",
           "income": "7484",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-05-14",
           "income": "1115",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-05-15",
           "income": "-3001",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-05-16",
           "income": "-3217",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-05-17",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-05-18",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-05-19",
           "income": "9076",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-05-20",
           "income": "-769",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-05-21",
           "income": "9463",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-05-22",
           "income": "-2551",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-05-23",
           "income": "4663",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-05-24",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-05-25",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-05-26",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-05-27",
           "income": "-1005",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-05-28",
           "income": "6797",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-05-29",
           "income": "-4361",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-05-30",
           "income": "9788",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-05-31",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-06",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-06-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-06-02",
           "income": "8665",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-06-03",
           "income": "9848",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-06-04",
           "income": "7290",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-06-05",
           "income": "1653",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-06-06",
           "income": "-4293",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-06-07",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-06-08",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-06-09",
           "income": "-2919",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-06-10",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-06-11",
           "income": "-364",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-06-12",
           "income": "8487",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-06-13",
           "income": "6282",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-06-14",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-06-15",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-06-16",
           "income": "1531",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-06-17",
           "income": "-3628",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-06-18",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-06-19",
           "income": "-5768",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-06-20",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-06-21",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-06-22",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-06-23",
           "income": "6847",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-06-24",
           "income": "2721",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-06-25",
           "income": "1658",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-06-26",
           "income": "8572",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-06-27",
           "income": "2325",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-06-28",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-06-29",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-06-30",
           "income": "2497",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-07-01",
           "income": "1459",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-07-02",
           "income": "4419",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-07-03",
           "income": "4805",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "3",
           "date": "2025-07-04",
           "income": "-2852",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "3",
           "date": "2025-07-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-07",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-06-29",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-06-30",
           "income": "2497",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-07-01",
           "income": "1459",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-07-02",
           "income": "4419",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-07-03",
           "income": "4805",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-07-04",
           "income": "-2852",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-07-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-07-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-07-07",
           "income": "4320",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-07-08",
           "income": "-3763",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-07-09",
           "income": "2703",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-07-10",
           "income": "-4867",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-07-11",
           "income": "-4849",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-07-12",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-07-13",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-07-14",
           "income": "-3083",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-07-15",
           "income": "1844",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-07-16",
           "income": "5997",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-07-17",
           "income": "2783",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-07-18",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-07-19",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-07-20",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-07-21",
           "income": "5633",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-07-22",
           "income": "4709",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-07-23",
           "income": "7691",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-07-24",
           "income": "8761",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-07-25",
           "income": "-3683",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-07-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-07-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-07-28",
           "income": "-1403",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-07-29",
           "income": "-2211",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-07-30",
           "income": "-1315",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-07-31",
           "income": "-5344",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-08-01",
           "income": "4792",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-08-02",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-08",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "27",
           "type": "1",
           "date": "2025-07-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-07-28",
           "income": "-1403",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-07-29",
           "income": "-2211",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-07-30",
           "income": "-1315",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "1",
           "date": "2025-07-31",
           "income": "-5344",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-08-01",
           "income": "4792",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-08-02",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-08-03",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-08-04",
           "income": "4991",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-08-05",
           "income": "-5591",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-08-06",
           "income": "-1054",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-08-07",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-08-08",
           "income": "-5348",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-08-09",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-08-10",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-08-11",
           "income": "4314",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-08-12",
           "income": "-4753",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-08-13",
           "income": "-115",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-08-14",
           "income": "6689",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-08-15",
           "income": "9563",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-08-16",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-08-17",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-08-18",
           "income": "7765",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-08-19",
           "income": "-5639",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-08-20",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-08-21",
           "income": "594",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-08-22",
           "income": "9759",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-08-23",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-08-24",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-08-25",
           "income": "5516",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-08-26",
           "income": "-2972",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-08-27",
           "income": "-787",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-08-28",
           "income": "4291",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-08-29",
           "income": "2262",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-08-30",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-08-31",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-09-01",
           "income": "2976",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-09-02",
           "income": "8280",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-09-03",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "3",
           "date": "2025-09-04",
           "income": "9778",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "3",
           "date": "2025-09-05",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "3",
           "date": "2025-09-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-09",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "31",
           "type": "1",
           "date": "2025-08-31",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-09-01",
           "income": "2976",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-09-02",
           "income": "8280",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-09-03",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-09-04",
           "income": "9778",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-09-05",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-09-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-09-07",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-09-08",
           "income": "5679",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-09-09",
           "income": "-724",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-09-10",
           "income": "3734",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-09-11",
           "income": "9551",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-09-12",
           "income": "8923",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-09-13",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-09-14",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-09-15",
           "income": "5129",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-09-16",
           "income": "-3458",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-09-17",
           "income": "8493",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-09-18",
           "income": "2582",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-09-19",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-09-20",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-09-21",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-09-22",
           "income": "3419",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-09-23",
           "income": "2585",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-09-24",
           "income": "-4634",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-09-25",
           "income": "-1593",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-09-26",
           "income": "-427",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-09-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-09-28",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-09-29",
           "income": "3665",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-09-30",
           "income": "9259",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-10-01",
           "income": "2295",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-10-02",
           "income": "-5813",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-10-03",
           "income": "2722",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "3",
           "date": "2025-10-04",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-10",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-09-28",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-09-29",
           "income": "3665",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-09-30",
           "income": "9259",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-10-01",
           "income": "2295",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-10-02",
           "income": "-5813",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-10-03",
           "income": "2722",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-10-04",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-10-05",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-10-06",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-10-07",
           "income": "-935",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-10-08",
           "income": "-3744",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-10-09",
           "income": "-4003",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-10-10",
           "income": "-1662",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-10-11",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-10-12",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-10-13",
           "income": "-3975",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-10-14",
           "income": "4379",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-10-15",
           "income": "-5016",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-10-16",
           "income": "5358",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-10-17",
           "income": "6517",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-10-18",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-10-19",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-10-20",
           "income": "810",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-10-21",
           "income": "-1489",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-10-22",
           "income": "2316",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-10-23",
           "income": "683",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-10-24",
           "income": "-1810",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-10-25",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-10-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-10-27",
           "income": "6230",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-10-28",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-10-29",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-10-30",
           "income": "-813",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-10-31",
           "income": "-5496",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-11-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-11",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "26",
           "type": "1",
           "date": "2025-10-26",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "1",
           "date": "2025-10-27",
           "income": "6230",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "1",
           "date": "2025-10-28",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "1",
           "date": "2025-10-29",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-10-30",
           "income": "-813",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "1",
           "date": "2025-10-31",
           "income": "-5496",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-11-01",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-11-02",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-11-03",
           "income": "7241",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-11-04",
           "income": "-2443",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-11-05",
           "income": "9907",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-11-06",
           "income": "1015",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-11-07",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-11-08",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-11-09",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-11-10",
           "income": "5842",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-11-11",
           "income": "-862",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-11-12",
           "income": "-1875",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-11-13",
           "income": "6032",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-11-14",
           "income": "-4681",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-11-15",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-11-16",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-11-17",
           "income": "8663",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-11-18",
           "income": "3798",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-11-19",
           "income": "4288",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-11-20",
           "income": "2271",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-11-21",
           "income": "4020",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-11-22",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-11-23",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-11-24",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-11-25",
           "income": "4370",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-11-26",
           "income": "-5304",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-11-27",
           "income": "6915",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-11-28",
           "income": "1510",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-11-29",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-11-30",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2025-12-01",
           "income": "5105",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2025-12-02",
           "income": "7543",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2025-12-03",
           "income": "-1977",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "3",
           "date": "2025-12-04",
           "income": "-1882",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "3",
           "date": "2025-12-05",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "3",
           "date": "2025-12-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2025-12",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "30",
           "type": "1",
           "date": "2025-11-30",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "2",
           "date": "2025-12-01",
           "income": "5105",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "2",
           "date": "2025-12-02",
           "income": "7543",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "2",
           "date": "2025-12-03",
           "income": "-1977",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "4",
           "type": "2",
           "date": "2025-12-04",
           "income": "-1882",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "5",
           "type": "2",
           "date": "2025-12-05",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "6",
           "type": "2",
           "date": "2025-12-06",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "7",
           "type": "2",
           "date": "2025-12-07",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "8",
           "type": "2",
           "date": "2025-12-08",
           "income": "5313",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "9",
           "type": "2",
           "date": "2025-12-09",
           "income": "1440",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "10",
           "type": "2",
           "date": "2025-12-10",
           "income": "5585",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "11",
           "type": "2",
           "date": "2025-12-11",
           "income": "-2205",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "12",
           "type": "2",
           "date": "2025-12-12",
           "income": "7342",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "13",
           "type": "2",
           "date": "2025-12-13",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "14",
           "type": "2",
           "date": "2025-12-14",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "15",
           "type": "2",
           "date": "2025-12-15",
           "income": "6883",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "16",
           "type": "2",
           "date": "2025-12-16",
           "income": "2314",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "17",
           "type": "2",
           "date": "2025-12-17",
           "income": "-2415",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "18",
           "type": "2",
           "date": "2025-12-18",
           "income": "-3046",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "19",
           "type": "2",
           "date": "2025-12-19",
           "income": "7212",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "20",
           "type": "2",
           "date": "2025-12-20",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "21",
           "type": "2",
           "date": "2025-12-21",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "22",
           "type": "2",
           "date": "2025-12-22",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "23",
           "type": "2",
           "date": "2025-12-23",
           "income": "298",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "24",
           "type": "2",
           "date": "2025-12-24",
           "income": "9282",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "25",
           "type": "2",
           "date": "2025-12-25",
           "income": "9830",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "26",
           "type": "2",
           "date": "2025-12-26",
           "income": "-3823",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "27",
           "type": "2",
           "date": "2025-12-27",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "28",
           "type": "2",
           "date": "2025-12-28",
           "income": "",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "29",
           "type": "2",
           "date": "2025-12-29",
           "income": "-757",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "30",
           "type": "2",
           "date": "2025-12-30",
           "income": "-346",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "31",
           "type": "2",
           "date": "2025-12-31",
           "income": "29",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "1",
           "type": "3",
           "date": "2026-01-01",
           "income": "-757",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2",
           "type": "3",
           "date": "2026-01-02",
           "income": "-346",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "3",
           "type": "3",
           "date": "2026-01-03",
           "income": "0",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     }

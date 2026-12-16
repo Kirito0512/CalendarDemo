@@ -215,7 +215,7 @@ class CalendarYearViewHelper(
         }
 
         val parsedYears = response?.calendarList.orEmpty()
-            .flatMap { it.calendarCell.orEmpty() }
+            .flatMap { it.calendarCells.orEmpty() }
             .filter { !it.displayDate.isNullOrEmpty() }
             .sortedBy { it.displayDate }
 

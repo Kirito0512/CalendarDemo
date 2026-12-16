@@ -44,8 +44,9 @@ class CalendarMonthViewHelper(
         /** 加载态日期占位文案 */
         private const val LOADING_DATE_TEXT = "--"
 
-        /** isCurrent == "2" 表示未来的月份 */
-        private const val IS_CURRENT_FUTURE = "2"
+        /** timeRangeType == "2" 表示当前月份，timeRangeType == "3" 表示未来的月份 */
+        private const val TIME_RANGE_TYPE_CURRENT = "2"
+        private const val TIME_RANGE_TYPE_FUTURE = "3"
     }
 
     private lateinit var adapter: CalendarMonthAdapter
@@ -185,10 +186,12 @@ class CalendarMonthViewHelper(
             return
         }
 
-        // 切年默认优先选中第一个 isCurrent == "1" 的月份，找不到则选中最后一个月
-        val cells = targetYear.calendarCell.orEmpty()
+        // 切年默认优先选中第一个 timeRangeType == "2"（当前月份），找不到则选中最后一个月
+        val cells = targetYear.calendarCells.orEmpty()
         val currentCellIndex =
-            cells.indexOfFirst { it.isCurrent == "1" }
+            cells.indexOfFirst {
+                it.timeRangeType == TIME_RANGE_TYPE_CURRENT
+            }
         val targetCellIndex =
             if (currentCellIndex >= 0) currentCellIndex else cells.lastIndex
         if (targetCellIndex < 0) {
@@ -256,14 +259,16 @@ class CalendarMonthViewHelper(
 
         isDataLoaded = true
 
-        // 默认选中第一条 isCurrent == "1" 的月份：记录其所在年份与下标，不依赖 cell.date
+        // 默认选中第一条 timeRangeType == "2"（当前月份）：记录其所在年份与下标，不依赖 cell.date
         val currentYearData = parsedYears.firstOrNull { year ->
-            year.calendarCell.orEmpty().any { it.isCurrent == "1" }
+            year.calendarCells.orEmpty().any {
+                it.timeRangeType == TIME_RANGE_TYPE_CURRENT
+            }
         }
         val currentCalendarDate = currentYearData?.calendarDate
         val currentCellIndex = currentYearData
-            ?.calendarCell.orEmpty()
-            .indexOfFirst { it.isCurrent == "1" }
+            ?.calendarCells.orEmpty()
+            .indexOfFirst { it.timeRangeType == TIME_RANGE_TYPE_CURRENT }
 
         if (currentCalendarDate.isNullOrEmpty() || currentCellIndex < 0) {
             return
@@ -290,7 +295,7 @@ class CalendarMonthViewHelper(
         recyclerView.visibility = View.VISIBLE
         hintView.visibility = View.GONE
 
-        val cells = yearData.calendarCell.orEmpty()
+        val cells = yearData.calendarCells.orEmpty()
         if (cells.isEmpty()) {
             monthViewShowHint("暂无该年收益数据")
             return
@@ -310,12 +315,12 @@ class CalendarMonthViewHelper(
 
     /**
      * 点击月份：
-     * - isCurrent == "2"：未来的月份，不可选中；
+     * - timeRangeType == "3"：未来的月份，不可选中；
      * - 其他：直接选中该月。
      */
     private fun monthViewOnItemClick(cell: CalendarCellJson, position: Int) {
         // 未来的月份不可选中
-        if (cell.isCurrent == IS_CURRENT_FUTURE) {
+        if (cell.timeRangeType == TIME_RANGE_TYPE_FUTURE) {
             return
         }
 

@@ -1,72 +1,62 @@
 {
   "calendarList": [
     {
-      "calendarDate": "",
-      "calendarCell": [
+      "calendarCells": [
         {
-          "displayDate": "2018年",
+          "date": null,
+          "income": null,
+          "timeRangeType": "1",
           "type": "1",
-          "date": "2018",
-          "income": "",
-          "timeRangeType": "1"
+          "displayDate": "2021年"
         },
         {
-          "displayDate": "2019年",
+          "date": null,
+          "income": null,
+          "timeRangeType": "1",
           "type": "1",
-          "date": "2019",
-          "income": "98183",
-          "timeRangeType": "1"
+          "displayDate": "2022年"
         },
         {
-          "displayDate": "2020年",
+          "date": null,
+          "income": null,
+          "timeRangeType": "1",
           "type": "1",
-          "date": "2020",
-          "income": "-79477",
-          "timeRangeType": "1"
+          "displayDate": "2023年"
         },
         {
-          "displayDate": "2021年",
+          "date": null,
+          "income": null,
+          "timeRangeType": "1",
           "type": "1",
-          "date": "2021",
-          "income": "9142",
-          "timeRangeType": "1"
+          "displayDate": "2024年"
         },
         {
-          "displayDate": "2022年",
-          "type": "1",
-          "date": "2022",
-          "income": "-20268",
-          "timeRangeType": "1"
-        },
-        {
-          "displayDate": "2023年",
-          "type": "1",
-          "date": "2023",
-          "income": "",
-          "timeRangeType": "1"
-        },
-        {
-          "displayDate": "2024年",
-          "type": "1",
-          "date": "2024",
-          "income": "-6822",
-          "timeRangeType": "1"
-        },
-        {
-          "displayDate": "2025年",
-          "type": "1",
           "date": "2025",
-          "income": "2665",
-          "timeRangeType": "1"
+          "income": "3516.90",
+          "timeRangeType": "1",
+          "type": "1",
+          "displayDate": "2025年"
         },
         {
-          "displayDate": "2026年",
+          "date": null,
+          "income": null,
+          "timeRangeType": "2",
           "type": "2",
-          "date": "2026",
-          "income": "26182",
-          "timeRangeType": "2"
+          "displayDate": "今年"
         }
-      ]
+      ],
+      "calendarDate": ""
+    }
+  ],
+  "processStatusCode": "N",
+  "isLastPage": "T",
+  "dataList": [
+    {
+      "income": "3516.90",
+      "topDate": "2025年",
+      "dataTime": "2025",
+      "bottomDate": "2025",
+      "calendarDate": "2025年"
     }
   ]
 }

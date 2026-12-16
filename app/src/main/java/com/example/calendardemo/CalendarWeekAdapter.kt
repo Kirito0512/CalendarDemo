@@ -26,8 +26,8 @@ class CalendarWeekAdapter(
 ) : RecyclerView.Adapter<CalendarWeekAdapter.VH>() {
 
     companion object {
-        /** isCurrent == "2" 表示未来的周 */
-        private const val IS_CURRENT_FUTURE = "2"
+        /** timeRangeType == "3" 表示未来的周 */
+        private const val TIME_RANGE_TYPE_FUTURE = "3"
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
@@ -72,7 +72,7 @@ class CalendarWeekAdapter(
         val cell = items[position]
         val incomeValue = cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = position == selectedIndex
-        val isFutureWeek = cell.isCurrent == IS_CURRENT_FUTURE
+        val isFutureWeek = cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
 
         holder.itemView.isEnabled = true
         holder.itemView.isClickable = true

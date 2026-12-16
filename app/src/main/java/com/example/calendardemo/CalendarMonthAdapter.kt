@@ -26,8 +26,8 @@ class CalendarMonthAdapter(
 ) : RecyclerView.Adapter<CalendarMonthAdapter.VH>() {
 
     companion object {
-        /** isCurrent == "2" 表示未来的月份 */
-        private const val IS_CURRENT_FUTURE = "2"
+        /** timeRangeType == "3" 表示未来的月份 */
+        private const val TIME_RANGE_TYPE_FUTURE = "3"
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
@@ -72,7 +72,7 @@ class CalendarMonthAdapter(
         val cell = items[position]
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val isFutureMonth = cell.isCurrent == IS_CURRENT_FUTURE
+        val isFutureMonth = cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
         val isSelected = !isFutureMonth && position == selectedIndex
 
         holder.itemView.isEnabled = !isFutureMonth

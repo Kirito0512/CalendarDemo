@@ -2,502 +2,502 @@
   "calendarList": [
     {
       "calendarDate": "2026-01",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2025-12-29至2026-01-04",
           "type": "1",
           "date": "2025-12-29",
           "income": "-2177",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-05至01-11",
           "type": "2",
           "date": "2026-01-05",
           "income": "2111",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-12至01-18",
           "type": "2",
           "date": "2026-01-12",
           "income": "1260",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-19至01-25",
           "type": "2",
           "date": "2026-01-19",
           "income": "1106",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-26至02-01",
           "type": "3",
           "date": "2026-01-26",
           "income": "2104",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-02",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-01-26至02-01",
           "type": "1",
           "date": "2026-01-26",
           "income": "2104",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-02至02-08",
           "type": "2",
           "date": "2026-02-02",
           "income": "1900",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-09至02-15",
           "type": "2",
           "date": "2026-02-09",
           "income": "-2179",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-16至02-22",
           "type": "2",
           "date": "2026-02-16",
           "income": "-1394",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-23至03-01",
           "type": "3",
           "date": "2026-02-23",
           "income": "922",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-03",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-02-23至03-01",
           "type": "1",
           "date": "2026-02-23",
           "income": "922",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-02至03-08",
           "type": "2",
           "date": "2026-03-02",
           "income": "-1208",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-09至03-15",
           "type": "2",
           "date": "2026-03-09",
           "income": "763",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-16至03-22",
           "type": "2",
           "date": "2026-03-16",
           "income": "520",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-23至03-29",
           "type": "2",
           "date": "2026-03-23",
           "income": "-1280",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-30至04-05",
           "type": "3",
           "date": "2026-03-30",
           "income": "-72",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-04",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-03-30至04-05",
           "type": "1",
           "date": "2026-03-30",
           "income": "-72",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-06至04-12",
           "type": "2",
           "date": "2026-04-06",
           "income": "-228",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-13至04-19",
           "type": "2",
           "date": "2026-04-13",
           "income": "634",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-20至04-26",
           "type": "2",
           "date": "2026-04-20",
           "income": "-112",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-27至05-03",
           "type": "3",
           "date": "2026-04-27",
           "income": "40",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-05",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-04-27至05-03",
           "type": "1",
           "date": "2026-04-27",
           "income": "40",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-04至05-10",
           "type": "2",
           "date": "2026-05-04",
           "income": "2220",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-11至05-17",
           "type": "2",
           "date": "2026-05-11",
           "income": "1563",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-18至05-24",
           "type": "2",
           "date": "2026-05-18",
           "income": "1169",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-25至05-31",
           "type": "2",
           "date": "2026-05-25",
           "income": "-210",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-06",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-06-01至06-07",
           "type": "2",
           "date": "2026-06-01",
           "income": "144",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-08至06-14",
           "type": "2",
           "date": "2026-06-08",
           "income": "1401",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-15至06-21",
           "type": "2",
           "date": "2026-06-15",
           "income": "205",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-22至06-28",
           "type": "2",
           "date": "2026-06-22",
           "income": "-481",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-29至07-05",
           "type": "3",
           "date": "2026-06-29",
           "income": "1521",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-07",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-06-29至07-05",
           "type": "1",
           "date": "2026-06-29",
           "income": "1521",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-06至07-12",
           "type": "2",
           "date": "2026-07-06",
           "income": "1642",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-13至07-19",
           "type": "2",
           "date": "2026-07-13",
           "income": "565",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-20至07-26",
           "type": "2",
           "date": "2026-07-20",
           "income": "1084",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-27至08-02",
           "type": "3",
           "date": "2026-07-27",
           "income": "1896",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-08",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-07-27至08-02",
           "type": "1",
           "date": "2026-07-27",
           "income": "1896",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-03至08-09",
           "type": "2",
           "date": "2026-08-03",
           "income": "-572",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-10至08-16",
           "type": "2",
           "date": "2026-08-10",
           "income": "-2717",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-17至08-23",
           "type": "2",
           "date": "2026-08-17",
           "income": "2579",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-24至08-30",
           "type": "2",
           "date": "2026-08-24",
           "income": "1594",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-31至09-06",
           "type": "3",
           "date": "2026-08-31",
           "income": "-692",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-09",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-08-31至09-06",
           "type": "1",
           "date": "2026-08-31",
           "income": "-692",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-07至09-13",
           "type": "2",
           "date": "2026-09-07",
           "income": "1981",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-14至09-20",
           "type": "2",
           "date": "2026-09-14",
           "income": "316",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-21至09-27",
           "type": "2",
           "date": "2026-09-21",
           "income": "758",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-28至10-04",
           "type": "3",
           "date": "2026-09-28",
           "income": "638",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-10",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-09-28至10-04",
           "type": "1",
           "date": "2026-09-28",
           "income": "638",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-05至10-11",
           "type": "2",
           "date": "2026-10-05",
           "income": "1089",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-12至10-18",
           "type": "2",
           "date": "2026-10-12",
           "income": "2089",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-19至10-25",
           "type": "2",
           "date": "2026-10-19",
           "income": "1252",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-26至11-01",
           "type": "3",
           "date": "2026-10-26",
           "income": "500",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-11",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-10-26至11-01",
           "type": "1",
           "date": "2026-10-26",
           "income": "500",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-02至11-08",
           "type": "2",
           "date": "2026-11-02",
           "income": "-279",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-09至11-15",
           "type": "2",
           "date": "2026-11-09",
           "income": "-1689",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-16至11-22",
           "type": "2",
           "date": "2026-11-16",
           "income": "141",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-23至11-29",
           "type": "2",
           "date": "2026-11-23",
           "income": "163",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-30至12-06",
           "type": "3",
           "date": "2026-11-30",
           "income": "-1345",
-          "isCurrent": "0"
+          "timeRangeType": "1"
         }
       ]
     },
     {
       "calendarDate": "2026-12",
-      "calendarCell": [
+      "calendarCells": [
         {
           "displayDate": "2026-11-30至12-06",
           "type": "1",
           "date": "2026-11-30",
           "income": "-1345",
-          "isCurrent": "1"
+          "timeRangeType": "2"
         },
         {
           "displayDate": "2026-12-07至12-13",
           "type": "2",
           "date": "2026-12-07",
           "income": "1546",
-          "isCurrent": "2"
+          "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-14至12-20",
           "type": "2",
           "date": "2026-12-14",
           "income": "-2001",
-          "isCurrent": "2"
+          "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-21至12-27",
           "type": "2",
           "date": "2026-12-21",
           "income": "2202",
-          "isCurrent": "2"
+          "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-28至2027-01-03",
           "type": "3",
           "date": "2026-12-28",
           "income": "1347",
-          "isCurrent": "2"
+          "timeRangeType": "3"
         }
       ]
     }

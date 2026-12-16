@@ -31,8 +31,8 @@ class CalendarGridAdapter(
         private const val TYPE_PREVIOUS_MONTH = "1"
         private const val TYPE_NEXT_MONTH = "3"
 
-        /** isCurrent == "2" 表示本月未来日期 */
-        private const val IS_CURRENT_FUTURE = "2"
+        /** timeRangeType == "3" 表示本月未来日期 */
+        private const val TIME_RANGE_TYPE_FUTURE = "3"
         private const val ALPHA_OUT_OF_MONTH = 0.6f
         private const val SELECTED_ELEVATION_DP = 4f
     }
@@ -61,7 +61,7 @@ class CalendarGridAdapter(
             ) {
                 val cell = cells[position]
                 // 本月未来的日期不可点击
-                if (cell.isCurrent == IS_CURRENT_FUTURE) {
+                if (cell.timeRangeType == TIME_RANGE_TYPE_FUTURE) {
                     return@setOnClickListener
                 }
                 onCellClick(cell, position)
@@ -85,7 +85,7 @@ class CalendarGridAdapter(
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isSelected = position == selectedIndex
 
-        val isFutureDate = cell.isCurrent == IS_CURRENT_FUTURE
+        val isFutureDate = cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
         holder.itemView.isEnabled = !isFutureDate
         holder.itemView.isClickable = !isFutureDate
 
@@ -99,7 +99,7 @@ class CalendarGridAdapter(
             if (isIncomeEmpty) "" else formatIncome(cell.income)
 
         // 背景颜色：上月 / 下月补位日纯白；选中态优先；
-        // 本月未来日期（isCurrent == "2"）未选中时纯白；其余按收益正负零取色
+        // 本月未来日期（timeRangeType == "3"）未选中时纯白；其余按收益正负零取色
         val backgroundRes =
             when {
                 cell.type == TYPE_PREVIOUS_MONTH ||
@@ -115,7 +115,7 @@ class CalendarGridAdapter(
                 isSelected ->
                     R.color.calendar_item_selected_zero_bg
 
-                cell.isCurrent == IS_CURRENT_FUTURE ->
+                cell.timeRangeType == TIME_RANGE_TYPE_FUTURE ->
                     R.color.white
 
                 incomeValue > BigDecimal.ZERO ->
@@ -134,11 +134,11 @@ class CalendarGridAdapter(
                 ContextCompat.getColor(context, backgroundRes)
             )
 
-        // 非本月格子淡化显示；本月未来日期（isCurrent == "2"）不淡化
+        // 非本月格子淡化显示；本月未来日期（timeRangeType == "3"）不淡化
         holder.itemView.alpha =
             if (isSelected ||
                 cell.type == TYPE_CURRENT_MONTH ||
-                cell.isCurrent == IS_CURRENT_FUTURE
+                cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
             ) {
                 1f
             } else {

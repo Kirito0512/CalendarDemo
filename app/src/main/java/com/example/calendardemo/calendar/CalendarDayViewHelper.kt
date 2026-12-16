@@ -36,11 +36,14 @@ class CalendarDayViewHelper(
 
         /**
          * type == "2" 本月日期，type == "1" 上月补位，type == "3" 下月补位；
-         * isCurrent == "2" 表示本月未来日期。
+         * timeRangeType == "2" 表示当前日期，timeRangeType == "3" 表示本月未来日期。
          */
         private const val TYPE_CURRENT_MONTH = "2"
         private const val TYPE_PREVIOUS_MONTH = "1"
         private const val TYPE_NEXT_MONTH = "3"
+
+        /** timeRangeType == "2" 表示当前日期 */
+        private const val TIME_RANGE_TYPE_CURRENT = "2"
 
         /** 模拟耗时请求：延迟 500ms 后再解析日历数据 */
         private const val LOADING_DELAY_MS = 1000L
@@ -244,14 +247,15 @@ class CalendarDayViewHelper(
             return
         }
 
-        // 目标月默认选中：优先 isCurrent == "1" 的格子
-        val cells = targetMonth.calendarCell.orEmpty()
-        val isCurrentCellIndex =
-            cells.indexOfFirst { it.isCurrent == "1" }
+        // 目标月默认选中：优先 timeRangeType == "2"（当前日期）的格子
+        val cells = targetMonth.calendarCells.orEmpty()
+        val currentCellIndex =
+            cells.indexOfFirst {
+                it.timeRangeType == TIME_RANGE_TYPE_CURRENT
+            }
         val targetCellIndex =
-            if (isCurrentCellIndex >= 0) {
-                // 目标月默认选中：优先 isCurrent == "1" 的格子
-                isCurrentCellIndex
+            if (currentCellIndex >= 0) {
+                currentCellIndex
             } else {
                 // 没有的话再取最后一个本月日（type == "2"）
                 cells.indexOfLast { it.type == TYPE_CURRENT_MONTH }
@@ -297,17 +301,19 @@ class CalendarDayViewHelper(
         // 避免反复读取 assets，成功后不再重试
         isDataLoaded = true
 
-        // 取第一条 isCurrent == "1" 的格子所在月份作为默认展示月份，并选中该格子；
+        // 取第一条 timeRangeType == "2"（当前日期）的格子所在月份作为默认展示月份，并选中该格子；
         // 全程不依赖 cell.date，月份直接记录 calendarDate
         val currentMonth = parsedMonths.firstOrNull { month ->
-            month.calendarCell.orEmpty().any { it.isCurrent == "1" }
+            month.calendarCells.orEmpty().any {
+                it.timeRangeType == TIME_RANGE_TYPE_CURRENT
+            }
         }
         val currentCalendarDate = currentMonth?.calendarDate
-        val currentCellIndex = currentMonth?.calendarCell.orEmpty()
-            .indexOfFirst { it.isCurrent == "1" }
+        val currentCellIndex = currentMonth?.calendarCells.orEmpty()
+            .indexOfFirst { it.timeRangeType == TIME_RANGE_TYPE_CURRENT }
 
         if (currentCalendarDate.isNullOrEmpty() || currentCellIndex < 0) {
-            // 没有 isCurrent 数据则不展示日历内容
+            // 没有 timeRangeType 数据则不展示日历内容
             return
         }
 
@@ -406,7 +412,7 @@ class CalendarDayViewHelper(
         recyclerView.visibility = View.VISIBLE
         hintView.visibility = View.GONE
 
-        val cells = monthData.calendarCell.orEmpty()
+        val cells = monthData.calendarCells.orEmpty()
 
         adapter.setData(cells, selectedCellIndex)
 
@@ -457,7 +463,7 @@ class CalendarDayViewHelper(
         }
 
         // 在目标月里找到同一个日号（displayDate）的本月格子 & 并且type为2是本月的日期
-        val targetCellIndex = targetMonth.calendarCell.orEmpty()
+        val targetCellIndex = targetMonth.calendarCells.orEmpty()
             .indexOfFirst {
                 it.displayDate == cell.displayDate && (it.type == TYPE_CURRENT_MONTH)
             }
