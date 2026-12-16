@@ -60,8 +60,8 @@ class CalendarYearViewHelper(
 
     private var years: List<CalendarCellJson> = emptyList()
 
-    /** 当前选中的年份，yyyy */
-    private var selectedDate: String = ""
+    /** 当前选中的年份条目下标，-1 表示没有选中 */
+    private var selectedIndex: Int = -1
 
     private var isDataLoaded = false
 
@@ -74,9 +74,9 @@ class CalendarYearViewHelper(
     fun yearViewSetup() {
         adapter = CalendarYearAdapter(
             mutableListOf(),
-            selectedDate
-        ) { cell ->
-            yearViewOnItemClick(cell)
+            selectedIndex
+        ) { cell, position ->
+            yearViewOnItemClick(cell, position)
         }
     }
 
@@ -100,12 +100,12 @@ class CalendarYearViewHelper(
             return
         }
 
-        if (years.isEmpty() || selectedDate.isEmpty()) {
+        if (years.isEmpty() || selectedIndex !in years.indices) {
             yearViewShowHint("日历数据加载失败")
             return
         }
 
-        adapter.setData(years, selectedDate)
+        adapter.setData(years, selectedIndex)
     }
 
     /**
@@ -150,12 +150,12 @@ class CalendarYearViewHelper(
                     return@post
                 }
 
-                if (years.isEmpty() || selectedDate.isEmpty()) {
+                if (years.isEmpty() || selectedIndex !in years.indices) {
                     yearViewShowHint("日历数据加载失败")
                     return@post
                 }
 
-                adapter.setData(years, selectedDate)
+                adapter.setData(years, selectedIndex)
             }
         }.start()
     }
@@ -213,8 +213,8 @@ class CalendarYearViewHelper(
 
         val parsedYears = response?.calendarList.orEmpty()
             .flatMap { it.calendarCell.orEmpty() }
-            .filter { !it.date.isNullOrEmpty() }
-            .sortedBy { it.date }
+            .filter { !it.displayDate.isNullOrEmpty() }
+            .sortedBy { it.displayDate }
 
         if (parsedYears.isEmpty()) {
             return
@@ -222,31 +222,28 @@ class CalendarYearViewHelper(
 
         isDataLoaded = true
 
-        // 默认选中第一条 isCurrent == "1" 的年份
-        val currentDate = parsedYears
-            .firstOrNull { it.isCurrent == "1" }
-            ?.date
+        // 默认选中第一条 isCurrent == "1" 的年份，不依赖 cell.date
+        val currentIndex =
+            parsedYears.indexOfFirst { it.isCurrent == "1" }
 
-        if (currentDate.isNullOrEmpty()) {
+        if (currentIndex < 0) {
             return
         }
 
         years = parsedYears
-        selectedDate = currentDate
+        selectedIndex = currentIndex
     }
 
     /**
      * 点击年份：直接选中该年，禁用态条目不会回调到这里。
      */
-    private fun yearViewOnItemClick(cell: CalendarCellJson) {
-        val date = cell.date ?: return
-
-        if (cell.income.isNullOrEmpty() || date == selectedDate) {
+    private fun yearViewOnItemClick(cell: CalendarCellJson, position: Int) {
+        if (cell.income.isNullOrEmpty() || position == selectedIndex) {
             return
         }
 
-        selectedDate = date
-        adapter.setData(years, selectedDate)
+        selectedIndex = position
+        adapter.setData(years, selectedIndex)
     }
 
     private fun yearViewSetArrowsEnabled(

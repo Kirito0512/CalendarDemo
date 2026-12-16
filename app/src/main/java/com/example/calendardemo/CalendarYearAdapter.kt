@@ -21,8 +21,9 @@ import java.math.BigDecimal
  */
 class CalendarYearAdapter(
     private val items: MutableList<CalendarCellJson>,
-    private var selectedDate: String?,
-    private val onItemClick: (CalendarCellJson) -> Unit
+    /** 当前选中条目的下标，-1 表示没有选中 */
+    private var selectedIndex: Int,
+    private val onItemClick: (CalendarCellJson, Int) -> Unit
 ) : RecyclerView.Adapter<CalendarYearAdapter.VH>() {
 
     companion object {
@@ -61,7 +62,7 @@ class CalendarYearAdapter(
                 return@setOnClickListener
             }
 
-            onItemClick(cell)
+            onItemClick(cell, position)
         }
         return holder
     }
@@ -80,8 +81,7 @@ class CalendarYearAdapter(
         val incomeValue =
             cell.income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val isDisabled = cell.income.isNullOrEmpty()
-        val isSelected =
-            !isDisabled && selectedDate != null && selectedDate == cell.date
+        val isSelected = !isDisabled && position == selectedIndex
 
         val backgroundRes =
             when {
@@ -180,12 +180,12 @@ class CalendarYearAdapter(
 
     fun setData(
         newItems: List<CalendarCellJson>,
-        newSelectedDate: String?
+        newSelectedIndex: Int = -1
     ) {
         isLoading = false
         items.clear()
         items.addAll(newItems)
-        selectedDate = newSelectedDate
+        selectedIndex = newSelectedIndex
         notifyDataSetChanged()
     }
 
@@ -198,7 +198,7 @@ class CalendarYearAdapter(
         }
 
         isLoading = true
-        selectedDate = null
+        selectedIndex = -1
         items.clear()
         repeat(cellCount) {
             items.add(CalendarCellJson())
