@@ -21,6 +21,12 @@
     <color name="calendar_item_disabled_bg">#FFFAFAFA</color>
     <color name="calendar_item_disabled_text">#FFCED2D9</color>
 
+    <!-- 日历图：上月 / 下月补位日文案及收益文案色值 -->
+    <color name="calendar_item_out_of_month_text">#FFAEB2B9</color>
+    <color name="calendar_item_out_of_month_profit_income">#FFFFB3B9</color>
+    <color name="calendar_item_out_of_month_loss_income">#FF83E6C6</color>
+    <color name="calendar_item_out_of_month_zero_income">#FFAEB2B9</color>
+
     <!-- 日历图：未选中态收益文案色值 -->
     <color name="calendar_item_profit_income_text">#FFEE2D3D</color>
     <color name="calendar_item_loss_income_text">#FF00A26E</color>

@@ -2,6 +2,7 @@ package com.example.calendardemo
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,13 +28,11 @@ class CalendarGridAdapter(
 
     companion object {
         /** type == "2" 本月日期，type == "1" 上月补位，type == "3" 下月补位 */
-        private const val TYPE_CURRENT_MONTH = "2"
         private const val TYPE_PREVIOUS_MONTH = "1"
         private const val TYPE_NEXT_MONTH = "3"
 
         /** timeRangeType == "3" 表示本月未来日期 */
         private const val TIME_RANGE_TYPE_FUTURE = "3"
-        private const val ALPHA_OUT_OF_MONTH = 0.6f
         private const val SELECTED_ELEVATION_DP = 4f
     }
 
@@ -86,6 +85,8 @@ class CalendarGridAdapter(
         val isSelected = position == selectedIndex
 
         val isFutureDate = cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
+        val isOutOfMonth =
+            cell.type == TYPE_PREVIOUS_MONTH || cell.type == TYPE_NEXT_MONTH
         holder.itemView.isEnabled = !isFutureDate
         holder.itemView.isClickable = !isFutureDate
 
@@ -97,13 +98,16 @@ class CalendarGridAdapter(
             if (isIncomeEmpty) View.GONE else View.VISIBLE
         holder.tvIncome.text =
             if (isIncomeEmpty) "" else formatIncome(cell.income)
+        holder.tvIncome.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            incomeTextSizeSp(incomeValue)
+        )
 
         // 背景颜色：上月 / 下月补位日纯白；选中态优先；
         // 本月未来日期（timeRangeType == "3"）未选中时纯白；其余按收益正负零取色
         val backgroundRes =
             when {
-                cell.type == TYPE_PREVIOUS_MONTH ||
-                        cell.type == TYPE_NEXT_MONTH ->
+                isOutOfMonth ->
                     R.color.white
 
                 isSelected && incomeValue > BigDecimal.ZERO ->
@@ -134,36 +138,37 @@ class CalendarGridAdapter(
                 ContextCompat.getColor(context, backgroundRes)
             )
 
-        // 非本月格子淡化显示；本月未来日期（timeRangeType == "3"）不淡化
-        holder.itemView.alpha =
-            if (isSelected ||
-                cell.type == TYPE_CURRENT_MONTH ||
-                cell.timeRangeType == TIME_RANGE_TYPE_FUTURE
-            ) {
-                1f
-            } else {
-                ALPHA_OUT_OF_MONTH
-            }
-
         val density = context.resources.displayMetrics.density
         holder.itemView.elevation =
             if (isSelected) SELECTED_ELEVATION_DP * density else 0f
 
-        // 日期文案颜色：选中 / 未选中各自统一
+        // 日期文案颜色：上月 / 下月补位日统一置灰；本月日期选中 / 未选中各自统一
         val textColor = ContextCompat.getColor(
             context,
-            if (isSelected) {
-                R.color.calendar_item_selected_text
-            } else {
-                R.color.calendar_item_unselected_text
+            when {
+                isOutOfMonth -> R.color.calendar_item_out_of_month_text
+
+                isSelected -> R.color.calendar_item_selected_text
+
+                else -> R.color.calendar_item_unselected_text
             }
         )
         holder.tvDay.setTextColor(textColor)
 
-        // 收益文案颜色：选中统一白色，未选中按收益正负取色
+        // 收益文案颜色：上月 / 下月补位日按正 / 负 / 零单独取色；
+        // 本月日期选中统一白色，未选中按收益正负取色
         val incomeColor = ContextCompat.getColor(
             context,
             when {
+                isOutOfMonth && incomeValue < BigDecimal.ZERO ->
+                    R.color.calendar_item_out_of_month_loss_income
+
+                isOutOfMonth && incomeValue > BigDecimal.ZERO ->
+                    R.color.calendar_item_out_of_month_profit_income
+
+                isOutOfMonth ->
+                    R.color.calendar_item_out_of_month_zero_income
+
                 isSelected -> R.color.calendar_item_selected_text
 
                 incomeValue < BigDecimal.ZERO ->
@@ -217,6 +222,18 @@ class CalendarGridAdapter(
         val value = income?.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val text = value.setScale(2, RoundingMode.HALF_UP).toPlainString()
         return if (value > BigDecimal.ZERO) "+$text" else text
+    }
+
+    /**
+     * 按收益数值绝对值决定字号：小于 1000 用 12sp，1000~10000 用 11sp，10000 及以上用 9sp。
+     */
+    private fun incomeTextSizeSp(incomeValue: BigDecimal): Float {
+        val absValue = incomeValue.abs()
+        return when {
+            absValue < BigDecimal("1000") -> 12f
+            absValue < BigDecimal("10000") -> 11f
+            else -> 9f
+        }
     }
 
     fun setData(

@@ -2897,7 +2897,7 @@
           "displayDate": "12",
           "type": "2",
           "date": "2026-12-12",
-          "income": "",
+          "income": "-8888.32",
           "timeRangeType": "1"
         },
         {
@@ -2911,7 +2911,7 @@
           "displayDate": "14",
           "type": "2",
           "date": "2026-12-14",
-          "income": "301",
+          "income": "30100099990.99",
           "timeRangeType": "1"
         },
         {
