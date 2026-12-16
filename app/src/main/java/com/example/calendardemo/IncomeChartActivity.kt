@@ -358,11 +358,11 @@ class IncomeChartActivity : AppCompatActivity() {
     private fun applyChartTabStyle(button: TextView, isSelected: Boolean) {
         if (isSelected) {
             button.setBackgroundResource(R.drawable.bg_chart_tab_selected)
-            button.setTextColor(Color.parseColor("#1F2329"))
+            button.setTextColor(Color.parseColor("#FF333333"))
             button.setTypeface(null, Typeface.BOLD)
         } else {
             button.background = null
-            button.setTextColor(Color.parseColor("#8A8F99"))
+            button.setTextColor(Color.parseColor("#FF8B8C8E"))
             button.setTypeface(null, Typeface.NORMAL)
         }
     }

@@ -401,18 +401,18 @@
         <LinearLayout
             android:id="@+id/chartTabBar"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="22dp"
             android:background="@drawable/bg_chart_tab_container"
             android:orientation="horizontal"
-            android:padding="3dp">
+            android:padding="4dp">
 
             <TextView
                 android:id="@+id/tabCalendar"
-                android:layout_width="88dp"
-                android:layout_height="match_parent"
+                android:layout_width="69dp"
+                android:layout_height="30dp"
                 android:gravity="center"
                 android:text="日历图"
                 android:textColor="#8A8F99"
@@ -420,8 +420,8 @@
 
             <TextView
                 android:id="@+id/tabTrend"
-                android:layout_width="88dp"
-                android:layout_height="match_parent"
+                android:layout_width="69dp"
+                android:layout_height="30dp"
                 android:gravity="center"
                 android:text="走势图"
                 android:textColor="#8A8F99"
