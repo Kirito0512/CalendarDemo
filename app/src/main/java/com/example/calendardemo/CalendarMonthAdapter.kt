@@ -2,6 +2,7 @@ package com.example.calendardemo
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -147,6 +148,17 @@ class CalendarMonthAdapter(
 
         holder.tvMonthIncome.text = IncomeFormatter.format(cell.income)
         holder.tvMonthIncome.setTextColor(incomeColor)
+        holder.tvMonthIncome.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            incomeTextSizeSp(incomeValue)
+        )
+    }
+
+    /**
+     * 按收益数值绝对值决定字号：10000 及以下用 13sp，10000 以上用 10sp。
+     */
+    private fun incomeTextSizeSp(incomeValue: BigDecimal): Float {
+        return if (incomeValue.abs() <= BigDecimal("10000")) 13f else 10f
     }
 
     /**

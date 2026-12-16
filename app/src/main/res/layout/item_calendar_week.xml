@@ -20,7 +20,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="@color/calendar_item_unselected_text"
-        android:textSize="15sp"
+        android:textSize="14sp"
         tools:text="2026-06-29至07-05" />
 
     <TextView
@@ -30,7 +30,7 @@
         android:layout_marginStart="12dp"
         android:maxLines="1"
         android:textColor="@color/calendar_item_unselected_text"
-        android:textSize="15sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         tools:text="+0.49" />
 </LinearLayout>

@@ -29,8 +29,8 @@
         android:ellipsize="end"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:maxLines="1"
+        android:maxLines="2"
         android:textColor="@color/calendar_item_unselected_text"
-        android:textSize="10sp"
+        android:textSize="13sp"
         tools:text="+98,765.00" />
 </LinearLayout>
