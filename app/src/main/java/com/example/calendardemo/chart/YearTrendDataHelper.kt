@@ -1,10 +1,9 @@
 package com.example.calendardemo.chart
 
 import android.content.Context
-import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.IncomeItem
 import com.example.calendardemo.util.DateUtils
-import com.google.gson.Gson
 
 /**
  * 走势图（年视图）数据获取：
@@ -20,21 +19,12 @@ class YearTrendDataHelper(
     }
 
     fun yearTrendFetchCalendarData(sidePlaceholderCount: Int): List<IncomeItem> {
-        val raw = try {
-            context.assets.open(CALENDAR_ASSET_FILE)
-                .bufferedReader()
-                .use { it.readText() }
-        } catch (e: Exception) {
-            null
-        } ?: return emptyList()
+        val response = CalendarMockRepository.getResponse(
+            context,
+            CALENDAR_ASSET_FILE
+        ) ?: return emptyList()
 
-        val response = try {
-            Gson().fromJson(raw, CalendarMockResponse::class.java)
-        } catch (e: Exception) {
-            null
-        }
-
-        val realItems = response?.dataList.orEmpty()
+        val realItems = response.dataList.orEmpty()
             .mapNotNull { data ->
                 val date = data.dateTime
                 if (date.isNullOrEmpty()) {

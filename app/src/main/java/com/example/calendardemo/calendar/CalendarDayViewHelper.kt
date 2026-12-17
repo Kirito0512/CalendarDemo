@@ -7,9 +7,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarGridAdapter
 import com.example.calendardemo.data.CalendarCellJson
-import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.CalendarMonthJson
-import com.google.gson.Gson
 
 /**
  * 日历图“按日”维度的全部逻辑：
@@ -272,25 +271,16 @@ class CalendarDayViewHelper(
     }
 
     /**
-     * 一次性把 assets 里的 calendar_2026_mock.json 读成 String，
-     * 再交给 Gson 反序列化成 CalendarMockResponse。
+     * 从共用缓存中获取 calendar_2026_mock.json 的反序列化结果，
+     * 与走势图日视图共用同一份数据，避免来回切换时重复读取文件。
      */
     private fun dayViewFetchCalendarData() {
-        val raw = try {
-            context.assets.open(CALENDAR_ASSET_FILE)
-                .bufferedReader()
-                .use { it.readText() }
-        } catch (e: Exception) {
-            null
-        } ?: return
+        val response = CalendarMockRepository.getResponse(
+            context,
+            CALENDAR_ASSET_FILE
+        ) ?: return
 
-        val response = try {
-            Gson().fromJson(raw, CalendarMockResponse::class.java)
-        } catch (e: Exception) {
-            null
-        }
-
-        val parsedMonths = response?.calendarList.orEmpty()
+        val parsedMonths = response.calendarList.orEmpty()
             .filter { !it.calendarDate.isNullOrEmpty() }
             .sortedBy { it.calendarDate }
 
@@ -321,7 +311,7 @@ class CalendarDayViewHelper(
         this.currentCalendarDate = currentCalendarDate
         selectedCellIndex = currentCellIndex
         // 记录当前 JSON 的 isLastPage，决定后续是否还能加载更早数据
-        isLastPage = response?.isLastPage
+        isLastPage = response.isLastPage
     }
 
     /**
@@ -361,25 +351,16 @@ class CalendarDayViewHelper(
     }
 
     /**
-     * 一次性把 assets 里的 calendar_2025_mock.json 读成 String，
-     * 再交给 Gson 反序列化，并把更早一年的月份合并进 [months]。
+     * 从共用缓存中获取 calendar_2025_mock.json 的反序列化结果，
+     * 并把更早一年的月份合并进 [months]。
      */
     private fun dayViewFetchMoreData() {
-        val raw = try {
-            context.assets.open(MORE_CALENDAR_ASSET_FILE)
-                .bufferedReader()
-                .use { it.readText() }
-        } catch (e: Exception) {
-            null
-        } ?: return
+        val response = CalendarMockRepository.getResponse(
+            context,
+            MORE_CALENDAR_ASSET_FILE
+        ) ?: return
 
-        val response = try {
-            Gson().fromJson(raw, CalendarMockResponse::class.java)
-        } catch (e: Exception) {
-            null
-        }
-
-        val parsedMonths = response?.calendarList.orEmpty()
+        val parsedMonths = response.calendarList.orEmpty()
             .filter { !it.calendarDate.isNullOrEmpty() }
             .sortedBy { it.calendarDate }
 
@@ -392,7 +373,7 @@ class CalendarDayViewHelper(
             .sortedBy { it.calendarDate }
 
         // 以新一页的 isLastPage 为准："T" / null 表示没有更早数据了
-        isLastPage = response?.isLastPage
+        isLastPage = response.isLastPage
     }
 
     /**

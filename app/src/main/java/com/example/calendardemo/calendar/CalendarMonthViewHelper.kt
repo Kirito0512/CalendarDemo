@@ -7,9 +7,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarMonthAdapter
 import com.example.calendardemo.data.CalendarCellJson
-import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.CalendarMonthJson
-import com.google.gson.Gson
 
 /**
  * 日历图“按月”维度的全部逻辑：
@@ -232,24 +231,16 @@ class CalendarMonthViewHelper(
     }
 
     /**
-     * 一次性把 assets 里的月视图 JSON 读成 String，再交给 Gson 反序列化。
+     * 从共用缓存中获取月视图 JSON 的反序列化结果，
+     * 与走势图月视图共用同一份数据。
      */
     private fun monthViewFetchCalendarData() {
-        val raw = try {
-            context.assets.open(MONTH_CALENDAR_ASSET_FILE)
-                .bufferedReader()
-                .use { it.readText() }
-        } catch (e: Exception) {
-            null
-        } ?: return
+        val response = CalendarMockRepository.getResponse(
+            context,
+            MONTH_CALENDAR_ASSET_FILE
+        ) ?: return
 
-        val response = try {
-            Gson().fromJson(raw, CalendarMockResponse::class.java)
-        } catch (e: Exception) {
-            null
-        }
-
-        val parsedYears = response?.calendarList.orEmpty()
+        val parsedYears = response.calendarList.orEmpty()
             .filter { !it.calendarDate.isNullOrEmpty() }
             .sortedBy { it.calendarDate }
 

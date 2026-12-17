@@ -7,9 +7,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarWeekAdapter
 import com.example.calendardemo.data.CalendarCellJson
-import com.example.calendardemo.data.CalendarMockResponse
+import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.CalendarMonthJson
-import com.google.gson.Gson
 
 /**
  * 日历图“按周”维度的全部逻辑：
@@ -222,24 +221,16 @@ class CalendarWeekViewHelper(
     }
 
     /**
-     * 一次性把 assets 里的周视图 JSON 读成 String，再交给 Gson 反序列化。
+     * 从共用缓存中获取周视图 JSON 的反序列化结果，
+     * 与走势图周视图共用同一份数据。
      */
     private fun weekViewFetchCalendarData() {
-        val raw = try {
-            context.assets.open(WEEK_CALENDAR_ASSET_FILE)
-                .bufferedReader()
-                .use { it.readText() }
-        } catch (e: Exception) {
-            null
-        } ?: return
+        val response = CalendarMockRepository.getResponse(
+            context,
+            WEEK_CALENDAR_ASSET_FILE
+        ) ?: return
 
-        val response = try {
-            Gson().fromJson(raw, CalendarMockResponse::class.java)
-        } catch (e: Exception) {
-            null
-        }
-
-        val parsedMonths = response?.calendarList.orEmpty()
+        val parsedMonths = response.calendarList.orEmpty()
             .filter { !it.calendarDate.isNullOrEmpty() }
             .sortedBy { it.calendarDate }
 
