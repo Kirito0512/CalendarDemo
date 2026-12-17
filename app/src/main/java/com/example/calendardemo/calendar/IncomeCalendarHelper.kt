@@ -93,6 +93,20 @@ class IncomeCalendarHelper(
     }
 
     /**
+     * 日视图：获取当前选中的格子日期（yyyy-MM-dd）。
+     */
+    fun dayViewGetSelectedDate(): String? {
+        return dayViewHelper.dayViewGetSelectedDate()
+    }
+
+    /**
+     * 日视图：展示指定月份并选中指定日期。
+     */
+    fun dayViewSelectDate(calendarDate: String?, date: String) {
+        dayViewHelper.dayViewSelectDate(calendarDate, date)
+    }
+
+    /**
      * 按当前选中的维度渲染日历。
      */
     fun render(range: CalendarRange) {

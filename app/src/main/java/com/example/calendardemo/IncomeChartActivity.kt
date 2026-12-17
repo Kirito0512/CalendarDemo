@@ -211,7 +211,10 @@ class IncomeChartActivity : AppCompatActivity() {
         }
     }
 
-    private fun bindTrendData(rangeList: List<IncomeItem>) {
+    private fun bindTrendData(
+        rangeList: List<IncomeItem>,
+        targetDate: String? = null
+    ) {
         data.clear()
         data.addAll(rangeList)
 
@@ -220,8 +223,15 @@ class IncomeChartActivity : AppCompatActivity() {
 
         updateMaxIncomeDay()
 
-        // 日 / 周 / 月 / 年展示时默认选中最后一条真实数据
-        val defaultPosition = lastRealIndex
+        // 默认选中最后一条真实数据；指定了日期时优先选中 dataTime 相同的那条
+        var defaultPosition = lastRealIndex
+        if (!targetDate.isNullOrEmpty()) {
+            val targetIndex =
+                data.indexOfFirst { !it.isPlaceholder && it.date == targetDate }
+            if (targetIndex >= 0) {
+                defaultPosition = targetIndex
+            }
+        }
 
         recyclerView.scrollToPosition(defaultPosition)
         recyclerView.post {
@@ -338,6 +348,7 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
+        val previousTab = currentChartTab
         currentChartTab = tab
         updateChartTabStyle()
         updateSelectorVisibility()
@@ -354,12 +365,42 @@ class IncomeChartActivity : AppCompatActivity() {
         recyclerView.stopScroll()
 
         if (showTrend) {
+            // 日视图：从日历图切到走势图时记录当前选中格子的 date，
+            // 在走势图数据中查找 date 与 dataTime 一致的 item 并默认选中
+            val calendarSelectedDate =
+                if (previousTab == ChartTab.CALENDAR &&
+                    currentRange == TimeRange.DAY
+                ) {
+                    calendarHelper.dayViewGetSelectedDate()
+                } else {
+                    null
+                }
+
             // 每次切换到走势图都通过 loadTrendData 取数：
             // 时间维度不变时命中 Repository 缓存，不会重新读取 assets 文件
-            bindTrendData(loadTrendData(currentRange))
+            bindTrendData(loadTrendData(currentRange), calendarSelectedDate)
         } else {
-            // 时间维度不变，日历图同样通过 Repository 缓存取数据
-            calendarHelper.render(currentRange.toCalendarRange())
+            if (previousTab == ChartTab.TREND &&
+                currentRange == TimeRange.DAY
+            ) {
+                // 日视图：从走势图切到日历图时记录当前选中项的 dataTime 与 calendarDate，
+                // 定位到对应月份及 date 与 dataTime 一致的格子并选中
+                val trendItem =
+                    data.getOrNull(currentCenterPosition)
+                        ?.takeIf { !it.isPlaceholder }
+                val dataTime = trendItem?.date
+                val calendarDate = dataTime?.let {
+                    DayTrendDataHelper(this).dayTrendFindCalendarDate(it)
+                }
+
+                calendarHelper.render(currentRange.toCalendarRange())
+                if (!dataTime.isNullOrEmpty() && !calendarDate.isNullOrEmpty()) {
+                    calendarHelper.dayViewSelectDate(calendarDate, dataTime)
+                }
+            } else {
+                // 时间维度不变，日历图同样通过 Repository 缓存取数据
+                calendarHelper.render(currentRange.toCalendarRange())
+            }
         }
     }
 

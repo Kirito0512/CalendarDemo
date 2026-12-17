@@ -115,6 +115,43 @@ class CalendarDayViewHelper(
     }
 
     /**
+     * 获取当前日历图上选中的格子日期（yyyy-MM-dd）。
+     * 未选中、无数据或数据还在加载中时返回 null。
+     */
+    fun dayViewGetSelectedDate(): String? {
+        val monthData =
+            months.firstOrNull { it.calendarDate == currentCalendarDate }
+                ?: return null
+        val cells = monthData.calendarCells.orEmpty()
+        return cells.getOrNull(selectedCellIndex)?.date
+    }
+
+    /**
+     * 展示指定月份并选中指定日期（从走势图切回日历图时用来定位）。
+     * 先在 calendarList 中按 calendarDate 找月份，再在该月 calendarCells 中按 date 找格子。
+     */
+    fun dayViewSelectDate(calendarDate: String?, date: String) {
+        val monthData =
+            months.firstOrNull {
+                !calendarDate.isNullOrEmpty() && it.calendarDate == calendarDate
+            }
+                ?: months.firstOrNull { month ->
+                    month.calendarCells.orEmpty().any { it.date == date }
+                }
+                ?: return
+
+        val cells = monthData.calendarCells.orEmpty()
+        val targetIndex = cells.indexOfFirst { it.date == date }
+        if (targetIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = monthData.calendarDate ?: currentCalendarDate
+        selectedCellIndex = targetIndex
+        dayViewRenderMonth()
+    }
+
+    /**
      * 渲染日历页。
      *
      * @param isDayRange 当前是否选中“日”维度，false 时只展示“暂未开放”提示
