@@ -1,7 +1,7 @@
 {
   "calendarList": [
     {
-      "calendarDate": "2026-01",
+      "calendarDate": "2026年01月",
       "calendarCells": [
         {
           "displayDate": "2025-12-29至2026-01-04",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "calendarDate": "2026-02",
+      "calendarDate": "2026年02月",
       "calendarCells": [
         {
           "displayDate": "2026-01-26至02-01",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "calendarDate": "2026-03",
+      "calendarDate": "2026年03月",
       "calendarCells": [
         {
           "displayDate": "2026-02-23至03-01",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "calendarDate": "2026-04",
+      "calendarDate": "2026年04月",
       "calendarCells": [
         {
           "displayDate": "2026-03-30至04-05",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "calendarDate": "2026-05",
+      "calendarDate": "2026年05月",
       "calendarCells": [
         {
           "displayDate": "2026-04-27至05-03",
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "calendarDate": "2026-06",
+      "calendarDate": "2026年06月",
       "calendarCells": [
         {
           "displayDate": "2026-06-01至06-07",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "calendarDate": "2026-07",
+      "calendarDate": "2026年07月",
       "calendarCells": [
         {
           "displayDate": "2026-06-29至07-05",
@@ -288,7 +288,7 @@
       ]
     },
     {
-      "calendarDate": "2026-08",
+      "calendarDate": "2026年08月",
       "calendarCells": [
         {
           "displayDate": "2026-07-27至08-02",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "calendarDate": "2026-09",
+      "calendarDate": "2026年09月",
       "calendarCells": [
         {
           "displayDate": "2026-08-31至09-06",
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "calendarDate": "2026-10",
+      "calendarDate": "2026年10月",
       "calendarCells": [
         {
           "displayDate": "2026-09-28至10-04",
@@ -415,7 +415,7 @@
       ]
     },
     {
-      "calendarDate": "2026-11",
+      "calendarDate": "2026年11月",
       "calendarCells": [
         {
           "displayDate": "2026-10-26至11-01",
@@ -462,21 +462,21 @@
       ]
     },
     {
-      "calendarDate": "2026-12",
+      "calendarDate": "2026年12月",
       "calendarCells": [
         {
           "displayDate": "2026-11-30至12-06",
           "type": "1",
           "date": "20261130-20261206",
           "income": "-1345",
-          "timeRangeType": "2"
+          "timeRangeType": "1"
         },
         {
           "displayDate": "2026-12-07至12-13",
           "type": "2",
           "date": "20261207-20261213",
           "income": "1546",
-          "timeRangeType": "3"
+          "timeRangeType": "2"
         },
         {
           "displayDate": "2026-12-14至12-20",
@@ -851,27 +851,6 @@
       "income": "1546",
       "topDate": "2026-12-07至12-13",
       "dataTime": "20261207-20261213",
-      "bottomDate": "2026-12",
-      "calendarDate": "2026年12月"
-    },
-    {
-      "income": "-2001",
-      "topDate": "2026-12-14至12-20",
-      "dataTime": "20261214-20261220",
-      "bottomDate": "2026-12",
-      "calendarDate": "2026年12月"
-    },
-    {
-      "income": "2202",
-      "topDate": "2026-12-21至12-27",
-      "dataTime": "20261221-20261227",
-      "bottomDate": "2026-12",
-      "calendarDate": "2026年12月"
-    },
-    {
-      "income": "1347",
-      "topDate": "2026-12-28至2027-01-03",
-      "dataTime": "20261228-20270103",
       "bottomDate": "2026-12",
       "calendarDate": "2026年12月"
     }

@@ -74,4 +74,19 @@ class WeekTrendDataHelper(
 
         return result
     }
+
+    /**
+     * 根据当前选中项的 dataTime 在 dataList 中查找对应的 calendarDate，
+     * 用于从走势图切回日历图时定位所属月份。
+     */
+    fun weekTrendFindCalendarDate(dataTime: String): String? {
+        val response = CalendarMockRepository.getResponse(
+            context,
+            R.id.btnWeekRange,
+            CALENDAR_ASSET_FILE
+        ) ?: return null
+        return response.dataList.orEmpty()
+            .firstOrNull { it.dateTime == dataTime }
+            ?.calendarDate
+    }
 }

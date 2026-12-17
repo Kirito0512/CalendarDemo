@@ -80,6 +80,43 @@ class CalendarWeekViewHelper(
     }
 
     /**
+     * 获取当前周视图选中的周条目 date（YYYYMMDD-YYYYMMDD）。
+     * 未选中、无数据或数据还在加载中时返回 null。
+     */
+    fun weekViewGetSelectedDate(): String? {
+        val monthData =
+            months.firstOrNull { it.calendarDate == currentCalendarDate }
+                ?: return null
+        val cells = monthData.calendarCells.orEmpty()
+        return cells.getOrNull(selectedIndex)?.date
+    }
+
+    /**
+     * 展示指定月份并选中指定周条目（从走势图切回日历图时用来定位）。
+     * 先在 calendarList 中按 calendarDate 找月份，再在该月 calendarCells 中按 date 找条目。
+     */
+    fun weekViewSelectDate(calendarDate: String?, date: String) {
+        val monthData =
+            months.firstOrNull {
+                !calendarDate.isNullOrEmpty() && it.calendarDate == calendarDate
+            }
+                ?: months.firstOrNull { month ->
+                    month.calendarCells.orEmpty().any { it.date == date }
+                }
+                ?: return
+
+        val cells = monthData.calendarCells.orEmpty()
+        val targetIndex = cells.indexOfFirst { it.date == date }
+        if (targetIndex < 0) {
+            return
+        }
+
+        currentCalendarDate = monthData.calendarDate ?: currentCalendarDate
+        selectedIndex = targetIndex
+        weekViewRenderMonth()
+    }
+
+    /**
      * 渲染周视图：隐藏星期表头，切换为单列列表。
      */
     fun weekViewRender() {

@@ -365,13 +365,15 @@ class IncomeChartActivity : AppCompatActivity() {
         recyclerView.stopScroll()
 
         if (showTrend) {
-            // 日视图：从日历图切到走势图时记录当前选中格子的 date，
+            // 日 / 周视图：从日历图切到走势图时记录当前选中项的 date，
             // 在走势图数据中查找 date 与 dataTime 一致的 item 并默认选中
             val calendarSelectedDate =
-                if (previousTab == ChartTab.CALENDAR &&
-                    currentRange == TimeRange.DAY
-                ) {
-                    calendarHelper.dayViewGetSelectedDate()
+                if (previousTab == ChartTab.CALENDAR) {
+                    when (currentRange) {
+                        TimeRange.DAY -> calendarHelper.dayViewGetSelectedDate()
+                        TimeRange.WEEK -> calendarHelper.weekViewGetSelectedDate()
+                        else -> null
+                    }
                 } else {
                     null
                 }
@@ -380,26 +382,51 @@ class IncomeChartActivity : AppCompatActivity() {
             // 时间维度不变时命中 Repository 缓存，不会重新读取 assets 文件
             bindTrendData(loadTrendData(currentRange), calendarSelectedDate)
         } else {
-            if (previousTab == ChartTab.TREND &&
-                currentRange == TimeRange.DAY
-            ) {
-                // 日视图：从走势图切到日历图时记录当前选中项的 dataTime 与 calendarDate，
-                // 定位到对应月份及 date 与 dataTime 一致的格子并选中
-                val trendItem =
-                    data.getOrNull(currentCenterPosition)
-                        ?.takeIf { !it.isPlaceholder }
-                val dataTime = trendItem?.date
-                val calendarDate = dataTime?.let {
-                    DayTrendDataHelper(this).dayTrendFindCalendarDate(it)
+            when {
+                previousTab == ChartTab.TREND &&
+                        currentRange == TimeRange.DAY -> {
+                    // 日视图：从走势图切到日历图时记录当前选中项的 dataTime 与 calendarDate，
+                    // 定位到对应月份及 date 与 dataTime 一致的格子并选中
+                    val trendItem =
+                        data.getOrNull(currentCenterPosition)
+                            ?.takeIf { !it.isPlaceholder }
+                    val dataTime = trendItem?.date
+                    val calendarDate = dataTime?.let {
+                        DayTrendDataHelper(this).dayTrendFindCalendarDate(it)
+                    }
+
+                    calendarHelper.render(currentRange.toCalendarRange())
+                    if (!dataTime.isNullOrEmpty() &&
+                        !calendarDate.isNullOrEmpty()
+                    ) {
+                        calendarHelper.dayViewSelectDate(calendarDate, dataTime)
+                    }
                 }
 
-                calendarHelper.render(currentRange.toCalendarRange())
-                if (!dataTime.isNullOrEmpty() && !calendarDate.isNullOrEmpty()) {
-                    calendarHelper.dayViewSelectDate(calendarDate, dataTime)
+                previousTab == ChartTab.TREND &&
+                        currentRange == TimeRange.WEEK -> {
+                    // 周视图：从走势图切到日历图时记录当前选中项的 dataTime 与 calendarDate，
+                    // 定位到对应月份及 date 与 dataTime 一致的条目并选中
+                    val trendItem =
+                        data.getOrNull(currentCenterPosition)
+                            ?.takeIf { !it.isPlaceholder }
+                    val dataTime = trendItem?.date
+                    val calendarDate = dataTime?.let {
+                        WeekTrendDataHelper(this).weekTrendFindCalendarDate(it)
+                    }
+
+                    calendarHelper.render(currentRange.toCalendarRange())
+                    if (!dataTime.isNullOrEmpty() &&
+                        !calendarDate.isNullOrEmpty()
+                    ) {
+                        calendarHelper.weekViewSelectDate(calendarDate, dataTime)
+                    }
                 }
-            } else {
-                // 时间维度不变，日历图同样通过 Repository 缓存取数据
-                calendarHelper.render(currentRange.toCalendarRange())
+
+                else -> {
+                    // 时间维度不变，日历图同样通过 Repository 缓存取数据
+                    calendarHelper.render(currentRange.toCalendarRange())
+                }
             }
         }
     }

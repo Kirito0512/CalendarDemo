@@ -115,6 +115,7 @@ class CalendarDayViewHelper(
     }
 
     /**
+     * 从日历图切换到走势图，获取当前date值，用于查找走势图选中的index
      * 获取当前日历图上选中的格子日期（yyyy-MM-dd）。
      * 未选中、无数据或数据还在加载中时返回 null。
      */
@@ -127,6 +128,7 @@ class CalendarDayViewHelper(
     }
 
     /**
+     * 走势图切换到日历图，用于查找当前的对应的日期
      * 展示指定月份并选中指定日期（从走势图切回日历图时用来定位）。
      * 先在 calendarList 中按 calendarDate 找月份，再在该月 calendarCells 中按 date 找格子。
      */

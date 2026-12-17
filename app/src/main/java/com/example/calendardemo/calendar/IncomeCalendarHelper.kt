@@ -93,6 +93,7 @@ class IncomeCalendarHelper(
     }
 
     /**
+     * 日历图->走势图，获取当前选中的日期
      * 日视图：获取当前选中的格子日期（yyyy-MM-dd）。
      */
     fun dayViewGetSelectedDate(): String? {
@@ -100,10 +101,27 @@ class IncomeCalendarHelper(
     }
 
     /**
+     * 走势图->日历图，获取当前选中的日期
      * 日视图：展示指定月份并选中指定日期。
      */
     fun dayViewSelectDate(calendarDate: String?, date: String) {
         dayViewHelper.dayViewSelectDate(calendarDate, date)
+    }
+
+    /**
+     * 日历图->走势图，获取当前选中的日期
+     * 周视图：获取当前选中的周条目 date（YYYYMMDD-YYYYMMDD）。
+     */
+    fun weekViewGetSelectedDate(): String? {
+        return weekViewHelper.weekViewGetSelectedDate()
+    }
+
+    /**
+     * 走势图->日历图，获取当前选中的日期
+     * 周视图：展示指定月份并选中指定周条目。
+     */
+    fun weekViewSelectDate(calendarDate: String?, date: String) {
+        weekViewHelper.weekViewSelectDate(calendarDate, date)
     }
 
     /**
