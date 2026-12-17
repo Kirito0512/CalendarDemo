@@ -18,6 +18,10 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.example.calendardemo.calendar.CalendarRange
 import com.example.calendardemo.calendar.IncomeCalendarHelper
+import com.example.calendardemo.chart.DayTrendDataHelper
+import com.example.calendardemo.chart.MonthTrendDataHelper
+import com.example.calendardemo.chart.WeekTrendDataHelper
+import com.example.calendardemo.chart.YearTrendDataHelper
 import com.example.calendardemo.data.IncomeItem
 import com.example.calendardemo.util.DateUtils
 import kotlin.math.abs
@@ -27,11 +31,6 @@ class IncomeChartActivity : AppCompatActivity() {
     companion object {
         private const val DAYS_ON_SCREEN = 17
         private const val SIDE_PLACEHOLDER_COUNT = (DAYS_ON_SCREEN / 2).toInt()
-
-        private const val DAY_REAL_DATA_COUNT = 180
-        private const val WEEK_REAL_DATA_COUNT = 400
-        private const val MONTH_REAL_DATA_COUNT = 50
-        private const val YEAR_REAL_DATA_COUNT = 10
     }
 
     private enum class TimeRange {
@@ -89,7 +88,6 @@ class IncomeChartActivity : AppCompatActivity() {
     private var pendingTargetPosition = RecyclerView.NO_POSITION
     private var isArrowScrolling = false
     private var itemSlotWidthPx = 0
-    private var useLastItemOnFirstLoad = true
 
     private val firstRealIndex: Int
         get() = SIDE_PLACEHOLDER_COUNT
@@ -195,10 +193,18 @@ class IncomeChartActivity : AppCompatActivity() {
     }
 
     private fun prepareRangeData() {
-        rangeDataMap[TimeRange.DAY] = generateRangeData(DAY_REAL_DATA_COUNT)
-        rangeDataMap[TimeRange.WEEK] = generateRangeData(WEEK_REAL_DATA_COUNT)
-        rangeDataMap[TimeRange.MONTH] = generateRangeData(MONTH_REAL_DATA_COUNT)
-        rangeDataMap[TimeRange.YEAR] = generateRangeData(YEAR_REAL_DATA_COUNT)
+        rangeDataMap[TimeRange.DAY] =
+            DayTrendDataHelper(this)
+                .dayTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+        rangeDataMap[TimeRange.WEEK] =
+            WeekTrendDataHelper(this)
+                .weekTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+        rangeDataMap[TimeRange.MONTH] =
+            MonthTrendDataHelper(this)
+                .monthTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+        rangeDataMap[TimeRange.YEAR] =
+            YearTrendDataHelper(this)
+                .yearTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
     }
 
     private fun setupRangeButtons() {
@@ -258,14 +264,8 @@ class IncomeChartActivity : AppCompatActivity() {
 
         updateMaxIncomeDay()
 
-        val defaultPosition =
-            if (useLastItemOnFirstLoad) {
-                useLastItemOnFirstLoad = false
-                lastRealIndex
-            } else {
-                (firstRealIndex + getCurrentRealDataCount() / 2)
-                    .coerceIn(firstRealIndex, lastRealIndex)
-            }
+        // 日 / 周 / 月 / 年展示时默认选中最后一条真实数据
+        val defaultPosition = lastRealIndex
 
         recyclerView.scrollToPosition(defaultPosition)
         recyclerView.post {
@@ -453,74 +453,6 @@ class IncomeChartActivity : AppCompatActivity() {
             "最大收益/亏损：${maxAbsItem.date}  $amountText"
     }
 
-    private fun generateRangeData(realDataCount: Int): List<IncomeItem> {
-        val result = mutableListOf<IncomeItem>()
-
-        val realStartDate =
-            DateUtils.addDays(DateUtils.today(), -(realDataCount / 2))
-
-        val zeroIncomeCount =
-            (realDataCount * 0.2f).toInt()
-
-        val zeroIncomeIndexSet =
-            (0 until realDataCount)
-                .shuffled()
-                .take(zeroIncomeCount)
-                .toHashSet()
-
-        repeat(SIDE_PLACEHOLDER_COUNT) { i ->
-            result.add(
-                IncomeItem(
-                    date = DateUtils.addDays(
-                        realStartDate,
-                        -(SIDE_PLACEHOLDER_COUNT - i)
-                    ),
-                    income = 0f,
-                    isPlaceholder = true
-                )
-            )
-        }
-
-        for (i in 0 until realDataCount) {
-            val income =
-                if (zeroIncomeIndexSet.contains(i)) {
-                    0f
-                } else {
-                    randomNonZeroIncome()
-                }
-
-            result.add(
-                IncomeItem(
-                    date = DateUtils.addDays(realStartDate, i),
-                    income = income
-                )
-            )
-        }
-
-        val realEndDate =
-            DateUtils.addDays(realStartDate, realDataCount - 1)
-
-        repeat(SIDE_PLACEHOLDER_COUNT) { i ->
-            result.add(
-                IncomeItem(
-                    date = DateUtils.addDays(realEndDate, i + 1),
-                    income = 0f,
-                    isPlaceholder = true
-                )
-            )
-        }
-
-        return result
-    }
-
-    private fun randomNonZeroIncome(): Float {
-        var value: Int
-        do {
-            value = (-1200..1200).random()
-        } while (value == 0)
-        return value.toFloat()
-    }
-
     private fun setupRecyclerView() {
         layoutManager =
             LinearLayoutManager(
@@ -697,11 +629,6 @@ class IncomeChartActivity : AppCompatActivity() {
                 updateCenterItemByPosition(currentPosition)
             }
         }
-    }
-
-    private fun getCurrentRealDataCount(): Int {
-        return (data.size - SIDE_PLACEHOLDER_COUNT * 2)
-            .coerceAtLeast(1)
     }
 
     private fun updateCenterItemFromSnap() {

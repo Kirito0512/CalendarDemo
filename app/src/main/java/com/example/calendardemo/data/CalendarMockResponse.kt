@@ -1,5 +1,7 @@
 package com.example.calendardemo.data
 
+import com.google.gson.annotations.SerializedName
+
 /**
  * calendar_2026_mock.json 的 Gson 反序列化模型。
  *
@@ -31,7 +33,9 @@ data class CalendarCellJson(
 data class CalendarDataJson(
     val income: String? = null,
     val topDate: String? = null,
+    @SerializedName("dataTime")
     val dateTime: String? = null,
     val bottomDate: String? = null,
-    val calendarDate: String? = null
+    val calendarDate: String? = null,
+    val isPlaceholder: Boolean = false
 )
