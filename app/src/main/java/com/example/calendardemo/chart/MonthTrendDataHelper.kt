@@ -75,4 +75,19 @@ class MonthTrendDataHelper(
 
         return result
     }
+
+    /**
+     * 根据当前选中项的 dataTime 在 dataList 中查找对应的 calendarDate，
+     * 用于从走势图切回日历图时定位所属年份。
+     */
+    fun monthTrendFindCalendarDate(dataTime: String): String? {
+        val response = CalendarMockRepository.getResponse(
+            context,
+            R.id.btnMonthRange,
+            CALENDAR_ASSET_FILE
+        ) ?: return null
+        return response.dataList.orEmpty()
+            .firstOrNull { it.dateTime == dataTime }
+            ?.calendarDate
+    }
 }

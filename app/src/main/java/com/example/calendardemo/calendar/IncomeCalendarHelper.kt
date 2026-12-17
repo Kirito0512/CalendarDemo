@@ -125,6 +125,22 @@ class IncomeCalendarHelper(
     }
 
     /**
+     * 日历图->走势图，获取当前选中的日期
+     * 月视图：获取当前选中的月份条目 date（yyyy-MM）。
+     */
+    fun monthViewGetSelectedDate(): String? {
+        return monthViewHelper.monthViewGetSelectedDate()
+    }
+
+    /**
+     * 走势图->日历图，获取当前选中的日期
+     * 月视图：展示指定年份并选中指定月份条目。
+     */
+    fun monthViewSelectDate(calendarDate: String?, date: String) {
+        monthViewHelper.monthViewSelectDate(calendarDate, date)
+    }
+
+    /**
      * 按当前选中的维度渲染日历。
      */
     fun render(range: CalendarRange) {
