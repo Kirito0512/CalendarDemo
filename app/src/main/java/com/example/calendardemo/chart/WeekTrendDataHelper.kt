@@ -1,6 +1,7 @@
 package com.example.calendardemo.chart
 
 import android.content.Context
+import com.example.calendardemo.R
 import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.IncomeItem
 import com.example.calendardemo.util.DateUtils
@@ -21,6 +22,7 @@ class WeekTrendDataHelper(
     fun weekTrendFetchCalendarData(sidePlaceholderCount: Int): List<IncomeItem> {
         val response = CalendarMockRepository.getResponse(
             context,
+            R.id.btnWeekRange,
             CALENDAR_ASSET_FILE
         ) ?: return emptyList()
 

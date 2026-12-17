@@ -22,6 +22,7 @@ import com.example.calendardemo.chart.DayTrendDataHelper
 import com.example.calendardemo.chart.MonthTrendDataHelper
 import com.example.calendardemo.chart.WeekTrendDataHelper
 import com.example.calendardemo.chart.YearTrendDataHelper
+import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.IncomeItem
 import com.example.calendardemo.util.DateUtils
 import kotlin.math.abs
@@ -80,7 +81,6 @@ class IncomeChartActivity : AppCompatActivity() {
     private lateinit var calendarHelper: IncomeCalendarHelper
 
     private val data = mutableListOf<IncomeItem>()
-    private val rangeDataMap = mutableMapOf<TimeRange, List<IncomeItem>>()
 
     private var currentRange = TimeRange.DAY
     private var currentChartTab = ChartTab.TREND
@@ -141,7 +141,6 @@ class IncomeChartActivity : AppCompatActivity() {
                 setup()
             }
 
-        prepareRangeData()
         setupRecyclerView()
         setupDateArrows()
         setupRangeButtons()
@@ -192,19 +191,44 @@ class IncomeChartActivity : AppCompatActivity() {
         }
     }
 
-    private fun prepareRangeData() {
-        rangeDataMap[TimeRange.DAY] =
-            DayTrendDataHelper(this)
-                .dayTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
-        rangeDataMap[TimeRange.WEEK] =
-            WeekTrendDataHelper(this)
-                .weekTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
-        rangeDataMap[TimeRange.MONTH] =
-            MonthTrendDataHelper(this)
-                .monthTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
-        rangeDataMap[TimeRange.YEAR] =
-            YearTrendDataHelper(this)
-                .yearTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+    private fun loadTrendData(range: TimeRange): List<IncomeItem> {
+        return when (range) {
+            TimeRange.DAY ->
+                DayTrendDataHelper(this)
+                    .dayTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+
+            TimeRange.WEEK ->
+                WeekTrendDataHelper(this)
+                    .weekTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+
+            TimeRange.MONTH ->
+                MonthTrendDataHelper(this)
+                    .monthTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+
+            TimeRange.YEAR ->
+                YearTrendDataHelper(this)
+                    .yearTrendFetchCalendarData(SIDE_PLACEHOLDER_COUNT)
+        }
+    }
+
+    private fun bindTrendData(rangeList: List<IncomeItem>) {
+        data.clear()
+        data.addAll(rangeList)
+
+        adapter = IncomeAdapter(data, itemSlotWidthPx)
+        recyclerView.adapter = adapter
+
+        updateMaxIncomeDay()
+
+        // 日 / 周 / 月 / 年展示时默认选中最后一条真实数据
+        val defaultPosition = lastRealIndex
+
+        recyclerView.scrollToPosition(defaultPosition)
+        recyclerView.post {
+            updateCenterItemByPosition(defaultPosition)
+        }
+
+        updateArrowButtonsState(defaultPosition)
     }
 
     private fun setupRangeButtons() {
@@ -247,6 +271,10 @@ class IncomeChartActivity : AppCompatActivity() {
             return
         }
 
+        // 切换时间维度：清空共用缓存，保证每次重新获取；
+        // 只在日历图与走势图之间切换（时间维度不变）时才复用缓存
+        CalendarMockRepository.clearCache()
+
         currentRange = range
         updateRangeTextColors()
         updateSelectorVisibility()
@@ -255,29 +283,13 @@ class IncomeChartActivity : AppCompatActivity() {
         pendingTargetPosition = RecyclerView.NO_POSITION
         isArrowScrolling = false
 
-        val rangeList = rangeDataMap[range].orEmpty()
-        data.clear()
-        data.addAll(rangeList)
-
-        adapter = IncomeAdapter(data, itemSlotWidthPx)
-        recyclerView.adapter = adapter
-
-        updateMaxIncomeDay()
-
-        // 日 / 周 / 月 / 年展示时默认选中最后一条真实数据
-        val defaultPosition = lastRealIndex
-
-        recyclerView.scrollToPosition(defaultPosition)
-        recyclerView.post {
-            updateCenterItemByPosition(defaultPosition)
-        }
-
-        updateArrowButtonsState(defaultPosition)
-
-        // 日历图下切换“日 / 周 / 月”维度时，同步刷新日历内容
+        // 日历图下切换“日 / 周 / 月 / 年”维度时，重新加载并刷新日历内容
         if (currentChartTab == ChartTab.CALENDAR) {
             calendarHelper.render(currentRange.toCalendarRange())
+            return
         }
+
+        bindTrendData(loadTrendData(range))
     }
 
     /**
@@ -342,10 +354,11 @@ class IncomeChartActivity : AppCompatActivity() {
         recyclerView.stopScroll()
 
         if (showTrend) {
-            if (!force) {
-                updateCenterItemByPosition(currentCenterPosition)
-            }
+            // 每次切换到走势图都通过 loadTrendData 取数：
+            // 时间维度不变时命中 Repository 缓存，不会重新读取 assets 文件
+            bindTrendData(loadTrendData(currentRange))
         } else {
+            // 时间维度不变，日历图同样通过 Repository 缓存取数据
             calendarHelper.render(currentRange.toCalendarRange())
         }
     }

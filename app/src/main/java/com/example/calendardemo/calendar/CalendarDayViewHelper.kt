@@ -6,9 +6,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarGridAdapter
+import com.example.calendardemo.R
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockRepository
+import com.example.calendardemo.data.CalendarMockResponse
 import com.example.calendardemo.data.CalendarMonthJson
+import com.google.gson.Gson
 
 /**
  * 日历图“按日”维度的全部逻辑：
@@ -66,8 +69,6 @@ class CalendarDayViewHelper(
 
     /** 当前月份里选中格子的下标，-1 表示没有选中 */
     private var selectedCellIndex: Int = -1
-
-    private var isDataLoaded = false
 
     /** 是否有正在进行的模拟请求，避免重复起线程 */
     private var isLoading = false
@@ -130,19 +131,19 @@ class CalendarDayViewHelper(
         hintView.visibility = View.GONE
         dayViewAttachAdapter()
 
-        if (!isDataLoaded) {
-            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
-            dayViewShowLoading()
-            dayViewLoadCalendarDataAsync()
+        // 已有缓存时直接取数渲染，不再展示加载态
+        if (CalendarMockRepository.hasCache(R.id.btnDayRange)) {
+            dayViewFetchCalendarData()
+            if (months.isEmpty() || currentCalendarDate.isEmpty()) {
+                dayViewShowHint("日历数据加载失败")
+                return
+            }
+            dayViewRenderMonth()
             return
         }
 
-        if (months.isEmpty()) {
-            dayViewShowHint("日历数据加载失败")
-            return
-        }
-
-        dayViewRenderMonth()
+        dayViewShowLoading()
+        dayViewLoadCalendarDataAsync()
     }
 
     /**
@@ -164,7 +165,7 @@ class CalendarDayViewHelper(
 
     /**
      * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
-     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     * 结果回到主线程刷新 UI。
      */
     private fun dayViewLoadCalendarDataAsync() {
         if (isLoading) {
@@ -277,6 +278,7 @@ class CalendarDayViewHelper(
     private fun dayViewFetchCalendarData() {
         val response = CalendarMockRepository.getResponse(
             context,
+            R.id.btnDayRange,
             CALENDAR_ASSET_FILE
         ) ?: return
 
@@ -289,8 +291,6 @@ class CalendarDayViewHelper(
         }
 
         // 避免反复读取 assets，成功后不再重试
-        isDataLoaded = true
-
         // 取第一条 timeRangeType == "2"（当前日期）的格子所在月份作为默认展示月份，并选中该格子；
         // 全程不依赖 cell.date，月份直接记录 calendarDate
         val currentMonth = parsedMonths.firstOrNull { month ->
@@ -351,14 +351,23 @@ class CalendarDayViewHelper(
     }
 
     /**
-     * 从共用缓存中获取 calendar_2025_mock.json 的反序列化结果，
-     * 并把更早一年的月份合并进 [months]。
+     * 直接读取 calendar_2025_mock.json 并反序列化，把更早一年的月份合并进 [months]。
+     * 该文件只用于日视图翻页，不与走势图共用缓存。
      */
     private fun dayViewFetchMoreData() {
-        val response = CalendarMockRepository.getResponse(
-            context,
-            MORE_CALENDAR_ASSET_FILE
-        ) ?: return
+        val raw = try {
+            context.assets.open(MORE_CALENDAR_ASSET_FILE)
+                .bufferedReader()
+                .use { it.readText() }
+        } catch (e: Exception) {
+            null
+        } ?: return
+
+        val response = try {
+            Gson().fromJson(raw, CalendarMockResponse::class.java)
+        } catch (e: Exception) {
+            null
+        } ?: return
 
         val parsedMonths = response.calendarList.orEmpty()
             .filter { !it.calendarDate.isNullOrEmpty() }

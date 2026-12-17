@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarMonthAdapter
+import com.example.calendardemo.R
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.data.CalendarMonthJson
@@ -58,8 +59,6 @@ class CalendarMonthViewHelper(
     /** 当前年份里选中月份条目的下标，-1 表示没有选中 */
     private var selectedIndex: Int = -1
 
-    private var isDataLoaded = false
-
     /** 是否有正在进行的模拟请求，避免重复起线程 */
     private var isLoading = false
 
@@ -85,19 +84,19 @@ class CalendarMonthViewHelper(
 
         attachAdapter(MONTH_COLUMNS)
 
-        if (!isDataLoaded) {
-            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
-            monthViewShowLoading()
-            monthViewLoadCalendarDataAsync()
+        // 已有缓存时直接取数渲染，不再展示加载态
+        if (CalendarMockRepository.hasCache(R.id.btnMonthRange)) {
+            monthViewFetchCalendarData()
+            if (years.isEmpty() || displayedYear.isEmpty()) {
+                monthViewShowHint("日历数据加载失败")
+                return
+            }
+            monthViewRenderYear()
             return
         }
 
-        if (years.isEmpty() || displayedYear.isEmpty()) {
-            monthViewShowHint("日历数据加载失败")
-            return
-        }
-
-        monthViewRenderYear()
+        monthViewShowLoading()
+        monthViewLoadCalendarDataAsync()
     }
 
     /**
@@ -119,7 +118,7 @@ class CalendarMonthViewHelper(
 
     /**
      * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
-     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     * 结果回到主线程刷新 UI。
      */
     private fun monthViewLoadCalendarDataAsync() {
         if (isLoading) {
@@ -237,6 +236,7 @@ class CalendarMonthViewHelper(
     private fun monthViewFetchCalendarData() {
         val response = CalendarMockRepository.getResponse(
             context,
+            R.id.btnMonthRange,
             MONTH_CALENDAR_ASSET_FILE
         ) ?: return
 
@@ -247,8 +247,6 @@ class CalendarMonthViewHelper(
         if (parsedYears.isEmpty()) {
             return
         }
-
-        isDataLoaded = true
 
         // 默认选中第一条 timeRangeType == "2"（当前月份）：记录其所在年份与下标，不依赖 cell.date
         val currentYearData = parsedYears.firstOrNull { year ->

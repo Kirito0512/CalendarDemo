@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.calendardemo.CalendarYearAdapter
+import com.example.calendardemo.R
 import com.example.calendardemo.data.CalendarCellJson
 import com.example.calendardemo.data.CalendarMockRepository
 import com.example.calendardemo.view.GridSpacingItemDecoration
@@ -65,8 +66,6 @@ class CalendarYearViewHelper(
     /** 当前选中的年份条目下标，-1 表示没有选中 */
     private var selectedIndex: Int = -1
 
-    private var isDataLoaded = false
-
     /** 是否有正在进行的模拟请求，避免重复起线程 */
     private var isLoading = false
 
@@ -95,19 +94,19 @@ class CalendarYearViewHelper(
 
         attachAdapter()
 
-        if (!isDataLoaded) {
-            // 首次进入：先渲染加载态，再异步模拟 500ms 的耗时请求
-            yearViewShowLoading()
-            yearViewLoadCalendarDataAsync()
+        // 已有缓存时直接取数渲染，不再展示加载态
+        if (CalendarMockRepository.hasCache(R.id.btnYearRange)) {
+            yearViewFetchCalendarData()
+            if (years.isEmpty() || selectedIndex !in years.indices) {
+                yearViewShowHint("日历数据加载失败")
+                return
+            }
+            adapter.setData(years, selectedIndex)
             return
         }
 
-        if (years.isEmpty() || selectedIndex !in years.indices) {
-            yearViewShowHint("日历数据加载失败")
-            return
-        }
-
-        adapter.setData(years, selectedIndex)
+        yearViewShowLoading()
+        yearViewLoadCalendarDataAsync()
     }
 
     /**
@@ -127,7 +126,7 @@ class CalendarYearViewHelper(
 
     /**
      * 子线程延迟 [LOADING_DELAY_MS] 后再加载数据，模拟耗时请求；
-     * 结果回到主线程刷新 UI，[isDataLoaded] 的语义保持不变。
+     * 结果回到主线程刷新 UI。
      */
     private fun yearViewLoadCalendarDataAsync() {
         if (isLoading) {
@@ -202,6 +201,7 @@ class CalendarYearViewHelper(
     private fun yearViewFetchCalendarData() {
         val response = CalendarMockRepository.getResponse(
             context,
+            R.id.btnYearRange,
             YEAR_CALENDAR_ASSET_FILE
         ) ?: return
 
@@ -213,8 +213,6 @@ class CalendarYearViewHelper(
         if (parsedYears.isEmpty()) {
             return
         }
-
-        isDataLoaded = true
 
         // 默认选中第一条 timeRangeType == "2"（当前年份）的年份，不依赖 cell.date
         val currentIndex =
