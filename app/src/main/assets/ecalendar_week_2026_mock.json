@@ -6,35 +6,35 @@
         {
           "displayDate": "2025-12-29至2026-01-04",
           "type": "1",
-          "date": "2025-12-29",
+          "date": "20251229-20260104",
           "income": "-2177",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-05至01-11",
           "type": "2",
-          "date": "2026-01-05",
+          "date": "20260105-20260111",
           "income": "2111",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-12至01-18",
           "type": "2",
-          "date": "2026-01-12",
+          "date": "20260112-20260118",
           "income": "1260",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-19至01-25",
           "type": "2",
-          "date": "2026-01-19",
+          "date": "20260119-20260125",
           "income": "1106",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-01-26至02-01",
           "type": "3",
-          "date": "2026-01-26",
+          "date": "20260126-20260201",
           "income": "2104",
           "timeRangeType": "1"
         }
@@ -46,35 +46,35 @@
         {
           "displayDate": "2026-01-26至02-01",
           "type": "1",
-          "date": "2026-01-26",
+          "date": "20260126-20260201",
           "income": "2104",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-02至02-08",
           "type": "2",
-          "date": "2026-02-02",
+          "date": "20260202-20260208",
           "income": "1900",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-09至02-15",
           "type": "2",
-          "date": "2026-02-09",
+          "date": "20260209-20260215",
           "income": "-2179",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-16至02-22",
           "type": "2",
-          "date": "2026-02-16",
+          "date": "20260216-20260222",
           "income": "-1394",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-02-23至03-01",
           "type": "3",
-          "date": "2026-02-23",
+          "date": "20260223-20260301",
           "income": "922",
           "timeRangeType": "1"
         }
@@ -86,42 +86,42 @@
         {
           "displayDate": "2026-02-23至03-01",
           "type": "1",
-          "date": "2026-02-23",
+          "date": "20260223-20260301",
           "income": "922",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-02至03-08",
           "type": "2",
-          "date": "2026-03-02",
+          "date": "20260302-20260308",
           "income": "-1208",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-09至03-15",
           "type": "2",
-          "date": "2026-03-09",
+          "date": "20260309-20260315",
           "income": "763",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-16至03-22",
           "type": "2",
-          "date": "2026-03-16",
+          "date": "20260316-20260322",
           "income": "520",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-23至03-29",
           "type": "2",
-          "date": "2026-03-23",
+          "date": "20260323-20260329",
           "income": "-1280",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-03-30至04-05",
           "type": "3",
-          "date": "2026-03-30",
+          "date": "20260330-20260405",
           "income": "-72",
           "timeRangeType": "1"
         }
@@ -133,35 +133,35 @@
         {
           "displayDate": "2026-03-30至04-05",
           "type": "1",
-          "date": "2026-03-30",
+          "date": "20260330-20260405",
           "income": "-72",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-06至04-12",
           "type": "2",
-          "date": "2026-04-06",
+          "date": "20260406-20260412",
           "income": "-228",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-13至04-19",
           "type": "2",
-          "date": "2026-04-13",
+          "date": "20260413-20260419",
           "income": "634",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-20至04-26",
           "type": "2",
-          "date": "2026-04-20",
+          "date": "20260420-20260426",
           "income": "-112",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-04-27至05-03",
           "type": "3",
-          "date": "2026-04-27",
+          "date": "20260427-20260503",
           "income": "40",
           "timeRangeType": "1"
         }
@@ -173,35 +173,35 @@
         {
           "displayDate": "2026-04-27至05-03",
           "type": "1",
-          "date": "2026-04-27",
+          "date": "20260427-20260503",
           "income": "40",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-04至05-10",
           "type": "2",
-          "date": "2026-05-04",
+          "date": "20260504-20260510",
           "income": "2220",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-11至05-17",
           "type": "2",
-          "date": "2026-05-11",
+          "date": "20260511-20260517",
           "income": "1563",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-18至05-24",
           "type": "2",
-          "date": "2026-05-18",
+          "date": "20260518-20260524",
           "income": "1169",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-05-25至05-31",
           "type": "2",
-          "date": "2026-05-25",
+          "date": "20260525-20260531",
           "income": "-210",
           "timeRangeType": "1"
         }
@@ -213,35 +213,35 @@
         {
           "displayDate": "2026-06-01至06-07",
           "type": "2",
-          "date": "2026-06-01",
+          "date": "20260601-20260607",
           "income": "144",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-08至06-14",
           "type": "2",
-          "date": "2026-06-08",
+          "date": "20260608-20260614",
           "income": "1401",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-15至06-21",
           "type": "2",
-          "date": "2026-06-15",
+          "date": "20260615-20260621",
           "income": "205",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-22至06-28",
           "type": "2",
-          "date": "2026-06-22",
+          "date": "20260622-20260628",
           "income": "-481",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-06-29至07-05",
           "type": "3",
-          "date": "2026-06-29",
+          "date": "20260629-20260705",
           "income": "1521",
           "timeRangeType": "1"
         }
@@ -253,35 +253,35 @@
         {
           "displayDate": "2026-06-29至07-05",
           "type": "1",
-          "date": "2026-06-29",
+          "date": "20260629-20260705",
           "income": "1521",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-06至07-12",
           "type": "2",
-          "date": "2026-07-06",
+          "date": "20260706-20260712",
           "income": "1642",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-13至07-19",
           "type": "2",
-          "date": "2026-07-13",
+          "date": "20260713-20260719",
           "income": "565",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-20至07-26",
           "type": "2",
-          "date": "2026-07-20",
+          "date": "20260720-20260726",
           "income": "1084",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-07-27至08-02",
           "type": "3",
-          "date": "2026-07-27",
+          "date": "20260727-20260802",
           "income": "1896",
           "timeRangeType": "1"
         }
@@ -293,42 +293,42 @@
         {
           "displayDate": "2026-07-27至08-02",
           "type": "1",
-          "date": "2026-07-27",
+          "date": "20260727-20260802",
           "income": "1896",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-03至08-09",
           "type": "2",
-          "date": "2026-08-03",
+          "date": "20260803-20260809",
           "income": "-572",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-10至08-16",
           "type": "2",
-          "date": "2026-08-10",
+          "date": "20260810-20260816",
           "income": "-2717",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-17至08-23",
           "type": "2",
-          "date": "2026-08-17",
+          "date": "20260817-20260823",
           "income": "2579",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-24至08-30",
           "type": "2",
-          "date": "2026-08-24",
+          "date": "20260824-20260830",
           "income": "1594",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-08-31至09-06",
           "type": "3",
-          "date": "2026-08-31",
+          "date": "20260831-20260906",
           "income": "-692",
           "timeRangeType": "1"
         }
@@ -340,35 +340,35 @@
         {
           "displayDate": "2026-08-31至09-06",
           "type": "1",
-          "date": "2026-08-31",
+          "date": "20260831-20260906",
           "income": "-692",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-07至09-13",
           "type": "2",
-          "date": "2026-09-07",
+          "date": "20260907-20260913",
           "income": "1981",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-14至09-20",
           "type": "2",
-          "date": "2026-09-14",
+          "date": "20260914-20260920",
           "income": "316",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-21至09-27",
           "type": "2",
-          "date": "2026-09-21",
+          "date": "20260921-20260927",
           "income": "758",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-09-28至10-04",
           "type": "3",
-          "date": "2026-09-28",
+          "date": "20260928-20261004",
           "income": "638",
           "timeRangeType": "1"
         }
@@ -380,35 +380,35 @@
         {
           "displayDate": "2026-09-28至10-04",
           "type": "1",
-          "date": "2026-09-28",
+          "date": "20260928-20261004",
           "income": "638",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-05至10-11",
           "type": "2",
-          "date": "2026-10-05",
+          "date": "20261005-20261011",
           "income": "1089",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-12至10-18",
           "type": "2",
-          "date": "2026-10-12",
+          "date": "20261012-20261018",
           "income": "2089",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-19至10-25",
           "type": "2",
-          "date": "2026-10-19",
+          "date": "20261019-20261025",
           "income": "1252",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-10-26至11-01",
           "type": "3",
-          "date": "2026-10-26",
+          "date": "20261026-20261101",
           "income": "500",
           "timeRangeType": "1"
         }
@@ -420,42 +420,42 @@
         {
           "displayDate": "2026-10-26至11-01",
           "type": "1",
-          "date": "2026-10-26",
+          "date": "20261026-20261101",
           "income": "500",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-02至11-08",
           "type": "2",
-          "date": "2026-11-02",
+          "date": "20261102-20261108",
           "income": "-279",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-09至11-15",
           "type": "2",
-          "date": "2026-11-09",
+          "date": "20261109-20261115",
           "income": "-1689",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-16至11-22",
           "type": "2",
-          "date": "2026-11-16",
+          "date": "20261116-20261122",
           "income": "141",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-23至11-29",
           "type": "2",
-          "date": "2026-11-23",
+          "date": "20261123-20261129",
           "income": "163",
           "timeRangeType": "1"
         },
         {
           "displayDate": "2026-11-30至12-06",
           "type": "3",
-          "date": "2026-11-30",
+          "date": "20261130-20261206",
           "income": "-1345",
           "timeRangeType": "1"
         }
@@ -467,39 +467,412 @@
         {
           "displayDate": "2026-11-30至12-06",
           "type": "1",
-          "date": "2026-11-30",
+          "date": "20261130-20261206",
           "income": "-1345",
           "timeRangeType": "2"
         },
         {
           "displayDate": "2026-12-07至12-13",
           "type": "2",
-          "date": "2026-12-07",
+          "date": "20261207-20261213",
           "income": "1546",
           "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-14至12-20",
           "type": "2",
-          "date": "2026-12-14",
+          "date": "20261214-20261220",
           "income": "-2001",
           "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-21至12-27",
           "type": "2",
-          "date": "2026-12-21",
+          "date": "20261221-20261227",
           "income": "2202",
           "timeRangeType": "3"
         },
         {
           "displayDate": "2026-12-28至2027-01-03",
           "type": "3",
-          "date": "2026-12-28",
+          "date": "20261228-20270103",
           "income": "1347",
           "timeRangeType": "3"
         }
       ]
+    }
+  ],
+  "dataList": [
+    {
+      "income": "-2177",
+      "topDate": "2025-12-29至2026-01-04",
+      "dataTime": "20251229-20260104",
+      "bottomDate": "2025-12",
+      "calendarDate": "2025年12月"
+    },
+    {
+      "income": "2111",
+      "topDate": "2026-01-05至01-11",
+      "dataTime": "20260105-20260111",
+      "bottomDate": "2026-01",
+      "calendarDate": "2026年01月"
+    },
+    {
+      "income": "1260",
+      "topDate": "2026-01-12至01-18",
+      "dataTime": "20260112-20260118",
+      "bottomDate": "2026-01",
+      "calendarDate": "2026年01月"
+    },
+    {
+      "income": "1106",
+      "topDate": "2026-01-19至01-25",
+      "dataTime": "20260119-20260125",
+      "bottomDate": "2026-01",
+      "calendarDate": "2026年01月"
+    },
+    {
+      "income": "2104",
+      "topDate": "2026-01-26至02-01",
+      "dataTime": "20260126-20260201",
+      "bottomDate": "2026-01",
+      "calendarDate": "2026年01月"
+    },
+    {
+      "income": "1900",
+      "topDate": "2026-02-02至02-08",
+      "dataTime": "20260202-20260208",
+      "bottomDate": "2026-02",
+      "calendarDate": "2026年02月"
+    },
+    {
+      "income": "-2179",
+      "topDate": "2026-02-09至02-15",
+      "dataTime": "20260209-20260215",
+      "bottomDate": "2026-02",
+      "calendarDate": "2026年02月"
+    },
+    {
+      "income": "-1394",
+      "topDate": "2026-02-16至02-22",
+      "dataTime": "20260216-20260222",
+      "bottomDate": "2026-02",
+      "calendarDate": "2026年02月"
+    },
+    {
+      "income": "922",
+      "topDate": "2026-02-23至03-01",
+      "dataTime": "20260223-20260301",
+      "bottomDate": "2026-02",
+      "calendarDate": "2026年02月"
+    },
+    {
+      "income": "-1208",
+      "topDate": "2026-03-02至03-08",
+      "dataTime": "20260302-20260308",
+      "bottomDate": "2026-03",
+      "calendarDate": "2026年03月"
+    },
+    {
+      "income": "763",
+      "topDate": "2026-03-09至03-15",
+      "dataTime": "20260309-20260315",
+      "bottomDate": "2026-03",
+      "calendarDate": "2026年03月"
+    },
+    {
+      "income": "520",
+      "topDate": "2026-03-16至03-22",
+      "dataTime": "20260316-20260322",
+      "bottomDate": "2026-03",
+      "calendarDate": "2026年03月"
+    },
+    {
+      "income": "-1280",
+      "topDate": "2026-03-23至03-29",
+      "dataTime": "20260323-20260329",
+      "bottomDate": "2026-03",
+      "calendarDate": "2026年03月"
+    },
+    {
+      "income": "-72",
+      "topDate": "2026-03-30至04-05",
+      "dataTime": "20260330-20260405",
+      "bottomDate": "2026-03",
+      "calendarDate": "2026年03月"
+    },
+    {
+      "income": "-228",
+      "topDate": "2026-04-06至04-12",
+      "dataTime": "20260406-20260412",
+      "bottomDate": "2026-04",
+      "calendarDate": "2026年04月"
+    },
+    {
+      "income": "634",
+      "topDate": "2026-04-13至04-19",
+      "dataTime": "20260413-20260419",
+      "bottomDate": "2026-04",
+      "calendarDate": "2026年04月"
+    },
+    {
+      "income": "-112",
+      "topDate": "2026-04-20至04-26",
+      "dataTime": "20260420-20260426",
+      "bottomDate": "2026-04",
+      "calendarDate": "2026年04月"
+    },
+    {
+      "income": "40",
+      "topDate": "2026-04-27至05-03",
+      "dataTime": "20260427-20260503",
+      "bottomDate": "2026-04",
+      "calendarDate": "2026年04月"
+    },
+    {
+      "income": "2220",
+      "topDate": "2026-05-04至05-10",
+      "dataTime": "20260504-20260510",
+      "bottomDate": "2026-05",
+      "calendarDate": "2026年05月"
+    },
+    {
+      "income": "1563",
+      "topDate": "2026-05-11至05-17",
+      "dataTime": "20260511-20260517",
+      "bottomDate": "2026-05",
+      "calendarDate": "2026年05月"
+    },
+    {
+      "income": "1169",
+      "topDate": "2026-05-18至05-24",
+      "dataTime": "20260518-20260524",
+      "bottomDate": "2026-05",
+      "calendarDate": "2026年05月"
+    },
+    {
+      "income": "-210",
+      "topDate": "2026-05-25至05-31",
+      "dataTime": "20260525-20260531",
+      "bottomDate": "2026-05",
+      "calendarDate": "2026年05月"
+    },
+    {
+      "income": "144",
+      "topDate": "2026-06-01至06-07",
+      "dataTime": "20260601-20260607",
+      "bottomDate": "2026-06",
+      "calendarDate": "2026年06月"
+    },
+    {
+      "income": "1401",
+      "topDate": "2026-06-08至06-14",
+      "dataTime": "20260608-20260614",
+      "bottomDate": "2026-06",
+      "calendarDate": "2026年06月"
+    },
+    {
+      "income": "205",
+      "topDate": "2026-06-15至06-21",
+      "dataTime": "20260615-20260621",
+      "bottomDate": "2026-06",
+      "calendarDate": "2026年06月"
+    },
+    {
+      "income": "-481",
+      "topDate": "2026-06-22至06-28",
+      "dataTime": "20260622-20260628",
+      "bottomDate": "2026-06",
+      "calendarDate": "2026年06月"
+    },
+    {
+      "income": "1521",
+      "topDate": "2026-06-29至07-05",
+      "dataTime": "20260629-20260705",
+      "bottomDate": "2026-06",
+      "calendarDate": "2026年06月"
+    },
+    {
+      "income": "1642",
+      "topDate": "2026-07-06至07-12",
+      "dataTime": "20260706-20260712",
+      "bottomDate": "2026-07",
+      "calendarDate": "2026年07月"
+    },
+    {
+      "income": "565",
+      "topDate": "2026-07-13至07-19",
+      "dataTime": "20260713-20260719",
+      "bottomDate": "2026-07",
+      "calendarDate": "2026年07月"
+    },
+    {
+      "income": "1084",
+      "topDate": "2026-07-20至07-26",
+      "dataTime": "20260720-20260726",
+      "bottomDate": "2026-07",
+      "calendarDate": "2026年07月"
+    },
+    {
+      "income": "1896",
+      "topDate": "2026-07-27至08-02",
+      "dataTime": "20260727-20260802",
+      "bottomDate": "2026-07",
+      "calendarDate": "2026年07月"
+    },
+    {
+      "income": "-572",
+      "topDate": "2026-08-03至08-09",
+      "dataTime": "20260803-20260809",
+      "bottomDate": "2026-08",
+      "calendarDate": "2026年08月"
+    },
+    {
+      "income": "-2717",
+      "topDate": "2026-08-10至08-16",
+      "dataTime": "20260810-20260816",
+      "bottomDate": "2026-08",
+      "calendarDate": "2026年08月"
+    },
+    {
+      "income": "2579",
+      "topDate": "2026-08-17至08-23",
+      "dataTime": "20260817-20260823",
+      "bottomDate": "2026-08",
+      "calendarDate": "2026年08月"
+    },
+    {
+      "income": "1594",
+      "topDate": "2026-08-24至08-30",
+      "dataTime": "20260824-20260830",
+      "bottomDate": "2026-08",
+      "calendarDate": "2026年08月"
+    },
+    {
+      "income": "-692",
+      "topDate": "2026-08-31至09-06",
+      "dataTime": "20260831-20260906",
+      "bottomDate": "2026-08",
+      "calendarDate": "2026年08月"
+    },
+    {
+      "income": "1981",
+      "topDate": "2026-09-07至09-13",
+      "dataTime": "20260907-20260913",
+      "bottomDate": "2026-09",
+      "calendarDate": "2026年09月"
+    },
+    {
+      "income": "316",
+      "topDate": "2026-09-14至09-20",
+      "dataTime": "20260914-20260920",
+      "bottomDate": "2026-09",
+      "calendarDate": "2026年09月"
+    },
+    {
+      "income": "758",
+      "topDate": "2026-09-21至09-27",
+      "dataTime": "20260921-20260927",
+      "bottomDate": "2026-09",
+      "calendarDate": "2026年09月"
+    },
+    {
+      "income": "638",
+      "topDate": "2026-09-28至10-04",
+      "dataTime": "20260928-20261004",
+      "bottomDate": "2026-09",
+      "calendarDate": "2026年09月"
+    },
+    {
+      "income": "1089",
+      "topDate": "2026-10-05至10-11",
+      "dataTime": "20261005-20261011",
+      "bottomDate": "2026-10",
+      "calendarDate": "2026年10月"
+    },
+    {
+      "income": "2089",
+      "topDate": "2026-10-12至10-18",
+      "dataTime": "20261012-20261018",
+      "bottomDate": "2026-10",
+      "calendarDate": "2026年10月"
+    },
+    {
+      "income": "1252",
+      "topDate": "2026-10-19至10-25",
+      "dataTime": "20261019-20261025",
+      "bottomDate": "2026-10",
+      "calendarDate": "2026年10月"
+    },
+    {
+      "income": "500",
+      "topDate": "2026-10-26至11-01",
+      "dataTime": "20261026-20261101",
+      "bottomDate": "2026-10",
+      "calendarDate": "2026年10月"
+    },
+    {
+      "income": "-279",
+      "topDate": "2026-11-02至11-08",
+      "dataTime": "20261102-20261108",
+      "bottomDate": "2026-11",
+      "calendarDate": "2026年11月"
+    },
+    {
+      "income": "-1689",
+      "topDate": "2026-11-09至11-15",
+      "dataTime": "20261109-20261115",
+      "bottomDate": "2026-11",
+      "calendarDate": "2026年11月"
+    },
+    {
+      "income": "141",
+      "topDate": "2026-11-16至11-22",
+      "dataTime": "20261116-20261122",
+      "bottomDate": "2026-11",
+      "calendarDate": "2026年11月"
+    },
+    {
+      "income": "163",
+      "topDate": "2026-11-23至11-29",
+      "dataTime": "20261123-20261129",
+      "bottomDate": "2026-11",
+      "calendarDate": "2026年11月"
+    },
+    {
+      "income": "-1345",
+      "topDate": "2026-11-30至12-06",
+      "dataTime": "20261130-20261206",
+      "bottomDate": "2026-11",
+      "calendarDate": "2026年11月"
+    },
+    {
+      "income": "1546",
+      "topDate": "2026-12-07至12-13",
+      "dataTime": "20261207-20261213",
+      "bottomDate": "2026-12",
+      "calendarDate": "2026年12月"
+    },
+    {
+      "income": "-2001",
+      "topDate": "2026-12-14至12-20",
+      "dataTime": "20261214-20261220",
+      "bottomDate": "2026-12",
+      "calendarDate": "2026年12月"
+    },
+    {
+      "income": "2202",
+      "topDate": "2026-12-21至12-27",
+      "dataTime": "20261221-20261227",
+      "bottomDate": "2026-12",
+      "calendarDate": "2026年12月"
+    },
+    {
+      "income": "1347",
+      "topDate": "2026-12-28至2027-01-03",
+      "dataTime": "20261228-20270103",
+      "bottomDate": "2026-12",
+      "calendarDate": "2026年12月"
     }
   ]
 }
