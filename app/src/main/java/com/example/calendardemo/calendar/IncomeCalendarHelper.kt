@@ -141,6 +141,22 @@ class IncomeCalendarHelper(
     }
 
     /**
+     * 日历图->走势图，获取当前选中的日期
+     * 年视图：获取当前选中的年份条目 date（yyyy）。
+     */
+    fun yearViewGetSelectedDate(): String? {
+        return yearViewHelper.yearViewGetSelectedDate()
+    }
+
+    /**
+     * 走势图->日历图，获取当前选中的日期
+     * 年视图：按 date 在 calendarCells 中查找并选中对应年份条目。
+     */
+    fun yearViewSelectDate(date: String) {
+        yearViewHelper.yearViewSelectDate(date)
+    }
+
+    /**
      * 按当前选中的维度渲染日历。
      */
     fun render(range: CalendarRange) {

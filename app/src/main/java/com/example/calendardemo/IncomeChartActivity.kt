@@ -373,6 +373,7 @@ class IncomeChartActivity : AppCompatActivity() {
                         TimeRange.DAY -> calendarHelper.dayViewGetSelectedDate()
                         TimeRange.WEEK -> calendarHelper.weekViewGetSelectedDate()
                         TimeRange.MONTH -> calendarHelper.monthViewGetSelectedDate()
+                        TimeRange.YEAR -> calendarHelper.yearViewGetSelectedDate()
                         else -> null
                     }
                 } else {
@@ -441,6 +442,21 @@ class IncomeChartActivity : AppCompatActivity() {
                         !calendarDate.isNullOrEmpty()
                     ) {
                         calendarHelper.monthViewSelectDate(calendarDate, dataTime)
+                    }
+                }
+
+                previousTab == ChartTab.TREND &&
+                        currentRange == TimeRange.YEAR -> {
+                    // 年视图：从走势图切到日历图时记录当前选中项的 dataTime，
+                    // 在 calendarList 的 calendarCells 中查找 date 与 dataTime 一致的条目并选中
+                    val trendItem =
+                        data.getOrNull(currentCenterPosition)
+                            ?.takeIf { !it.isPlaceholder }
+                    val dataTime = trendItem?.date
+
+                    calendarHelper.render(currentRange.toCalendarRange())
+                    if (!dataTime.isNullOrEmpty()) {
+                        calendarHelper.yearViewSelectDate(dataTime)
                     }
                 }
 

@@ -82,6 +82,28 @@ class CalendarYearViewHelper(
     }
 
     /**
+     * 获取当前年视图选中的年份条目 date（yyyy）。
+     * 未选中、无数据或数据还在加载中时返回 null。
+     */
+    fun yearViewGetSelectedDate(): String? {
+        return years.getOrNull(selectedIndex)?.date
+    }
+
+    /**
+     * 在 calendarList 的 calendarCells 中按 date 查找并选中对应年份条目
+     * （从走势图切回日历图时用来定位）。
+     */
+    fun yearViewSelectDate(date: String) {
+        val targetIndex = years.indexOfFirst { it.date == date }
+        if (targetIndex < 0) {
+            return
+        }
+
+        selectedIndex = targetIndex
+        adapter.setData(years, selectedIndex)
+    }
+
+    /**
      * 渲染年视图：隐藏星期表头，切换为 3 列年份网格。
      */
     fun yearViewRender() {
