@@ -24,8 +24,8 @@
           "displayDate": "2023年"
         },
         {
-          "date": null,
-          "income": null,
+          "date": "2024",
+          "income": "-398678.66",
           "timeRangeType": "1",
           "type": "1",
           "displayDate": "2024年"
@@ -38,8 +38,8 @@
           "displayDate": "2025年"
         },
         {
-          "date": null,
-          "income": null,
+          "date": "2026",
+          "income": "90000.99",
           "timeRangeType": "2",
           "type": "2",
           "displayDate": "今年"
@@ -52,11 +52,25 @@
   "isLastPage": "T",
   "dataList": [
     {
+      "income": "-398678.66",
+      "topDate": "2024年",
+      "dataTime": "2024",
+      "bottomDate": "2024",
+      "calendarDate": "2024年"
+    },
+    {
       "income": "3516.90",
       "topDate": "2025年",
       "dataTime": "2025",
       "bottomDate": "2025",
       "calendarDate": "2025年"
+    },
+    {
+      "income": "90000.99",
+      "topDate": "2026年",
+      "dataTime": "2026",
+      "bottomDate": "2026",
+      "calendarDate": "2026年"
     }
   ]
 }

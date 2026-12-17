@@ -31,17 +31,17 @@ class CalendarYearViewHelper(
         private const val YEAR_CALENDAR_ASSET_FILE =
             "ecalendar_year_mock.json"
 
-        private const val YEAR_COLUMNS = 3
+        private const val YEAR_COLUMNS = 2
 
         /** 模拟耗时请求：延迟 500ms 后再解析年数据 */
         private const val LOADING_DELAY_MS = 500L
 
-        /** 加载态占位网格：3 列 x 3 行 */
+        /** 加载态占位网格：2 列 x 3 行 */
         private const val LOADING_ROW_COUNT = 3
 
-        /** 格子之间的间距：左右 6dp，上下 9dp（首尾不留额外留白） */
-        private const val ITEM_HORIZONTAL_GAP_DP = 6f
-        private const val ITEM_VERTICAL_GAP_DP = 9f
+        /** 格子之间的间距：左右 10dp，上下 10dp（首尾不留额外留白） */
+        private const val ITEM_HORIZONTAL_GAP_DP = 10f
+        private const val ITEM_VERTICAL_GAP_DP = 10f
 
         /** timeRangeType == "2" 表示当前年份 */
         private const val TIME_RANGE_TYPE_CURRENT = "2"
@@ -49,7 +49,7 @@ class CalendarYearViewHelper(
 
     private lateinit var adapter: CalendarYearAdapter
 
-    /** 年视图专用的等距装饰（仅 3 列网格生效） */
+    /** 年视图专用的等距装饰（仅 2 列网格生效） */
     private val spacingDecoration: GridSpacingItemDecoration by lazy {
         val density = context.resources.displayMetrics.density
         GridSpacingItemDecoration(

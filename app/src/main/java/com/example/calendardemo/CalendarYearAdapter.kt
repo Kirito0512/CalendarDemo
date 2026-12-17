@@ -156,7 +156,7 @@ class CalendarYearAdapter(
     }
 
     /**
-     * 加载态占位格：尺寸与正常格子一致（110dp），
+     * 加载态占位格：尺寸与正常格子一致（112dp），
      * 背景用禁用色，无文案且不可点击。
      */
     private fun bindLoadingCell(holder: VH, context: Context) {
