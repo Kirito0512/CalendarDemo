@@ -3050,5 +3050,2604 @@
       ]
     }
   ],
-  "isLastPage": "F"
+  "isLastPage": "F",
+  "dataList": [
+    {
+      "income": "0",
+      "topDate": "28",
+      "dataTime": "2025-12-28",
+      "bottomDate": "2025-12-28",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-757",
+      "topDate": "29",
+      "dataTime": "2025-12-29",
+      "bottomDate": "2025-12-29",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-346",
+      "topDate": "30",
+      "dataTime": "2025-12-30",
+      "bottomDate": "2025-12-30",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "29",
+      "topDate": "31",
+      "dataTime": "2025-12-31",
+      "bottomDate": "2025-12-31",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-757",
+      "topDate": "1",
+      "dataTime": "2026-01-01",
+      "bottomDate": "2026-01-01",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-346",
+      "topDate": "2",
+      "dataTime": "2026-01-02",
+      "bottomDate": "2026-01-02",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "3",
+      "dataTime": "2026-01-03",
+      "bottomDate": "2026-01-03",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "4",
+      "dataTime": "2026-01-04",
+      "bottomDate": "2026-01-04",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "29",
+      "topDate": "5",
+      "dataTime": "2026-01-05",
+      "bottomDate": "2026-01-05",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "948",
+      "topDate": "6",
+      "dataTime": "2026-01-06",
+      "bottomDate": "2026-01-06",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "48",
+      "topDate": "7",
+      "dataTime": "2026-01-07",
+      "bottomDate": "2026-01-07",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "325",
+      "topDate": "8",
+      "dataTime": "2026-01-08",
+      "bottomDate": "2026-01-08",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "761",
+      "topDate": "9",
+      "dataTime": "2026-01-09",
+      "bottomDate": "2026-01-09",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "10",
+      "dataTime": "2026-01-10",
+      "bottomDate": "2026-01-10",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "11",
+      "dataTime": "2026-01-11",
+      "bottomDate": "2026-01-11",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "951",
+      "topDate": "12",
+      "dataTime": "2026-01-12",
+      "bottomDate": "2026-01-12",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-790",
+      "topDate": "13",
+      "dataTime": "2026-01-13",
+      "bottomDate": "2026-01-13",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "810",
+      "topDate": "14",
+      "dataTime": "2026-01-14",
+      "bottomDate": "2026-01-14",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-543",
+      "topDate": "15",
+      "dataTime": "2026-01-15",
+      "bottomDate": "2026-01-15",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "832",
+      "topDate": "16",
+      "dataTime": "2026-01-16",
+      "bottomDate": "2026-01-16",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "17",
+      "dataTime": "2026-01-17",
+      "bottomDate": "2026-01-17",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "18",
+      "dataTime": "2026-01-18",
+      "bottomDate": "2026-01-18",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "230",
+      "topDate": "19",
+      "dataTime": "2026-01-19",
+      "bottomDate": "2026-01-19",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "272",
+      "topDate": "20",
+      "dataTime": "2026-01-20",
+      "bottomDate": "2026-01-20",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "139",
+      "topDate": "21",
+      "dataTime": "2026-01-21",
+      "bottomDate": "2026-01-21",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "-139",
+      "topDate": "22",
+      "dataTime": "2026-01-22",
+      "bottomDate": "2026-01-22",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "604",
+      "topDate": "23",
+      "dataTime": "2026-01-23",
+      "bottomDate": "2026-01-23",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "24",
+      "dataTime": "2026-01-24",
+      "bottomDate": "2026-01-24",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "25",
+      "dataTime": "2026-01-25",
+      "bottomDate": "2026-01-25",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "172",
+      "topDate": "26",
+      "dataTime": "2026-01-26",
+      "bottomDate": "2026-01-26",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "121",
+      "topDate": "27",
+      "dataTime": "2026-01-27",
+      "bottomDate": "2026-01-27",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "725",
+      "topDate": "28",
+      "dataTime": "2026-01-28",
+      "bottomDate": "2026-01-28",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "496",
+      "topDate": "29",
+      "dataTime": "2026-01-29",
+      "bottomDate": "2026-01-29",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "590",
+      "topDate": "30",
+      "dataTime": "2026-01-30",
+      "bottomDate": "2026-01-30",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "31",
+      "dataTime": "2026-01-31",
+      "bottomDate": "2026-01-31",
+      "calendarDate": "2026-01"
+    },
+    {
+      "income": "0",
+      "topDate": "1",
+      "dataTime": "2026-02-01",
+      "bottomDate": "2026-02-01",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "573",
+      "topDate": "2",
+      "dataTime": "2026-02-02",
+      "bottomDate": "2026-02-02",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "5",
+      "topDate": "3",
+      "dataTime": "2026-02-03",
+      "bottomDate": "2026-02-03",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "538",
+      "topDate": "4",
+      "dataTime": "2026-02-04",
+      "bottomDate": "2026-02-04",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "583",
+      "topDate": "5",
+      "dataTime": "2026-02-05",
+      "bottomDate": "2026-02-05",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "201",
+      "topDate": "6",
+      "dataTime": "2026-02-06",
+      "bottomDate": "2026-02-06",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "7",
+      "dataTime": "2026-02-07",
+      "bottomDate": "2026-02-07",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "8",
+      "dataTime": "2026-02-08",
+      "bottomDate": "2026-02-08",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-97",
+      "topDate": "9",
+      "dataTime": "2026-02-09",
+      "bottomDate": "2026-02-09",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-509",
+      "topDate": "10",
+      "dataTime": "2026-02-10",
+      "bottomDate": "2026-02-10",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-995",
+      "topDate": "11",
+      "dataTime": "2026-02-11",
+      "bottomDate": "2026-02-11",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "257",
+      "topDate": "12",
+      "dataTime": "2026-02-12",
+      "bottomDate": "2026-02-12",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-835",
+      "topDate": "13",
+      "dataTime": "2026-02-13",
+      "bottomDate": "2026-02-13",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "14",
+      "dataTime": "2026-02-14",
+      "bottomDate": "2026-02-14",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "15",
+      "dataTime": "2026-02-15",
+      "bottomDate": "2026-02-15",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-774",
+      "topDate": "16",
+      "dataTime": "2026-02-16",
+      "bottomDate": "2026-02-16",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-412",
+      "topDate": "17",
+      "dataTime": "2026-02-17",
+      "bottomDate": "2026-02-17",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "672",
+      "topDate": "18",
+      "dataTime": "2026-02-18",
+      "bottomDate": "2026-02-18",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-800",
+      "topDate": "19",
+      "dataTime": "2026-02-19",
+      "bottomDate": "2026-02-19",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-80",
+      "topDate": "20",
+      "dataTime": "2026-02-20",
+      "bottomDate": "2026-02-20",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "21",
+      "dataTime": "2026-02-21",
+      "bottomDate": "2026-02-21",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "22",
+      "dataTime": "2026-02-22",
+      "bottomDate": "2026-02-22",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "-977",
+      "topDate": "23",
+      "dataTime": "2026-02-23",
+      "bottomDate": "2026-02-23",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "668",
+      "topDate": "24",
+      "dataTime": "2026-02-24",
+      "bottomDate": "2026-02-24",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "824",
+      "topDate": "25",
+      "dataTime": "2026-02-25",
+      "bottomDate": "2026-02-25",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "403",
+      "topDate": "26",
+      "dataTime": "2026-02-26",
+      "bottomDate": "2026-02-26",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "4",
+      "topDate": "27",
+      "dataTime": "2026-02-27",
+      "bottomDate": "2026-02-27",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "28",
+      "dataTime": "2026-02-28",
+      "bottomDate": "2026-02-28",
+      "calendarDate": "2026-02"
+    },
+    {
+      "income": "0",
+      "topDate": "1",
+      "dataTime": "2026-03-01",
+      "bottomDate": "2026-03-01",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "391",
+      "topDate": "2",
+      "dataTime": "2026-03-02",
+      "bottomDate": "2026-03-02",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-357",
+      "topDate": "3",
+      "dataTime": "2026-03-03",
+      "bottomDate": "2026-03-03",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-570",
+      "topDate": "4",
+      "dataTime": "2026-03-04",
+      "bottomDate": "2026-03-04",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-187",
+      "topDate": "5",
+      "dataTime": "2026-03-05",
+      "bottomDate": "2026-03-05",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-485",
+      "topDate": "6",
+      "dataTime": "2026-03-06",
+      "bottomDate": "2026-03-06",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "7",
+      "dataTime": "2026-03-07",
+      "bottomDate": "2026-03-07",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "8",
+      "dataTime": "2026-03-08",
+      "bottomDate": "2026-03-08",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-288",
+      "topDate": "9",
+      "dataTime": "2026-03-09",
+      "bottomDate": "2026-03-09",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "903",
+      "topDate": "10",
+      "dataTime": "2026-03-10",
+      "bottomDate": "2026-03-10",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-270",
+      "topDate": "11",
+      "dataTime": "2026-03-11",
+      "bottomDate": "2026-03-11",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "648",
+      "topDate": "12",
+      "dataTime": "2026-03-12",
+      "bottomDate": "2026-03-12",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-230",
+      "topDate": "13",
+      "dataTime": "2026-03-13",
+      "bottomDate": "2026-03-13",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "14",
+      "dataTime": "2026-03-14",
+      "bottomDate": "2026-03-14",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "15",
+      "dataTime": "2026-03-15",
+      "bottomDate": "2026-03-15",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "527",
+      "topDate": "16",
+      "dataTime": "2026-03-16",
+      "bottomDate": "2026-03-16",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "51",
+      "topDate": "17",
+      "dataTime": "2026-03-17",
+      "bottomDate": "2026-03-17",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "306",
+      "topDate": "18",
+      "dataTime": "2026-03-18",
+      "bottomDate": "2026-03-18",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-844",
+      "topDate": "19",
+      "dataTime": "2026-03-19",
+      "bottomDate": "2026-03-19",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "480",
+      "topDate": "20",
+      "dataTime": "2026-03-20",
+      "bottomDate": "2026-03-20",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "21",
+      "dataTime": "2026-03-21",
+      "bottomDate": "2026-03-21",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "22",
+      "dataTime": "2026-03-22",
+      "bottomDate": "2026-03-22",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-303",
+      "topDate": "23",
+      "dataTime": "2026-03-23",
+      "bottomDate": "2026-03-23",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-817",
+      "topDate": "24",
+      "dataTime": "2026-03-24",
+      "bottomDate": "2026-03-24",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "141",
+      "topDate": "25",
+      "dataTime": "2026-03-25",
+      "bottomDate": "2026-03-25",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "101",
+      "topDate": "26",
+      "dataTime": "2026-03-26",
+      "bottomDate": "2026-03-26",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-402",
+      "topDate": "27",
+      "dataTime": "2026-03-27",
+      "bottomDate": "2026-03-27",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "28",
+      "dataTime": "2026-03-28",
+      "bottomDate": "2026-03-28",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "0",
+      "topDate": "29",
+      "dataTime": "2026-03-29",
+      "bottomDate": "2026-03-29",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-411",
+      "topDate": "30",
+      "dataTime": "2026-03-30",
+      "bottomDate": "2026-03-30",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-64",
+      "topDate": "31",
+      "dataTime": "2026-03-31",
+      "bottomDate": "2026-03-31",
+      "calendarDate": "2026-03"
+    },
+    {
+      "income": "-712",
+      "topDate": "1",
+      "dataTime": "2026-04-01",
+      "bottomDate": "2026-04-01",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "795",
+      "topDate": "2",
+      "dataTime": "2026-04-02",
+      "bottomDate": "2026-04-02",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "320",
+      "topDate": "3",
+      "dataTime": "2026-04-03",
+      "bottomDate": "2026-04-03",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "4",
+      "dataTime": "2026-04-04",
+      "bottomDate": "2026-04-04",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "5",
+      "dataTime": "2026-04-05",
+      "bottomDate": "2026-04-05",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "441",
+      "topDate": "6",
+      "dataTime": "2026-04-06",
+      "bottomDate": "2026-04-06",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "467",
+      "topDate": "7",
+      "dataTime": "2026-04-07",
+      "bottomDate": "2026-04-07",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "182",
+      "topDate": "8",
+      "dataTime": "2026-04-08",
+      "bottomDate": "2026-04-08",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-368",
+      "topDate": "9",
+      "dataTime": "2026-04-09",
+      "bottomDate": "2026-04-09",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-950",
+      "topDate": "10",
+      "dataTime": "2026-04-10",
+      "bottomDate": "2026-04-10",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "11",
+      "dataTime": "2026-04-11",
+      "bottomDate": "2026-04-11",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "12",
+      "dataTime": "2026-04-12",
+      "bottomDate": "2026-04-12",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "736",
+      "topDate": "13",
+      "dataTime": "2026-04-13",
+      "bottomDate": "2026-04-13",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "455",
+      "topDate": "14",
+      "dataTime": "2026-04-14",
+      "bottomDate": "2026-04-14",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-245",
+      "topDate": "15",
+      "dataTime": "2026-04-15",
+      "bottomDate": "2026-04-15",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-256",
+      "topDate": "16",
+      "dataTime": "2026-04-16",
+      "bottomDate": "2026-04-16",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-56",
+      "topDate": "17",
+      "dataTime": "2026-04-17",
+      "bottomDate": "2026-04-17",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "18",
+      "dataTime": "2026-04-18",
+      "bottomDate": "2026-04-18",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "19",
+      "dataTime": "2026-04-19",
+      "bottomDate": "2026-04-19",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-136",
+      "topDate": "20",
+      "dataTime": "2026-04-20",
+      "bottomDate": "2026-04-20",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-815",
+      "topDate": "21",
+      "dataTime": "2026-04-21",
+      "bottomDate": "2026-04-21",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-184",
+      "topDate": "22",
+      "dataTime": "2026-04-22",
+      "bottomDate": "2026-04-22",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "824",
+      "topDate": "23",
+      "dataTime": "2026-04-23",
+      "bottomDate": "2026-04-23",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "199",
+      "topDate": "24",
+      "dataTime": "2026-04-24",
+      "bottomDate": "2026-04-24",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "25",
+      "dataTime": "2026-04-25",
+      "bottomDate": "2026-04-25",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "0",
+      "topDate": "26",
+      "dataTime": "2026-04-26",
+      "bottomDate": "2026-04-26",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "135",
+      "topDate": "27",
+      "dataTime": "2026-04-27",
+      "bottomDate": "2026-04-27",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "20",
+      "topDate": "28",
+      "dataTime": "2026-04-28",
+      "bottomDate": "2026-04-28",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "776",
+      "topDate": "29",
+      "dataTime": "2026-04-29",
+      "bottomDate": "2026-04-29",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-762",
+      "topDate": "30",
+      "dataTime": "2026-04-30",
+      "bottomDate": "2026-04-30",
+      "calendarDate": "2026-04"
+    },
+    {
+      "income": "-129",
+      "topDate": "1",
+      "dataTime": "2026-05-01",
+      "bottomDate": "2026-05-01",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "2",
+      "dataTime": "2026-05-02",
+      "bottomDate": "2026-05-02",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "3",
+      "dataTime": "2026-05-03",
+      "bottomDate": "2026-05-03",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "37",
+      "topDate": "4",
+      "dataTime": "2026-05-04",
+      "bottomDate": "2026-05-04",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "643",
+      "topDate": "5",
+      "dataTime": "2026-05-05",
+      "bottomDate": "2026-05-05",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "536",
+      "topDate": "6",
+      "dataTime": "2026-05-06",
+      "bottomDate": "2026-05-06",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "775",
+      "topDate": "7",
+      "dataTime": "2026-05-07",
+      "bottomDate": "2026-05-07",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "229",
+      "topDate": "8",
+      "dataTime": "2026-05-08",
+      "bottomDate": "2026-05-08",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "9",
+      "dataTime": "2026-05-09",
+      "bottomDate": "2026-05-09",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "10",
+      "dataTime": "2026-05-10",
+      "bottomDate": "2026-05-10",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "792",
+      "topDate": "11",
+      "dataTime": "2026-05-11",
+      "bottomDate": "2026-05-11",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "5",
+      "topDate": "12",
+      "dataTime": "2026-05-12",
+      "bottomDate": "2026-05-12",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "-185",
+      "topDate": "13",
+      "dataTime": "2026-05-13",
+      "bottomDate": "2026-05-13",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "877",
+      "topDate": "14",
+      "dataTime": "2026-05-14",
+      "bottomDate": "2026-05-14",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "74",
+      "topDate": "15",
+      "dataTime": "2026-05-15",
+      "bottomDate": "2026-05-15",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "16",
+      "dataTime": "2026-05-16",
+      "bottomDate": "2026-05-16",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "17",
+      "dataTime": "2026-05-17",
+      "bottomDate": "2026-05-17",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "-471",
+      "topDate": "18",
+      "dataTime": "2026-05-18",
+      "bottomDate": "2026-05-18",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "729",
+      "topDate": "19",
+      "dataTime": "2026-05-19",
+      "bottomDate": "2026-05-19",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "-140",
+      "topDate": "20",
+      "dataTime": "2026-05-20",
+      "bottomDate": "2026-05-20",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "155",
+      "topDate": "21",
+      "dataTime": "2026-05-21",
+      "bottomDate": "2026-05-21",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "896",
+      "topDate": "22",
+      "dataTime": "2026-05-22",
+      "bottomDate": "2026-05-22",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "23",
+      "dataTime": "2026-05-23",
+      "bottomDate": "2026-05-23",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "24",
+      "dataTime": "2026-05-24",
+      "bottomDate": "2026-05-24",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "-19",
+      "topDate": "25",
+      "dataTime": "2026-05-25",
+      "bottomDate": "2026-05-25",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "50",
+      "topDate": "26",
+      "dataTime": "2026-05-26",
+      "bottomDate": "2026-05-26",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "60",
+      "topDate": "27",
+      "dataTime": "2026-05-27",
+      "bottomDate": "2026-05-27",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "648",
+      "topDate": "28",
+      "dataTime": "2026-05-28",
+      "bottomDate": "2026-05-28",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "-949",
+      "topDate": "29",
+      "dataTime": "2026-05-29",
+      "bottomDate": "2026-05-29",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "30",
+      "dataTime": "2026-05-30",
+      "bottomDate": "2026-05-30",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "0",
+      "topDate": "31",
+      "dataTime": "2026-05-31",
+      "bottomDate": "2026-05-31",
+      "calendarDate": "2026-05"
+    },
+    {
+      "income": "178",
+      "topDate": "1",
+      "dataTime": "2026-06-01",
+      "bottomDate": "2026-06-01",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-541",
+      "topDate": "2",
+      "dataTime": "2026-06-02",
+      "bottomDate": "2026-06-02",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "568",
+      "topDate": "3",
+      "dataTime": "2026-06-03",
+      "bottomDate": "2026-06-03",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-736",
+      "topDate": "4",
+      "dataTime": "2026-06-04",
+      "bottomDate": "2026-06-04",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "675",
+      "topDate": "5",
+      "dataTime": "2026-06-05",
+      "bottomDate": "2026-06-05",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "6",
+      "dataTime": "2026-06-06",
+      "bottomDate": "2026-06-06",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "7",
+      "dataTime": "2026-06-07",
+      "bottomDate": "2026-06-07",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-900",
+      "topDate": "8",
+      "dataTime": "2026-06-08",
+      "bottomDate": "2026-06-08",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "971",
+      "topDate": "9",
+      "dataTime": "2026-06-09",
+      "bottomDate": "2026-06-09",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "443",
+      "topDate": "10",
+      "dataTime": "2026-06-10",
+      "bottomDate": "2026-06-10",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "71",
+      "topDate": "11",
+      "dataTime": "2026-06-11",
+      "bottomDate": "2026-06-11",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "816",
+      "topDate": "12",
+      "dataTime": "2026-06-12",
+      "bottomDate": "2026-06-12",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "13",
+      "dataTime": "2026-06-13",
+      "bottomDate": "2026-06-13",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "14",
+      "dataTime": "2026-06-14",
+      "bottomDate": "2026-06-14",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "373",
+      "topDate": "15",
+      "dataTime": "2026-06-15",
+      "bottomDate": "2026-06-15",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-790",
+      "topDate": "16",
+      "dataTime": "2026-06-16",
+      "bottomDate": "2026-06-16",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "469",
+      "topDate": "17",
+      "dataTime": "2026-06-17",
+      "bottomDate": "2026-06-17",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "274",
+      "topDate": "18",
+      "dataTime": "2026-06-18",
+      "bottomDate": "2026-06-18",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-121",
+      "topDate": "19",
+      "dataTime": "2026-06-19",
+      "bottomDate": "2026-06-19",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "20",
+      "dataTime": "2026-06-20",
+      "bottomDate": "2026-06-20",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "21",
+      "dataTime": "2026-06-21",
+      "bottomDate": "2026-06-21",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-38",
+      "topDate": "22",
+      "dataTime": "2026-06-22",
+      "bottomDate": "2026-06-22",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-709",
+      "topDate": "23",
+      "dataTime": "2026-06-23",
+      "bottomDate": "2026-06-23",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-13",
+      "topDate": "24",
+      "dataTime": "2026-06-24",
+      "bottomDate": "2026-06-24",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "811",
+      "topDate": "25",
+      "dataTime": "2026-06-25",
+      "bottomDate": "2026-06-25",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-532",
+      "topDate": "26",
+      "dataTime": "2026-06-26",
+      "bottomDate": "2026-06-26",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "27",
+      "dataTime": "2026-06-27",
+      "bottomDate": "2026-06-27",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "0",
+      "topDate": "28",
+      "dataTime": "2026-06-28",
+      "bottomDate": "2026-06-28",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "740",
+      "topDate": "29",
+      "dataTime": "2026-06-29",
+      "bottomDate": "2026-06-29",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "814",
+      "topDate": "30",
+      "dataTime": "2026-06-30",
+      "bottomDate": "2026-06-30",
+      "calendarDate": "2026-06"
+    },
+    {
+      "income": "-751",
+      "topDate": "1",
+      "dataTime": "2026-07-01",
+      "bottomDate": "2026-07-01",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "283",
+      "topDate": "2",
+      "dataTime": "2026-07-02",
+      "bottomDate": "2026-07-02",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "435",
+      "topDate": "3",
+      "dataTime": "2026-07-03",
+      "bottomDate": "2026-07-03",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "4",
+      "dataTime": "2026-07-04",
+      "bottomDate": "2026-07-04",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "5",
+      "dataTime": "2026-07-05",
+      "bottomDate": "2026-07-05",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-65",
+      "topDate": "6",
+      "dataTime": "2026-07-06",
+      "bottomDate": "2026-07-06",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "380",
+      "topDate": "7",
+      "dataTime": "2026-07-07",
+      "bottomDate": "2026-07-07",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-39",
+      "topDate": "8",
+      "dataTime": "2026-07-08",
+      "bottomDate": "2026-07-08",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "463",
+      "topDate": "9",
+      "dataTime": "2026-07-09",
+      "bottomDate": "2026-07-09",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "903",
+      "topDate": "10",
+      "dataTime": "2026-07-10",
+      "bottomDate": "2026-07-10",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "11",
+      "dataTime": "2026-07-11",
+      "bottomDate": "2026-07-11",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "12",
+      "dataTime": "2026-07-12",
+      "bottomDate": "2026-07-12",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "965",
+      "topDate": "13",
+      "dataTime": "2026-07-13",
+      "bottomDate": "2026-07-13",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "117",
+      "topDate": "14",
+      "dataTime": "2026-07-14",
+      "bottomDate": "2026-07-14",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-486",
+      "topDate": "15",
+      "dataTime": "2026-07-15",
+      "bottomDate": "2026-07-15",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "146",
+      "topDate": "16",
+      "dataTime": "2026-07-16",
+      "bottomDate": "2026-07-16",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-177",
+      "topDate": "17",
+      "dataTime": "2026-07-17",
+      "bottomDate": "2026-07-17",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "18",
+      "dataTime": "2026-07-18",
+      "bottomDate": "2026-07-18",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "19",
+      "dataTime": "2026-07-19",
+      "bottomDate": "2026-07-19",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "371",
+      "topDate": "20",
+      "dataTime": "2026-07-20",
+      "bottomDate": "2026-07-20",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-370",
+      "topDate": "21",
+      "dataTime": "2026-07-21",
+      "bottomDate": "2026-07-21",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "122",
+      "topDate": "22",
+      "dataTime": "2026-07-22",
+      "bottomDate": "2026-07-22",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "637",
+      "topDate": "23",
+      "dataTime": "2026-07-23",
+      "bottomDate": "2026-07-23",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "324",
+      "topDate": "24",
+      "dataTime": "2026-07-24",
+      "bottomDate": "2026-07-24",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "25",
+      "dataTime": "2026-07-25",
+      "bottomDate": "2026-07-25",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "26",
+      "dataTime": "2026-07-26",
+      "bottomDate": "2026-07-26",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "27",
+      "topDate": "27",
+      "dataTime": "2026-07-27",
+      "bottomDate": "2026-07-27",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "430",
+      "topDate": "28",
+      "dataTime": "2026-07-28",
+      "bottomDate": "2026-07-28",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "-20",
+      "topDate": "29",
+      "dataTime": "2026-07-29",
+      "bottomDate": "2026-07-29",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "648",
+      "topDate": "30",
+      "dataTime": "2026-07-30",
+      "bottomDate": "2026-07-30",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "811",
+      "topDate": "31",
+      "dataTime": "2026-07-31",
+      "bottomDate": "2026-07-31",
+      "calendarDate": "2026-07"
+    },
+    {
+      "income": "0",
+      "topDate": "1",
+      "dataTime": "2026-08-01",
+      "bottomDate": "2026-08-01",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "2",
+      "dataTime": "2026-08-02",
+      "bottomDate": "2026-08-02",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-177",
+      "topDate": "3",
+      "dataTime": "2026-08-03",
+      "bottomDate": "2026-08-03",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-114",
+      "topDate": "4",
+      "dataTime": "2026-08-04",
+      "bottomDate": "2026-08-04",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-586",
+      "topDate": "5",
+      "dataTime": "2026-08-05",
+      "bottomDate": "2026-08-05",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-398",
+      "topDate": "6",
+      "dataTime": "2026-08-06",
+      "bottomDate": "2026-08-06",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "703",
+      "topDate": "7",
+      "dataTime": "2026-08-07",
+      "bottomDate": "2026-08-07",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "8",
+      "dataTime": "2026-08-08",
+      "bottomDate": "2026-08-08",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "9",
+      "dataTime": "2026-08-09",
+      "bottomDate": "2026-08-09",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-450",
+      "topDate": "10",
+      "dataTime": "2026-08-10",
+      "bottomDate": "2026-08-10",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-982",
+      "topDate": "11",
+      "dataTime": "2026-08-11",
+      "bottomDate": "2026-08-11",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-933",
+      "topDate": "12",
+      "dataTime": "2026-08-12",
+      "bottomDate": "2026-08-12",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-694",
+      "topDate": "13",
+      "dataTime": "2026-08-13",
+      "bottomDate": "2026-08-13",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "342",
+      "topDate": "14",
+      "dataTime": "2026-08-14",
+      "bottomDate": "2026-08-14",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "15",
+      "dataTime": "2026-08-15",
+      "bottomDate": "2026-08-15",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "16",
+      "dataTime": "2026-08-16",
+      "bottomDate": "2026-08-16",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "806",
+      "topDate": "17",
+      "dataTime": "2026-08-17",
+      "bottomDate": "2026-08-17",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "223",
+      "topDate": "18",
+      "dataTime": "2026-08-18",
+      "bottomDate": "2026-08-18",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "967",
+      "topDate": "19",
+      "dataTime": "2026-08-19",
+      "bottomDate": "2026-08-19",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-62",
+      "topDate": "20",
+      "dataTime": "2026-08-20",
+      "bottomDate": "2026-08-20",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "645",
+      "topDate": "21",
+      "dataTime": "2026-08-21",
+      "bottomDate": "2026-08-21",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "22",
+      "dataTime": "2026-08-22",
+      "bottomDate": "2026-08-22",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "23",
+      "dataTime": "2026-08-23",
+      "bottomDate": "2026-08-23",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "70",
+      "topDate": "24",
+      "dataTime": "2026-08-24",
+      "bottomDate": "2026-08-24",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "898",
+      "topDate": "25",
+      "dataTime": "2026-08-25",
+      "bottomDate": "2026-08-25",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "2",
+      "topDate": "26",
+      "dataTime": "2026-08-26",
+      "bottomDate": "2026-08-26",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-263",
+      "topDate": "27",
+      "dataTime": "2026-08-27",
+      "bottomDate": "2026-08-27",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "887",
+      "topDate": "28",
+      "dataTime": "2026-08-28",
+      "bottomDate": "2026-08-28",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "29",
+      "dataTime": "2026-08-29",
+      "bottomDate": "2026-08-29",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "0",
+      "topDate": "30",
+      "dataTime": "2026-08-30",
+      "bottomDate": "2026-08-30",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-591",
+      "topDate": "31",
+      "dataTime": "2026-08-31",
+      "bottomDate": "2026-08-31",
+      "calendarDate": "2026-08"
+    },
+    {
+      "income": "-468",
+      "topDate": "1",
+      "dataTime": "2026-09-01",
+      "bottomDate": "2026-09-01",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "418",
+      "topDate": "2",
+      "dataTime": "2026-09-02",
+      "bottomDate": "2026-09-02",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-6",
+      "topDate": "3",
+      "dataTime": "2026-09-03",
+      "bottomDate": "2026-09-03",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-45",
+      "topDate": "4",
+      "dataTime": "2026-09-04",
+      "bottomDate": "2026-09-04",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "5",
+      "dataTime": "2026-09-05",
+      "bottomDate": "2026-09-05",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "6",
+      "dataTime": "2026-09-06",
+      "bottomDate": "2026-09-06",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "47",
+      "topDate": "7",
+      "dataTime": "2026-09-07",
+      "bottomDate": "2026-09-07",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "570",
+      "topDate": "8",
+      "dataTime": "2026-09-08",
+      "bottomDate": "2026-09-08",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "692",
+      "topDate": "9",
+      "dataTime": "2026-09-09",
+      "bottomDate": "2026-09-09",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "18",
+      "topDate": "10",
+      "dataTime": "2026-09-10",
+      "bottomDate": "2026-09-10",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "654",
+      "topDate": "11",
+      "dataTime": "2026-09-11",
+      "bottomDate": "2026-09-11",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "12",
+      "dataTime": "2026-09-12",
+      "bottomDate": "2026-09-12",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "13",
+      "dataTime": "2026-09-13",
+      "bottomDate": "2026-09-13",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-111",
+      "topDate": "14",
+      "dataTime": "2026-09-14",
+      "bottomDate": "2026-09-14",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "142",
+      "topDate": "15",
+      "dataTime": "2026-09-15",
+      "bottomDate": "2026-09-15",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "359",
+      "topDate": "16",
+      "dataTime": "2026-09-16",
+      "bottomDate": "2026-09-16",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "858",
+      "topDate": "17",
+      "dataTime": "2026-09-17",
+      "bottomDate": "2026-09-17",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-932",
+      "topDate": "18",
+      "dataTime": "2026-09-18",
+      "bottomDate": "2026-09-18",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "19",
+      "dataTime": "2026-09-19",
+      "bottomDate": "2026-09-19",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "20",
+      "dataTime": "2026-09-20",
+      "bottomDate": "2026-09-20",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "702",
+      "topDate": "21",
+      "dataTime": "2026-09-21",
+      "bottomDate": "2026-09-21",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-406",
+      "topDate": "22",
+      "dataTime": "2026-09-22",
+      "bottomDate": "2026-09-22",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-352",
+      "topDate": "23",
+      "dataTime": "2026-09-23",
+      "bottomDate": "2026-09-23",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-63",
+      "topDate": "24",
+      "dataTime": "2026-09-24",
+      "bottomDate": "2026-09-24",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "877",
+      "topDate": "25",
+      "dataTime": "2026-09-25",
+      "bottomDate": "2026-09-25",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "26",
+      "dataTime": "2026-09-26",
+      "bottomDate": "2026-09-26",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "0",
+      "topDate": "27",
+      "dataTime": "2026-09-27",
+      "bottomDate": "2026-09-27",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "662",
+      "topDate": "28",
+      "dataTime": "2026-09-28",
+      "bottomDate": "2026-09-28",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-799",
+      "topDate": "29",
+      "dataTime": "2026-09-29",
+      "bottomDate": "2026-09-29",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "-103",
+      "topDate": "30",
+      "dataTime": "2026-09-30",
+      "bottomDate": "2026-09-30",
+      "calendarDate": "2026-09"
+    },
+    {
+      "income": "411",
+      "topDate": "1",
+      "dataTime": "2026-10-01",
+      "bottomDate": "2026-10-01",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "467",
+      "topDate": "2",
+      "dataTime": "2026-10-02",
+      "bottomDate": "2026-10-02",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "3",
+      "dataTime": "2026-10-03",
+      "bottomDate": "2026-10-03",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "4",
+      "dataTime": "2026-10-04",
+      "bottomDate": "2026-10-04",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "607",
+      "topDate": "5",
+      "dataTime": "2026-10-05",
+      "bottomDate": "2026-10-05",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "970",
+      "topDate": "6",
+      "dataTime": "2026-10-06",
+      "bottomDate": "2026-10-06",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "55",
+      "topDate": "7",
+      "dataTime": "2026-10-07",
+      "bottomDate": "2026-10-07",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-470",
+      "topDate": "8",
+      "dataTime": "2026-10-08",
+      "bottomDate": "2026-10-08",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-73",
+      "topDate": "9",
+      "dataTime": "2026-10-09",
+      "bottomDate": "2026-10-09",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "10",
+      "dataTime": "2026-10-10",
+      "bottomDate": "2026-10-10",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "11",
+      "dataTime": "2026-10-11",
+      "bottomDate": "2026-10-11",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "888",
+      "topDate": "12",
+      "dataTime": "2026-10-12",
+      "bottomDate": "2026-10-12",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "976",
+      "topDate": "13",
+      "dataTime": "2026-10-13",
+      "bottomDate": "2026-10-13",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-626",
+      "topDate": "14",
+      "dataTime": "2026-10-14",
+      "bottomDate": "2026-10-14",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "980",
+      "topDate": "15",
+      "dataTime": "2026-10-15",
+      "bottomDate": "2026-10-15",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-129",
+      "topDate": "16",
+      "dataTime": "2026-10-16",
+      "bottomDate": "2026-10-16",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "17",
+      "dataTime": "2026-10-17",
+      "bottomDate": "2026-10-17",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "18",
+      "dataTime": "2026-10-18",
+      "bottomDate": "2026-10-18",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "725",
+      "topDate": "19",
+      "dataTime": "2026-10-19",
+      "bottomDate": "2026-10-19",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "490",
+      "topDate": "20",
+      "dataTime": "2026-10-20",
+      "bottomDate": "2026-10-20",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-19",
+      "topDate": "21",
+      "dataTime": "2026-10-21",
+      "bottomDate": "2026-10-21",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "925",
+      "topDate": "22",
+      "dataTime": "2026-10-22",
+      "bottomDate": "2026-10-22",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-869",
+      "topDate": "23",
+      "dataTime": "2026-10-23",
+      "bottomDate": "2026-10-23",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "24",
+      "dataTime": "2026-10-24",
+      "bottomDate": "2026-10-24",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "25",
+      "dataTime": "2026-10-25",
+      "bottomDate": "2026-10-25",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "328",
+      "topDate": "26",
+      "dataTime": "2026-10-26",
+      "bottomDate": "2026-10-26",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-455",
+      "topDate": "27",
+      "dataTime": "2026-10-27",
+      "bottomDate": "2026-10-27",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "849",
+      "topDate": "28",
+      "dataTime": "2026-10-28",
+      "bottomDate": "2026-10-28",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "20",
+      "topDate": "29",
+      "dataTime": "2026-10-29",
+      "bottomDate": "2026-10-29",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "-242",
+      "topDate": "30",
+      "dataTime": "2026-10-30",
+      "bottomDate": "2026-10-30",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "31",
+      "dataTime": "2026-10-31",
+      "bottomDate": "2026-10-31",
+      "calendarDate": "2026-10"
+    },
+    {
+      "income": "0",
+      "topDate": "1",
+      "dataTime": "2026-11-01",
+      "bottomDate": "2026-11-01",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-803",
+      "topDate": "2",
+      "dataTime": "2026-11-02",
+      "bottomDate": "2026-11-02",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-602",
+      "topDate": "3",
+      "dataTime": "2026-11-03",
+      "bottomDate": "2026-11-03",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "530",
+      "topDate": "4",
+      "dataTime": "2026-11-04",
+      "bottomDate": "2026-11-04",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "754",
+      "topDate": "5",
+      "dataTime": "2026-11-05",
+      "bottomDate": "2026-11-05",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-158",
+      "topDate": "6",
+      "dataTime": "2026-11-06",
+      "bottomDate": "2026-11-06",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "7",
+      "dataTime": "2026-11-07",
+      "bottomDate": "2026-11-07",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "8",
+      "dataTime": "2026-11-08",
+      "bottomDate": "2026-11-08",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-701",
+      "topDate": "9",
+      "dataTime": "2026-11-09",
+      "bottomDate": "2026-11-09",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-80",
+      "topDate": "10",
+      "dataTime": "2026-11-10",
+      "bottomDate": "2026-11-10",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "876",
+      "topDate": "11",
+      "dataTime": "2026-11-11",
+      "bottomDate": "2026-11-11",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-972",
+      "topDate": "12",
+      "dataTime": "2026-11-12",
+      "bottomDate": "2026-11-12",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-812",
+      "topDate": "13",
+      "dataTime": "2026-11-13",
+      "bottomDate": "2026-11-13",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "14",
+      "dataTime": "2026-11-14",
+      "bottomDate": "2026-11-14",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "15",
+      "dataTime": "2026-11-15",
+      "bottomDate": "2026-11-15",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-1000",
+      "topDate": "16",
+      "dataTime": "2026-11-16",
+      "bottomDate": "2026-11-16",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-76",
+      "topDate": "17",
+      "dataTime": "2026-11-17",
+      "bottomDate": "2026-11-17",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "189",
+      "topDate": "18",
+      "dataTime": "2026-11-18",
+      "bottomDate": "2026-11-18",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "119",
+      "topDate": "19",
+      "dataTime": "2026-11-19",
+      "bottomDate": "2026-11-19",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "909",
+      "topDate": "20",
+      "dataTime": "2026-11-20",
+      "bottomDate": "2026-11-20",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "21",
+      "dataTime": "2026-11-21",
+      "bottomDate": "2026-11-21",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "22",
+      "dataTime": "2026-11-22",
+      "bottomDate": "2026-11-22",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "712",
+      "topDate": "23",
+      "dataTime": "2026-11-23",
+      "bottomDate": "2026-11-23",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-830",
+      "topDate": "24",
+      "dataTime": "2026-11-24",
+      "bottomDate": "2026-11-24",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "249",
+      "topDate": "25",
+      "dataTime": "2026-11-25",
+      "bottomDate": "2026-11-25",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "625",
+      "topDate": "26",
+      "dataTime": "2026-11-26",
+      "bottomDate": "2026-11-26",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-593",
+      "topDate": "27",
+      "dataTime": "2026-11-27",
+      "bottomDate": "2026-11-27",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "28",
+      "dataTime": "2026-11-28",
+      "bottomDate": "2026-11-28",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "0",
+      "topDate": "29",
+      "dataTime": "2026-11-29",
+      "bottomDate": "2026-11-29",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-493",
+      "topDate": "30",
+      "dataTime": "2026-11-30",
+      "bottomDate": "2026-11-30",
+      "calendarDate": "2026-11"
+    },
+    {
+      "income": "-753",
+      "topDate": "1",
+      "dataTime": "2026-12-01",
+      "bottomDate": "2026-12-01",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "271",
+      "topDate": "2",
+      "dataTime": "2026-12-02",
+      "bottomDate": "2026-12-02",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "-909",
+      "topDate": "3",
+      "dataTime": "2026-12-03",
+      "bottomDate": "2026-12-03",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "539",
+      "topDate": "4",
+      "dataTime": "2026-12-04",
+      "bottomDate": "2026-12-04",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "5",
+      "dataTime": "2026-12-05",
+      "bottomDate": "2026-12-05",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "6",
+      "dataTime": "2026-12-06",
+      "bottomDate": "2026-12-06",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "119",
+      "topDate": "7",
+      "dataTime": "2026-12-07",
+      "bottomDate": "2026-12-07",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "958",
+      "topDate": "8",
+      "dataTime": "2026-12-08",
+      "bottomDate": "2026-12-08",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "-451",
+      "topDate": "9",
+      "dataTime": "2026-12-09",
+      "bottomDate": "2026-12-09",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "369",
+      "topDate": "10",
+      "dataTime": "2026-12-10",
+      "bottomDate": "2026-12-10",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "551",
+      "topDate": "11",
+      "dataTime": "2026-12-11",
+      "bottomDate": "2026-12-11",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "-8888.32",
+      "topDate": "12",
+      "dataTime": "2026-12-12",
+      "bottomDate": "2026-12-12",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "13",
+      "dataTime": "2026-12-13",
+      "bottomDate": "2026-12-13",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "30100099990.99",
+      "topDate": "14",
+      "dataTime": "2026-12-14",
+      "bottomDate": "2026-12-14",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "-269",
+      "topDate": "15",
+      "dataTime": "2026-12-15",
+      "bottomDate": "2026-12-15",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "16",
+      "dataTime": "2026-12-16",
+      "bottomDate": "2026-12-16",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "17",
+      "dataTime": "2026-12-17",
+      "bottomDate": "2026-12-17",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "18",
+      "dataTime": "2026-12-18",
+      "bottomDate": "2026-12-18",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "19",
+      "dataTime": "2026-12-19",
+      "bottomDate": "2026-12-19",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "20",
+      "dataTime": "2026-12-20",
+      "bottomDate": "2026-12-20",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "21",
+      "dataTime": "2026-12-21",
+      "bottomDate": "2026-12-21",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "22",
+      "dataTime": "2026-12-22",
+      "bottomDate": "2026-12-22",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "23",
+      "dataTime": "2026-12-23",
+      "bottomDate": "2026-12-23",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "24",
+      "dataTime": "2026-12-24",
+      "bottomDate": "2026-12-24",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "25",
+      "dataTime": "2026-12-25",
+      "bottomDate": "2026-12-25",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "26",
+      "dataTime": "2026-12-26",
+      "bottomDate": "2026-12-26",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "27",
+      "dataTime": "2026-12-27",
+      "bottomDate": "2026-12-27",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "28",
+      "dataTime": "2026-12-28",
+      "bottomDate": "2026-12-28",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "29",
+      "dataTime": "2026-12-29",
+      "bottomDate": "2026-12-29",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "30",
+      "dataTime": "2026-12-30",
+      "bottomDate": "2026-12-30",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "31",
+      "dataTime": "2026-12-31",
+      "bottomDate": "2026-12-31",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "-5268",
+      "topDate": "1",
+      "dataTime": "2027-01-01",
+      "bottomDate": "2027-01-01",
+      "calendarDate": "2026-12"
+    },
+    {
+      "income": "",
+      "topDate": "2",
+      "dataTime": "2027-01-02",
+      "bottomDate": "2027-01-02",
+      "calendarDate": "2026-12"
+    }
+  ]
 }
