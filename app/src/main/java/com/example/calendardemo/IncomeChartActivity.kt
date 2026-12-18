@@ -233,6 +233,10 @@ class IncomeChartActivity : AppCompatActivity() {
             }
         }
 
+        // 同步记录当前选中位置，避免首次进入时 alignSlotMetricsWithViewport
+        // 等延迟回调读到初始值 0，导致默认选中错位到第一条
+        currentCenterPosition = defaultPosition
+
         recyclerView.scrollToPosition(defaultPosition)
         recyclerView.post {
             updateCenterItemByPosition(defaultPosition)

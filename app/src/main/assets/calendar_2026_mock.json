@@ -2911,7 +2911,7 @@
           "displayDate": "14",
           "type": "2",
           "date": "2026-12-14",
-          "income": "30100099990.99",
+          "income": "3090.99",
           "timeRangeType": "1"
         },
         {
@@ -5510,7 +5510,7 @@
       "calendarDate": "2026-12"
     },
     {
-      "income": "30100099990.99",
+      "income": "3090.99",
       "topDate": "14",
       "dataTime": "2026-12-14",
       "bottomDate": "2026-12-14",
@@ -5521,132 +5521,6 @@
       "topDate": "15",
       "dataTime": "2026-12-15",
       "bottomDate": "2026-12-15",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "16",
-      "dataTime": "2026-12-16",
-      "bottomDate": "2026-12-16",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "17",
-      "dataTime": "2026-12-17",
-      "bottomDate": "2026-12-17",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "18",
-      "dataTime": "2026-12-18",
-      "bottomDate": "2026-12-18",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "19",
-      "dataTime": "2026-12-19",
-      "bottomDate": "2026-12-19",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "20",
-      "dataTime": "2026-12-20",
-      "bottomDate": "2026-12-20",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "21",
-      "dataTime": "2026-12-21",
-      "bottomDate": "2026-12-21",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "22",
-      "dataTime": "2026-12-22",
-      "bottomDate": "2026-12-22",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "23",
-      "dataTime": "2026-12-23",
-      "bottomDate": "2026-12-23",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "24",
-      "dataTime": "2026-12-24",
-      "bottomDate": "2026-12-24",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "25",
-      "dataTime": "2026-12-25",
-      "bottomDate": "2026-12-25",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "26",
-      "dataTime": "2026-12-26",
-      "bottomDate": "2026-12-26",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "27",
-      "dataTime": "2026-12-27",
-      "bottomDate": "2026-12-27",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "28",
-      "dataTime": "2026-12-28",
-      "bottomDate": "2026-12-28",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "29",
-      "dataTime": "2026-12-29",
-      "bottomDate": "2026-12-29",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "30",
-      "dataTime": "2026-12-30",
-      "bottomDate": "2026-12-30",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "31",
-      "dataTime": "2026-12-31",
-      "bottomDate": "2026-12-31",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "-5268",
-      "topDate": "1",
-      "dataTime": "2027-01-01",
-      "bottomDate": "2027-01-01",
-      "calendarDate": "2026-12"
-    },
-    {
-      "income": "",
-      "topDate": "2",
-      "dataTime": "2027-01-02",
-      "bottomDate": "2027-01-02",
       "calendarDate": "2026-12"
     }
   ]
